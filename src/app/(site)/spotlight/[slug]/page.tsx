@@ -23,7 +23,7 @@ function nameFontSize(name: string) {
 
 // Used to build absolute URLs for the share card.
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://codetopia.community";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://community.codetopia.org";
 
 export async function generateMetadata({
   params,

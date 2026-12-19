@@ -14,7 +14,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const DEFAULT_SITE_URL = "https://codetopia.community";
+const DEFAULT_SITE_URL = "https://community.codetopia.org";
 
 /** The site's address, falling back rather than crashing every page if the
  * env value is malformed. */
