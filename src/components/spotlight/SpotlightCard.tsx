@@ -27,7 +27,7 @@ export function SpotlightFeature({
 
   return (
     <div className="flex flex-col gap-8">
-      <article className="group relative w-full h-[90vh] min-h-[600px] max-h-[1000px] overflow-hidden border border-zinc-900 bg-zinc-950">
+      <article className="group relative w-full h-[90vh] min-h-[600px] max-h-[1000px] overflow-hidden bg-zinc-950">
         <Image
           src={cloudinaryFill(spotlight.imageUrl, 2000, 1100)}
           alt=""
@@ -102,7 +102,7 @@ export function SpotlightCard({ spotlight }: { spotlight: Spotlight }) {
   return (
     <Link
       href={`/spotlight/${spotlightHandle(spotlight)}`}
-      className="group relative block aspect-[4/5] w-full overflow-hidden border border-zinc-900 bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="group relative block aspect-[4/5] w-full overflow-hidden bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <Image
         src={spotlight.imageUrl}

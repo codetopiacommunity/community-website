@@ -72,7 +72,7 @@ export function EventsClient({ initialEvents }: EventsClientProps) {
 
   return (
     <div className="w-full flex flex-col">
-      {/* Filters — full-width top border, content contained */}
+      {/* Filters */}
       <div className="w-full">
         <div className={`${cx} pt-12 pb-8 flex flex-col gap-8`}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
@@ -142,8 +142,8 @@ export function EventsClient({ initialEvents }: EventsClientProps) {
         </div>
       </div>
 
-      {/* Table header — full-width borders, content contained */}
-      <div className="hidden lg:block w-full border-b border-zinc-800">
+      {/* Table header */}
+      <div className="hidden lg:block w-full">
         <div
           className={`uppercase tracking-widest ${cx} grid grid-cols-[1.5fr_2fr_4fr_1fr] gap-6 py-6 text-zinc-500 font-sans text-xs`}
         >
@@ -156,7 +156,7 @@ export function EventsClient({ initialEvents }: EventsClientProps) {
 
       {/* Rows */}
       {filteredEvents.length === 0 ? (
-        <div className="w-full border-b border-zinc-800">
+        <div className="w-full">
           <div className={cx}>
             <EmptyState
               title="No events match these filters"
@@ -179,7 +179,7 @@ export function EventsClient({ initialEvents }: EventsClientProps) {
         filteredEvents.map((item, index) => (
           <div
             key={item.id}
-            className="group relative w-full border-b border-zinc-800 transition-colors hover:bg-zinc-900/30 overflow-hidden"
+            className="group relative w-full border-b border-zinc-800 last:border-b-0 transition-colors hover:bg-zinc-900/30 overflow-hidden"
           >
             <div
               className={`${cx} flex flex-col lg:grid lg:grid-cols-[1.5fr_2fr_4fr_1fr] items-start lg:items-center gap-6 py-12`}
@@ -207,10 +207,10 @@ export function EventsClient({ initialEvents }: EventsClientProps) {
                   </div>
                 </div>
                 <span
-                  className={`uppercase tracking-widest inline-flex items-center px-4 py-1 font-sans text-xs font-bold border rounded-none transition-colors ${
+                  className={`uppercase tracking-widest inline-flex items-center font-sans text-xs font-bold ${
                     getEventStatus(item) === "LIVE"
-                      ? "border-green-500/40 text-[#00D154]"
-                      : "border-zinc-700 text-zinc-400"
+                      ? "text-[#00D154]"
+                      : "text-zinc-400"
                   }`}
                 >
                   {STATUS_LABELS[getEventStatus(item)] ?? getEventStatus(item)}
@@ -250,7 +250,7 @@ export function EventsClient({ initialEvents }: EventsClientProps) {
                       );
                     }
                     return (
-                      <div className="uppercase tracking-widest flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold bg-zinc-900 text-white/10 border border-zinc-500/10 cursor-not-allowed">
+                      <div className="uppercase tracking-widest flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold bg-zinc-900 text-white/10 cursor-not-allowed">
                         Finished
                         <ArrowUpRight className="w-4 h-4 opacity-5" />
                       </div>
@@ -283,7 +283,7 @@ export function EventsClient({ initialEvents }: EventsClientProps) {
                           </Link>
                         )}
                       {status === "UPCOMING" && !item.reserveSpotLink && (
-                        <div className="uppercase tracking-widest flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold bg-zinc-900 text-zinc-400 border border-zinc-800">
+                        <div className="uppercase tracking-widest flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold bg-zinc-900 text-zinc-400">
                           Coming soon
                           <Clock className="w-4 h-4 opacity-20" />
                         </div>

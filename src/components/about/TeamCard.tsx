@@ -93,7 +93,7 @@ export function TeamCard({ member, onSelect }: TeamCardProps) {
     <button
       type="button"
       onClick={() => onSelect?.(member)}
-      className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden border border-zinc-900 bg-black text-left transition-all hover:bg-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden bg-black text-left transition-all hover:bg-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       {/* Visual Asset: Grayscale Image */}
       <span className="relative block h-full w-full overflow-hidden">
