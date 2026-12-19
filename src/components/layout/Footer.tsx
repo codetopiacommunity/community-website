@@ -17,7 +17,6 @@ import { SiBluesky } from "react-icons/si";
 import logo from "@/assets/images/logos/codetopia-community.png";
 import { Newsletter } from "@/components/home/Newsletter";
 import { Container } from "@/components/layout/Container";
-import { FooterWordmark } from "@/components/layout/FooterWordmark";
 
 const linkColumns = [
   {
@@ -110,9 +109,7 @@ const socialIcons = [
 
 export function Footer() {
   return (
-    <footer className="w-full bg-black text-white border-t border-zinc-900">
-      <FooterWordmark />
-
+    <footer className="w-full bg-black text-white">
       <Container className="px-4 pt-16 pb-12">
         {/* Brand beside the links only once there is room for both; below
             that it sits on top, so it is never squeezed into a sliver. */}

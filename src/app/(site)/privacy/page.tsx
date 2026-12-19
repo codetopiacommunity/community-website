@@ -21,11 +21,11 @@ export default function PrivacyPage() {
       {/* Sections */}
       <section className="pb-32">
         <Container className="px-4">
-          <div className="flex flex-col gap-px bg-zinc-900">
+          <div className="flex flex-col">
             {sections.map((s) => (
               <div
                 key={s.title}
-                className="bg-black p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16"
+                className="px-2 py-6 md:py-8 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16"
               >
                 <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
                   {s.title}
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
               </div>
             ))}
             {/* Contact */}
-            <div className="bg-black p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16">
+            <div className="px-2 py-6 md:py-8 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16">
               <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
                 Contact
               </p>

@@ -4,7 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import logo from "@/assets/images/logos/codetopia-community.png";
 import { Container } from "./Container";
 import { FeaturedCareerBanner } from "./FeaturedCareerBanner";
@@ -285,7 +285,16 @@ export function Header() {
   const [expandedMobileItem, setExpandedMobileItem] = useState<string | null>(
     null,
   );
+  const [isScrolled, setIsScrolled] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // The line only earns its place once content is passing under the menu.
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleMouseEnter = (label: string) => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -300,7 +309,11 @@ export function Header() {
     <>
       <FeaturedCareerBanner />
       <div className="sticky top-0 z-50 w-full relative">
-        <header className="w-full bg-black/95 backdrop-blur-sm text-white border-b border-zinc-900">
+        <header
+          className={`w-full bg-black/95 backdrop-blur-sm text-white border-b transition-colors duration-200 ${
+            isScrolled ? "border-zinc-900" : "border-transparent"
+          }`}
+        >
           <Container className="flex h-20 items-center justify-between px-4 md:px-6">
             {/* Logo */}
             <Link

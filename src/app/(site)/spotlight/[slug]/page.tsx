@@ -23,7 +23,7 @@ function nameFontSize(name: string) {
 
 // Used to build absolute URLs for the share card.
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://codetopia.community";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://community.codetopia.org";
 
 export async function generateMetadata({
   params,
@@ -150,7 +150,7 @@ export default async function SpotlightDetailPage({
 
               {/* The teaser as a standfirst: larger and brighter than the
                   body, so the piece opens on the sentence that sums it up. */}
-              <p className="border-t border-zinc-900 pt-8 text-white text-xl sm:text-2xl font-mono leading-relaxed break-words">
+              <p className="text-white text-xl sm:text-2xl font-mono leading-relaxed break-words">
                 {spotlight.contribution}
               </p>
 
@@ -164,7 +164,7 @@ export default async function SpotlightDetailPage({
                 </div>
               )}
 
-              <div className="border-t border-zinc-900 pt-6">
+              <div>
                 <SpotlightShare url={url} name={spotlight.name} />
               </div>
 
