@@ -17,6 +17,7 @@ import { SiBluesky } from "react-icons/si";
 import logo from "@/assets/images/logos/codetopia-community.png";
 import { Newsletter } from "@/components/home/Newsletter";
 import { Container } from "@/components/layout/Container";
+import { CookieSettingsButton } from "@/components/privacy/CookieSettingsButton";
 
 const linkColumns = [
   {
@@ -217,7 +218,7 @@ export function Footer() {
           >
             &copy; {new Date().getFullYear()} Codetopia. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <p className="font-sans text-xs text-zinc-400 uppercase tracking-widest">
               A{" "}
               <a
@@ -236,6 +237,13 @@ export function Footer() {
             >
               Privacy
             </Link>
+            <Link
+              href="/terms"
+              className="font-sans text-xs text-zinc-400 uppercase tracking-widest hover:text-white transition-colors"
+            >
+              Terms
+            </Link>
+            <CookieSettingsButton className="font-sans text-xs text-zinc-400 uppercase tracking-widest hover:text-white transition-colors" />
           </div>
         </Container>
       </div>

@@ -12,7 +12,7 @@ export default function PrivacyPage() {
               Privacy policy
             </h1>
             <p className="text-zinc-400 font-mono text-sm">
-              Last updated: April 2026
+              Last updated: December 2026
             </p>
           </div>
         </Container>

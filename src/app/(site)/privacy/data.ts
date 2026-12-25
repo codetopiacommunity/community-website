@@ -17,7 +17,11 @@ export const sections = [
   },
   {
     title: "Analytics",
-    body: "We use Vercel Analytics to understand how visitors use this site. Vercel Analytics is cookieless and does not collect personally identifiable information. No cookies are set, and no data is linked to individual users.",
+    body: "If you allow it, we use Vercel Analytics to count which pages are visited. It sets no cookies and does not tell us who you are. It stays off until you agree, and you can change your mind at any time with Cookie settings at the bottom of every page.",
+  },
+  {
+    title: "Cookies and Storage",
+    body: "We store your cookie choice in your browser so we do not ask again. If you are an admin, we also store what is needed to keep you signed in. Videos come from YouTube and load only when you press play. YouTube may then store data in your browser under its own privacy policy.",
   },
   {
     title: "Third-Party Services",
@@ -25,7 +29,7 @@ export const sections = [
   },
   {
     title: "Your Rights",
-    body: "You have the right to access, correct, or request deletion of your personal data at any time. To exercise these rights, contact us at the email below.",
+    body: "You can ask for a copy of your data, have it corrected or deleted, or take back a permission you gave. Email us at the address below. You can also complain to the data protection authority where you live.",
   },
   {
     title: "Changes to This Policy",
