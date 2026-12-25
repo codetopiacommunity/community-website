@@ -84,7 +84,7 @@ function Banner({
                       Visit statistics
                     </span>
                     <span className="text-zinc-400">
-                      Which pages are opened, counted by Vercel. No names.
+                      Which pages are opened. No names.
                     </span>
                   </span>
                 </label>

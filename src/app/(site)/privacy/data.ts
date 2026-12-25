@@ -17,7 +17,7 @@ export const sections = [
   },
   {
     title: "Analytics",
-    body: "If you allow it, we use Vercel Analytics to count which pages are visited. It sets no cookies and does not tell us who you are. It stays off until you agree, and you can change your mind at any time with Cookie settings at the bottom of every page.",
+    body: "If you allow it, we count which pages are visited. This sets no cookies and does not tell us who you are. It stays off until you agree, and you can change your mind at any time with Cookie settings at the bottom of every page.",
   },
   {
     title: "Cookies and Storage",
@@ -25,7 +25,7 @@ export const sections = [
   },
   {
     title: "Third-Party Services",
-    body: "This site is hosted on Vercel. Our mailing list and email delivery are handled by Resend. These services may process data on our behalf under their own privacy policies. We do not sell your data to any third party.",
+    body: "Other companies host this site and send our emails. They may only use your data to do that work for us. We do not sell your data to any third party.",
   },
   {
     title: "Your Rights",
