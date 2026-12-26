@@ -44,14 +44,14 @@ export function GalleryGridIsland() {
                 <Link
                   key={album.slug}
                   href={`/gallery/${album.slug}`}
-                  className="group relative overflow-hidden bg-black block border border-zinc-900"
+                  className="group relative overflow-hidden bg-ink block border border-zinc-800"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
                       src={album.coverImage}
                       alt={album.title}
                       fill
-                      className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                      className="object-cover group-hover:scale-105 transition-all duration-700"
                     />
                     <div className="absolute top-4 left-4">
                       <span className="uppercase tracking-widest bg-black/80 text-zinc-400 font-sans text-xs px-3 py-1">
@@ -64,7 +64,7 @@ export function GalleryGridIsland() {
                       </span>
                     </div>
                   </div>
-                  <div className="p-6 border-t border-zinc-900 flex items-end justify-between">
+                  <div className="p-6 border-t border-zinc-800 flex items-end justify-between">
                     <div>
                       <p className="uppercase tracking-tight text-white font-bold text-xl font-sans leading-tight group-hover:text-zinc-300 transition-colors">
                         {album.title}

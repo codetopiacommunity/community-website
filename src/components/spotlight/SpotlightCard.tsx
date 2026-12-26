@@ -27,16 +27,16 @@ export function SpotlightFeature({
 
   return (
     <div className="flex flex-col gap-8">
-      <article className="group relative w-full h-[90vh] min-h-[600px] max-h-[1000px] overflow-hidden border border-zinc-900 bg-zinc-950">
+      <article className="group relative w-full h-[90vh] min-h-[600px] max-h-[1000px] overflow-hidden border border-zinc-800 bg-ink-raised">
         <Image
           src={cloudinaryFill(spotlight.imageUrl, 2000, 1100)}
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-[center_25%] grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="object-cover object-[center_25%] transition-all duration-700 scale-100 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           priority={priority}
         />
-        <span className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black via-black/80 via-35% to-transparent" />
+        <span className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-ink via-ink/80 via-35% to-transparent" />
 
         {/* A stretched link, so the whole photo opens the feature without
             wrapping the socials (anchors of their own) in another anchor. */}
@@ -84,7 +84,7 @@ export function SpotlightFeature({
 
       <Link
         href={href}
-        className="uppercase tracking-widest group/read self-start inline-flex items-center gap-3 bg-white text-black px-8 py-4 font-bold text-xs font-sans transition-colors duration-300 hover:bg-zinc-200"
+        className="uppercase tracking-widest group/read self-start inline-flex items-center gap-3 bg-brand text-black px-8 py-4 font-bold text-xs font-sans transition-colors duration-300 hover:bg-brand-light"
       >
         Read the feature
         <ArrowRight className="w-4 h-4 transition-transform group-hover/read:translate-x-1 motion-reduce:transition-none" />
@@ -102,16 +102,16 @@ export function SpotlightCard({ spotlight }: { spotlight: Spotlight }) {
   return (
     <Link
       href={`/spotlight/${spotlightHandle(spotlight)}`}
-      className="group relative block aspect-[4/5] w-full overflow-hidden border border-zinc-900 bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="group relative block aspect-[4/5] w-full overflow-hidden border border-zinc-800 bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <Image
         src={spotlight.imageUrl}
         alt=""
         fill
         sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-        className="object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        className="object-cover object-top transition-all duration-700 scale-100 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
-      <span className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/30 to-transparent group-hover:from-black/90 group-hover:via-black/50 transition-colors duration-700" />
+      <span className="absolute inset-0 z-10 bg-gradient-to-t from-ink via-ink/30 to-transparent group-hover:from-ink/90 group-hover:via-ink/50 transition-colors duration-700" />
 
       {/* Shown on hover: the card opens their feature. */}
       <span className="absolute top-2 right-2 z-20 inline-flex h-8 w-8 items-center justify-center bg-white text-black opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">

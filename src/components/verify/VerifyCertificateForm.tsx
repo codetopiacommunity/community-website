@@ -77,13 +77,13 @@ export function VerifyCertificateForm({
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="e.g. CT-26-ABCD-EFGH-JKMN"
-          className="uppercase tracking-widest tracking-normal flex-1 border border-zinc-800 bg-black px-4 py-3 text-center font-mono text-sm text-white placeholder:text-center placeholder: placeholder:text-zinc-500 placeholder:normal-case outline-none transition-colors focus:border-white sm:text-left sm:placeholder:text-left"
+          className="uppercase tracking-widest tracking-normal flex-1 border border-zinc-700 bg-ink px-4 py-3 text-center font-mono text-sm text-white placeholder:text-center placeholder: placeholder:text-zinc-400 placeholder:normal-case outline-none transition-colors focus:border-white sm:text-left sm:placeholder:text-left"
           disabled={status === "loading"}
         />
         <button
           type="submit"
           disabled={status === "loading" || !code.trim()}
-          className="uppercase tracking-widest bg-white px-8 py-3 font-sans text-xs font-bold text-black transition-colors hover:bg-zinc-200 disabled:opacity-40"
+          className="uppercase tracking-widest bg-brand px-8 py-3 font-sans text-xs font-bold text-black transition-colors hover:bg-brand-light disabled:opacity-40"
         >
           {status === "loading" ? "Checking…" : "Verify"}
         </button>
@@ -91,7 +91,7 @@ export function VerifyCertificateForm({
 
       <div className="mt-8">
         {status === "not_found" && (
-          <div className="border border-zinc-800 bg-zinc-950 px-5 py-8 text-center">
+          <div className="border border-zinc-700 bg-ink-raised px-5 py-8 text-center">
             <p className="uppercase tracking-widest font-sans text-xs text-zinc-400">
               No certificate matches that code. Check it and try again.
             </p>
@@ -108,7 +108,7 @@ export function VerifyCertificateForm({
         )}
 
         {status === "found" && certificate && (
-          <div className="border border-zinc-800 bg-zinc-950 px-6 py-10 md:px-10">
+          <div className="border border-zinc-700 bg-ink-raised px-6 py-10 md:px-10">
             <div className="mb-6 flex flex-col items-center text-center">
               {certificate.status === "revoked" ? (
                 <XCircle
@@ -148,7 +148,7 @@ export function VerifyCertificateForm({
             </div>
 
             {certificate.artworkUrl && (
-              <div className="mx-auto mt-6 max-w-sm border border-zinc-900">
+              <div className="mx-auto mt-6 max-w-sm border border-zinc-800">
                 {isPdfUrl(certificate.artworkUrl) ? (
                   <a
                     href={certificate.artworkUrl}
@@ -176,7 +176,7 @@ export function VerifyCertificateForm({
             )}
 
             {certificate.status === "revoked" && (
-              <p className="mt-6 border-t border-zinc-900 pt-6 text-center font-mono text-xs text-zinc-400">
+              <p className="mt-6 border-t border-zinc-800 pt-6 text-center font-mono text-xs text-zinc-400">
                 This certificate has been revoked and is no longer valid.
               </p>
             )}

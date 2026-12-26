@@ -86,7 +86,7 @@ export default async function SpotlightDetailPage({
     // overflow-x-clip rather than overflow-hidden: it trims the oversized
     // name without becoming a scroll container, which would stop the photo
     // from sticking beside the story.
-    <div className="relative flex-1 bg-black text-white min-h-screen overflow-x-clip">
+    <div className="relative flex-1 bg-ink text-white min-h-screen overflow-x-clip">
       {/* Their name, huge and faint, across the top of the page, the same
           touch as the portal profile. Its lower half fades out under the
           start of the page, so it never sits under the story, and it is
@@ -150,7 +150,7 @@ export default async function SpotlightDetailPage({
 
               {/* The teaser as a standfirst: larger and brighter than the
                   body, so the piece opens on the sentence that sums it up. */}
-              <p className="border-t border-zinc-900 pt-8 text-white text-xl sm:text-2xl font-mono leading-relaxed break-words">
+              <p className="border-t border-zinc-800 pt-8 text-white text-xl sm:text-2xl font-mono leading-relaxed break-words">
                 {spotlight.contribution}
               </p>
 
@@ -164,7 +164,7 @@ export default async function SpotlightDetailPage({
                 </div>
               )}
 
-              <div className="border-t border-zinc-900 pt-6">
+              <div className="border-t border-zinc-800 pt-6">
                 <SpotlightShare url={url} name={spotlight.name} />
               </div>
 

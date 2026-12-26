@@ -10,7 +10,7 @@ import {
 
 export default function CodeOfConductPage() {
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="flex-1 bg-ink text-white min-h-screen">
       <PageHeader title="Code of conduct">
         How we treat each other, and what happens when someone doesn't.
       </PageHeader>
@@ -140,7 +140,7 @@ export default function CodeOfConductPage() {
             </p>
             <a
               href="mailto:codetopiancommunity@gmail.com"
-              className="uppercase tracking-widest inline-flex items-center gap-3 bg-white text-black font-bold text-xs px-8 py-4 hover:bg-zinc-200 transition-colors font-sans group"
+              className="uppercase tracking-widest inline-flex items-center gap-3 bg-brand text-black font-bold text-xs px-8 py-4 hover:bg-brand-light transition-colors font-sans group"
             >
               REPORT AN INCIDENT{" "}
               <FaArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />

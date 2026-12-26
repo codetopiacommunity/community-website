@@ -59,7 +59,7 @@ export default function WorkWithUsPage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative w-full pt-32 pb-20 md:pt-44 md:pb-28 bg-black overflow-hidden">
+      <section className="relative w-full pt-32 pb-20 md:pt-44 md:pb-28 bg-ink overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0"

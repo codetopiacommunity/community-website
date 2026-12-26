@@ -15,12 +15,13 @@ const WORDS = ["grow.", "collaborate.", "lead.", "build.", "ship.", "connect."];
  */
 export function Hero() {
   return (
-    <section className="relative w-full min-h-[calc(100svh-80px)] flex flex-col bg-black">
+    <section className="relative w-full min-h-[calc(100svh-80px)] flex flex-col bg-ink">
       <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat grayscale opacity-55"
+        className="absolute inset-0 z-0 bg-no-repeat bg-[length:auto_70%] bg-[position:18%_0%] md:bg-cover md:bg-bottom"
         style={{ backgroundImage: `url('${heroBg.src}')` }}
       />
-      <div className="absolute inset-0 z-0 bg-black/50" />
+      {/* Light over the faces, dark behind the text at the bottom. */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-t from-ink from-38% via-ink/50 via-60% to-ink/10 md:from-0% md:via-50% md:via-ink/60 md:to-ink/25" />
       <div
         aria-hidden="true"
         className="absolute inset-0 z-0"
@@ -35,13 +36,13 @@ export function Hero() {
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at center, transparent 30%, black 100%)",
+            "radial-gradient(ellipse at center, transparent 55%, rgba(24,24,27,0.5) 100%)",
         }}
       />
 
       {/* Main content */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center px-0 pt-16 pb-24">
-        <Container className="flex flex-col gap-16">
+      <div className="relative z-10 flex-1 flex flex-col justify-end px-0 pt-16 pb-16">
+        <Container className="flex flex-col gap-10 md:gap-12">
           {/* Headline */}
           <div className="tracking-tighter uppercase text-[13vw] md:text-[10vw] lg:text-[8.5vw] xl:text-[7.5vw] font-bold text-white leading-[0.88] font-sans">
             <span>Where builders</span>
@@ -52,7 +53,7 @@ export function Hero() {
               each other. CSS animation with staggered delays cycles visibility.
               No JS needed — works identically on every device.
             */}
-            <span style={{ display: "inline-grid" }}>
+            <span className="text-brand" style={{ display: "inline-grid" }}>
               {WORDS.map((word, i) => (
                 <span
                   key={word}
@@ -71,22 +72,15 @@ export function Hero() {
 
           {/* Description + CTA */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
-            <p className="text-zinc-400 text-base md:text-lg font-mono leading-relaxed max-w-md">
+            <p className="text-zinc-100 text-base md:text-lg font-mono leading-relaxed max-w-md">
               An open community where people in tech do real work together,
               reviewed by people who know the craft.
             </p>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
               <Link
-                href="/about"
-                className="uppercase tracking-widest group inline-flex items-center gap-3 bg-transparent text-white px-8 py-4 font-bold text-xs font-sans border border-zinc-600 hover:border-white hover:bg-white hover:text-black transition-colors duration-300"
-              >
-                About us
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-              <Link
                 href={JOIN_URL}
-                className="uppercase tracking-widest group inline-flex items-center gap-3 bg-white text-black px-8 py-4 font-bold text-xs font-sans transition-all duration-300 hover:bg-zinc-100 border border-white"
+                className="uppercase tracking-widest group inline-flex items-center gap-3 bg-brand text-black px-8 py-4 font-bold text-xs font-sans transition-all duration-300 hover:bg-brand-light border border-brand"
               >
                 Join the community
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

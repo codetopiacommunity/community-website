@@ -2,53 +2,34 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  FaFacebookF,
-  FaGithub,
   FaInstagram,
   FaLinkedinIn,
-  FaMastodon,
-  FaThreads,
-  FaTiktok,
   FaWhatsapp,
   FaXTwitter,
   FaYoutube,
 } from "react-icons/fa6";
-import { SiBluesky } from "react-icons/si";
 import logo from "@/assets/images/logos/codetopia-community.png";
 import { Newsletter } from "@/components/home/Newsletter";
 import { Container } from "@/components/layout/Container";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
 
+// What the menu above leaves out. Pages already in the menu are not repeated.
 const linkColumns = [
-  {
-    title: "Get started",
-    links: [
-      { name: "How-Tos", href: "/howtos" },
-      {
-        name: "Join the community",
-        href: "/howtos/getting-started/join-the-community",
-      },
-      { name: "Help out", href: "/howtos/contributing/help-out" },
-    ],
-  },
   {
     title: "Community",
     links: [
-      { name: "Events", href: "/events" },
-      { name: "Gallery", href: "/gallery" },
       { name: "The team", href: "/team" },
       { name: "Spotlight", href: "/spotlight" },
       { name: "Wall of Impact", href: "/wall-of-impact" },
-      { name: "Articles", href: "/articles" },
+      { name: "Gallery", href: "/gallery" },
     ],
   },
   {
-    title: "About",
+    title: "More",
     links: [
-      { name: "About us", href: "/about" },
-      { name: "Code of conduct", href: "/code-of-conduct" },
+      { name: "Help out", href: "/howtos/contributing/help-out" },
       { name: "Work with us", href: "/work-with-us" },
-      { name: "Careers", href: "/careers" },
+      { name: "Code of conduct", href: "/code-of-conduct" },
       { name: "Verify a certificate", href: "/verify" },
     ],
   },
@@ -67,50 +48,20 @@ const socialIcons = [
   },
   { icon: FaXTwitter, href: "https://x.com/codetopiacomm", label: "X" },
   {
-    icon: FaFacebookF,
-    href: "https://www.facebook.com/codetopiacommunity",
-    label: "Facebook",
-  },
-  {
     icon: FaInstagram,
     href: "https://www.instagram.com/codetopiacommunity/",
     label: "Instagram",
-  },
-  {
-    icon: FaThreads,
-    href: "http://www.threads.com/codetopiacommunity/",
-    label: "Threads",
-  },
-  {
-    icon: FaTiktok,
-    href: "https://www.tiktok.com/@codetopiacommunity",
-    label: "TikTok",
-  },
-  {
-    icon: SiBluesky,
-    href: "https://bsky.app/profile/codetopiacommunity.bsky.social",
-    label: "Bluesky",
-  },
-  {
-    icon: FaMastodon,
-    href: "https://mastodon.social/@codetopiacommunity",
-    label: "Mastodon",
   },
   {
     icon: FaWhatsapp,
     href: "https://whatsapp.com/channel/0029VaFHtkR8KMqpEVu24v2o",
     label: "WhatsApp",
   },
-  {
-    icon: FaGithub,
-    href: "https://github.com/codetopiacommunity",
-    label: "GitHub",
-  },
 ];
 
 export function Footer() {
   return (
-    <footer className="w-full bg-black text-white border-t border-zinc-900">
+    <footer className="w-full bg-ink text-white border-t border-zinc-800">
       <FooterWordmark />
 
       <Container className="px-4 pt-16 pb-12">
@@ -148,8 +99,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Links, grouped like the menu */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-10 xl:gap-14">
+          {/* Links */}
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 md:gap-10 xl:gap-20">
             {linkColumns.map((column) => (
               <div key={column.title} className="flex flex-col gap-4">
                 <p className="font-sans text-sm font-black text-white uppercase tracking-tighter">

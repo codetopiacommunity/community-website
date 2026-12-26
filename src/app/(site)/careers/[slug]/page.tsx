@@ -46,7 +46,7 @@ export default async function CareerDetailPage({
   const desc = career;
 
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="flex-1 bg-ink text-white min-h-screen">
       {/* Top bar */}
       <div className="w-full pt-28 pb-0">
         <Container className="px-4">
@@ -73,11 +73,11 @@ export default async function CareerDetailPage({
                     Featured
                   </span>
                 )}
-                <span className="uppercase tracking-widest font-sans text-xs border border-zinc-800 text-zinc-400 px-2 py-1">
+                <span className="uppercase tracking-widest font-sans text-xs border border-zinc-700 text-zinc-400 px-2 py-1">
                   {career.type}
                 </span>
                 {desc.duration && (
-                  <span className="uppercase tracking-widest font-sans text-xs border border-zinc-800 text-zinc-400 px-2 py-1 flex items-center gap-1">
+                  <span className="uppercase tracking-widest font-sans text-xs border border-zinc-700 text-zinc-400 px-2 py-1 flex items-center gap-1">
                     <Timer className="h-2.5 w-2.5" />
                     {desc.duration}
                   </span>
@@ -86,7 +86,7 @@ export default async function CareerDetailPage({
                   className={`uppercase tracking-widest font-sans text-xs px-2 py-1 font-bold ${
                     isUrgent
                       ? "bg-red-500/10 text-red-400 border border-red-500/20"
-                      : "bg-zinc-900 text-zinc-400 border border-zinc-800"
+                      : "bg-ink-raised text-zinc-400 border border-zinc-700"
                   }`}
                 >
                   {daysLeft === 0
@@ -136,13 +136,13 @@ export default async function CareerDetailPage({
                   href={career.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="uppercase tracking-widest group flex items-center justify-between gap-6 px-8 py-5 bg-white text-black font-sans text-xs font-bold hover:bg-zinc-200 transition-all"
+                  className="uppercase tracking-widest group flex items-center justify-between gap-6 px-8 py-5 bg-brand text-black font-sans text-xs font-bold hover:bg-brand-light transition-all"
                 >
                   Apply now
                   <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
               ) : (
-                <div className="uppercase tracking-widest flex items-center gap-4 px-8 py-5 bg-zinc-900 text-zinc-400 font-sans text-xs font-bold border border-zinc-800 cursor-not-allowed">
+                <div className="uppercase tracking-widest flex items-center gap-4 px-8 py-5 bg-ink-raised text-zinc-400 font-sans text-xs font-bold border border-zinc-700 cursor-not-allowed">
                   <Briefcase className="w-4 h-4" />
                   No application link
                 </div>
@@ -177,7 +177,7 @@ export default async function CareerDetailPage({
                   <span className="uppercase tracking-widest font-sans text-xs text-zinc-400 flex items-center gap-3">
                     <span className="text-zinc-400">02 /</span> Responsibilities
                   </span>
-                  <ul className="flex flex-col divide-y divide-zinc-900">
+                  <ul className="flex flex-col divide-y divide-zinc-800">
                     {desc.responsibilities.map((item, i) => (
                       <li
                         key={item}
@@ -202,7 +202,7 @@ export default async function CareerDetailPage({
                     <span className="text-zinc-400">03 /</span> Requirements
                     &amp; Skills
                   </span>
-                  <ul className="flex flex-col divide-y divide-zinc-900">
+                  <ul className="flex flex-col divide-y divide-zinc-800">
                     {career.requirements.map((req, i) => (
                       <li
                         key={req}
@@ -275,7 +275,7 @@ export default async function CareerDetailPage({
             <aside className="flex flex-col gap-6">
               <div className="sticky top-36 flex flex-col gap-4">
                 {/* Summary card */}
-                <div className="border border-zinc-800 bg-zinc-950 p-6 flex flex-col gap-5">
+                <div className="border border-zinc-700 bg-ink-raised p-6 flex flex-col gap-5">
                   <span className="uppercase tracking-widest font-sans text-xs text-zinc-400">
                     Position summary
                   </span>
@@ -327,7 +327,7 @@ export default async function CareerDetailPage({
                     className={`flex items-center justify-between p-3 border ${
                       isUrgent
                         ? "border-red-500/20 bg-red-500/5"
-                        : "border-zinc-800 bg-zinc-900"
+                        : "border-zinc-700 bg-ink-raised"
                     }`}
                   >
                     <span className="uppercase tracking-widest font-sans text-xs text-zinc-400">
@@ -353,13 +353,13 @@ export default async function CareerDetailPage({
                     href={career.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="uppercase tracking-widest group flex items-center justify-between px-6 py-4 bg-white text-black font-sans text-xs font-bold hover:bg-zinc-200 transition-all"
+                    className="uppercase tracking-widest group flex items-center justify-between px-6 py-4 bg-brand text-black font-sans text-xs font-bold hover:bg-brand-light transition-all"
                   >
                     Apply now
                     <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </Link>
                 ) : (
-                  <div className="uppercase tracking-widest flex items-center justify-between px-6 py-4 bg-zinc-900 text-zinc-400 font-sans text-xs font-bold border border-zinc-800 cursor-not-allowed">
+                  <div className="uppercase tracking-widest flex items-center justify-between px-6 py-4 bg-ink-raised text-zinc-400 font-sans text-xs font-bold border border-zinc-700 cursor-not-allowed">
                     No application link
                     <ArrowUpRight className="w-4 h-4 opacity-20" />
                   </div>

@@ -151,7 +151,7 @@ export default async function AboutPage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative w-full pt-32 pb-20 md:pt-44 md:pb-28 bg-black overflow-hidden">
+      <section className="relative w-full pt-32 pb-20 md:pt-44 md:pb-28 bg-ink overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0"
@@ -429,13 +429,11 @@ export default async function AboutPage() {
               label: "Ways to contribute and volunteer",
               href: CONTRIBUTE_GUIDE,
             },
-            { label: "What's coming up", href: "/events" },
-            { label: "Code of Conduct", href: "/code-of-conduct" },
           ].map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="font-mono text-sm text-zinc-400 border-b border-zinc-800 pb-1 hover:text-white hover:border-white transition-colors duration-200"
+              className="font-mono text-sm text-zinc-400 border-b border-zinc-700 pb-1 hover:text-white hover:border-white transition-colors duration-200"
             >
               {link.label}
             </Link>

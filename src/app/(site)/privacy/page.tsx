@@ -3,9 +3,9 @@ import { sections } from "./data";
 
 export default function PrivacyPage() {
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="flex-1 bg-ink text-white min-h-screen">
       {/* Hero */}
-      <section className="w-full pt-32 pb-16 bg-black">
+      <section className="w-full pt-32 pb-16 bg-ink">
         <Container className="px-4">
           <div className="px-2">
             <h1 className="uppercase tracking-tighter text-4xl md:text-6xl font-bold mb-6 leading-tight font-sans">
@@ -21,11 +21,11 @@ export default function PrivacyPage() {
       {/* Sections */}
       <section className="pb-32">
         <Container className="px-4">
-          <div className="flex flex-col gap-px bg-zinc-900">
+          <div className="flex flex-col gap-px bg-ink-raised">
             {sections.map((s) => (
               <div
                 key={s.title}
-                className="bg-black p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16"
+                className="bg-ink p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16"
               >
                 <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
                   {s.title}
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
               </div>
             ))}
             {/* Contact */}
-            <div className="bg-black p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16">
+            <div className="bg-ink p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16">
               <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
                 Contact
               </p>

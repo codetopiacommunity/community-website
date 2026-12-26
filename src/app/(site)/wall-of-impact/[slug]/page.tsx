@@ -87,7 +87,7 @@ export default async function RecognitionDetailPage({
   const portalProfileUrl = getPortalProfileUrl(item.username);
 
   return (
-    <div className="flex-1 bg-black text-white min-h-screen pb-24 md:pb-40">
+    <div className="flex-1 bg-ink text-white min-h-screen pb-24 md:pb-40">
       <div className={`${cx} pt-7 sm:pt-8`}>
         <Link
           href="/wall-of-impact"
@@ -101,7 +101,7 @@ export default async function RecognitionDetailPage({
       {/* ── Masthead: portrait and billing, nothing between them ── */}
       <div className={`${cx} pt-10 sm:pt-14 md:pt-20`}>
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,300px)_1fr] gap-8 sm:gap-10 md:gap-14 md:items-end">
-          <div className="relative w-[62%] min-w-[180px] max-w-[260px] md:w-full md:max-w-none aspect-[4/5] overflow-hidden bg-zinc-950">
+          <div className="relative w-[62%] min-w-[180px] max-w-[260px] md:w-full md:max-w-none aspect-[4/5] overflow-hidden bg-ink-raised">
             {profileImage ? (
               // biome-ignore lint/performance/noImgElement: remote cloudinary/portal image
               <img
@@ -226,7 +226,7 @@ export default async function RecognitionDetailPage({
                     <p className="uppercase tracking-tight font-sans text-xl sm:text-2xl font-bold leading-none text-zinc-400 transition-colors group-hover:text-white [overflow-wrap:anywhere]">
                       {siblingName}
                     </p>
-                    <p className="uppercase tracking-widest font-sans text-xs text-zinc-700">
+                    <p className="uppercase tracking-widest font-sans text-xs text-zinc-400">
                       {sibling.period}
                     </p>
                   </Link>

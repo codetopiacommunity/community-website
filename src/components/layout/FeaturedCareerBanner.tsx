@@ -59,14 +59,14 @@ export function FeaturedCareerBanner() {
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: pause-on-hover is a progressive enhancement
     <div
-      className="relative w-full bg-black border-b border-zinc-800 overflow-hidden"
+      className="relative w-full bg-ink border-b border-zinc-700 overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Subtle animated gradient sweep */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent z-10" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black to-transparent z-10" />
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-ink to-transparent z-10" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-ink to-transparent z-10" />
       </div>
 
       <div className="relative z-20 flex items-center h-11 px-4 md:px-8 gap-4">
@@ -178,7 +178,7 @@ export function FeaturedCareerBanner() {
             href={career.link ?? "/careers"}
             target={career.link ? "_blank" : undefined}
             rel={career.link ? "noopener noreferrer" : undefined}
-            className="uppercase tracking-widest group flex items-center gap-1.5 font-sans text-xs font-bold text-black bg-white px-3 h-6 hover:bg-zinc-200 transition-colors whitespace-nowrap"
+            className="uppercase tracking-widest group flex items-center gap-1.5 font-sans text-xs font-bold text-black bg-brand px-3 h-6 hover:bg-brand-light transition-colors whitespace-nowrap"
           >
             Apply
             <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
@@ -188,7 +188,7 @@ export function FeaturedCareerBanner() {
 
       {/* Progress bar */}
       {hasMultiple && (
-        <div className="absolute bottom-0 left-0 h-[1px] w-full bg-zinc-900">
+        <div className="absolute bottom-0 left-0 h-[1px] w-full bg-ink-raised">
           <motion.div
             key={`${currentIndex}-${isPaused}`}
             initial={{ width: "0%" }}

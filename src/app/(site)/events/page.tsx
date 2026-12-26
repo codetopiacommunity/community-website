@@ -11,7 +11,7 @@ export default function EventsPage() {
       </PageHeader>
 
       {/* Ledger */}
-      <section className="w-full bg-black text-white z-20 relative pb-24">
+      <section className="w-full bg-ink text-white z-20 relative pb-24">
         <EventsLedger />
       </section>
     </>

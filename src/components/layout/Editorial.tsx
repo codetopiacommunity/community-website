@@ -11,7 +11,7 @@ import { Container } from "@/components/layout/Container";
 function SectionNumber({ num }: { num: string }) {
   return (
     <div className="lg:sticky lg:top-28">
-      <span className="font-sans font-bold text-3xl lg:text-5xl tracking-tight leading-none text-zinc-400 tabular-nums">
+      <span className="font-sans font-bold text-3xl lg:text-5xl tracking-tight leading-none text-brand tabular-nums">
         {num}
       </span>
     </div>
@@ -26,7 +26,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="w-full py-24 md:py-32 bg-black text-white">
+    <section className="w-full py-24 md:py-32 bg-ink text-white">
       <Container className="px-4">
         <div className="grid grid-cols-1 lg:grid-cols-[12rem_1fr] gap-8 lg:gap-16 items-start">
           <SectionNumber num={num} />
@@ -69,7 +69,7 @@ export function InlineLink({
 }) {
   const external = href.startsWith("http");
   const className =
-    "text-white underline underline-offset-4 decoration-zinc-600 hover:decoration-white transition-colors";
+    "text-white underline underline-offset-4 decoration-brand hover:text-brand transition-colors";
 
   if (external) {
     return (
@@ -100,7 +100,7 @@ export function LeadLink({
   return (
     <Link
       href={href}
-      className="uppercase tracking-[0.22em] group inline-flex items-center gap-3 self-start font-sans font-bold text-xs text-white border-b border-zinc-800 pb-2 hover:text-zinc-400 hover:border-zinc-600 transition-colors"
+      className="uppercase tracking-[0.22em] group inline-flex items-center gap-3 self-start font-sans font-bold text-xs text-white border-b border-zinc-700 pb-2 hover:text-zinc-400 hover:border-zinc-600 transition-colors"
     >
       {children}
       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

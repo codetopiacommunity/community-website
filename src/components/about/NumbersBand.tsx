@@ -13,7 +13,7 @@ export function NumbersBand({ stats }: { stats: AboutStat[] }) {
   if (stats.length < 3) return null;
 
   return (
-    <section className="w-full bg-black text-white py-20 md:py-28">
+    <section className="w-full bg-ink text-white py-20 md:py-28">
       <Container className="px-4">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-14">
           {stats.map((stat) => (

@@ -93,7 +93,7 @@ export function TeamCard({ member, onSelect }: TeamCardProps) {
     <button
       type="button"
       onClick={() => onSelect?.(member)}
-      className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden border border-zinc-900 bg-black text-left transition-all hover:bg-zinc-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden border border-zinc-800 bg-ink text-left transition-all hover:bg-ink-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       {/* Visual Asset: Grayscale Image */}
       <span className="relative block h-full w-full overflow-hidden">
@@ -103,10 +103,10 @@ export function TeamCard({ member, onSelect }: TeamCardProps) {
             alt=""
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-            className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-100 group-hover:scale-105"
+            className="object-cover transition-all duration-700 scale-100 group-hover:scale-105"
           />
         ) : (
-          <span className="flex h-full w-full items-center justify-center bg-zinc-950 text-white transition-all duration-700 group-hover:bg-zinc-900 group-hover:scale-105">
+          <span className="flex h-full w-full items-center justify-center bg-ink-raised text-white transition-all duration-700 group-hover:bg-ink-raised group-hover:scale-105">
             <span className="font-mono text-3xl font-bold text-zinc-300 sm:text-4xl md:text-5xl">
               {initials}
             </span>
@@ -114,7 +114,7 @@ export function TeamCard({ member, onSelect }: TeamCardProps) {
         )}
 
         {/* Subtle Gradient Overlays */}
-        <span className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent group-hover:from-black/90 group-hover:via-black/50 transition-all duration-700 z-10" />
+        <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent group-hover:from-ink/90 group-hover:via-ink/50 transition-all duration-700 z-10" />
 
         {/* Just the flag: the country is said for screen readers only. */}
         {countryFlag && (
@@ -201,7 +201,7 @@ export function TeamMemberModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
       <button
         type="button"
-        className="absolute inset-0 bg-black/95 backdrop-blur-xl cursor-default w-full h-full animate-in fade-in-0 duration-200"
+        className="absolute inset-0 bg-ink/95 backdrop-blur-xl cursor-default w-full h-full animate-in fade-in-0 duration-200"
         onClick={onClose}
         aria-label="Close profile"
       />
@@ -210,19 +210,19 @@ export function TeamMemberModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="team-member-modal-title"
-        className="relative w-full max-w-5xl bg-black border border-white/20 shadow-2xl flex flex-col sm:flex-row max-h-[90vh] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200"
+        className="relative w-full max-w-5xl bg-ink border border-white/20 shadow-2xl flex flex-col sm:flex-row max-h-[90vh] overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200"
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-50 text-white hover:rotate-90 transition-transform p-2 bg-black border border-zinc-800"
+          className="absolute top-4 right-4 z-50 text-white hover:rotate-90 transition-transform p-2 bg-ink border border-zinc-700"
           aria-label="Close profile"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Photo */}
-        <div className="relative w-full aspect-[4/3] sm:aspect-auto sm:w-[45%] sm:min-h-[460px] lg:min-h-[540px] bg-zinc-900 shrink-0">
+        <div className="relative w-full aspect-[4/3] sm:aspect-auto sm:w-[45%] sm:min-h-[460px] lg:min-h-[540px] bg-ink-raised shrink-0">
           {imageSource ? (
             <Image
               src={imageSource}
@@ -232,14 +232,14 @@ export function TeamMemberModal({
               className="object-cover object-center"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-zinc-950">
+            <div className="absolute inset-0 flex items-center justify-center bg-ink-raised">
               <span className="font-mono text-6xl lg:text-7xl font-bold text-zinc-400">
                 {initials}
               </span>
             </div>
           )}
           {/* The community's mark, on a soft shade so it reads over any photo. */}
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/80 to-transparent" />
           <Image
             src={logo}
             alt=""
@@ -292,7 +292,7 @@ export function TeamMemberModal({
                 {member.expertise.map((exp) => (
                   <span
                     key={exp}
-                    className="uppercase tracking-widest px-2.5 py-1 border border-zinc-800 bg-zinc-950 text-zinc-300 font-sans text-xs"
+                    className="uppercase tracking-widest px-2.5 py-1 border border-zinc-700 bg-ink-raised text-zinc-300 font-sans text-xs"
                   >
                     {exp}
                   </span>
@@ -306,7 +306,7 @@ export function TeamMemberModal({
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="uppercase tracking-widest group inline-flex w-fit items-center gap-3 bg-white text-black px-6 py-3.5 font-bold text-xs font-sans transition-colors duration-200 hover:bg-zinc-200"
+              className="uppercase tracking-widest group inline-flex w-fit items-center gap-3 bg-brand text-black px-6 py-3.5 font-bold text-xs font-sans transition-colors duration-200 hover:bg-brand-light"
             >
               View full profile
               <span className="sr-only"> (opens in a new tab)</span>

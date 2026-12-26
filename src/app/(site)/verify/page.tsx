@@ -17,7 +17,7 @@ export default async function VerifyPage({
   const { code } = await searchParams;
 
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="flex-1 bg-ink text-white min-h-screen">
       <PageHeader title="Verify a certificate">
         Enter the code printed on a Codetopia Community certificate to confirm
         it&rsquo;s real.

@@ -45,7 +45,7 @@ export default async function ImpactPage() {
   const entries = await loadEntries();
 
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="flex-1 bg-ink text-white min-h-screen">
       <PageHeader title="Wall of Impact">
         Members who made a real difference here. Team leads add them.{" "}
         <Link

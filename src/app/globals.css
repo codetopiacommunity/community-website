@@ -34,6 +34,17 @@ html {
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Our one accent: green, for work that has been checked. For actions
+     and small emphasis. As text, use it on dark backgrounds only: it is too
+     pale to read on white, where it works as a fill behind black text. */
+  --color-brand: #3fd97f;
+  --color-brand-light: #7ce8a8;
+
+  /* The page colour: a soft charcoal, easier on the eyes than pure black.
+     `ink-raised` is for panels and hovered rows sitting on it. */
+  --color-ink: #18181b;
+  --color-ink-raised: #232327;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-space-grotesk);
@@ -262,7 +273,7 @@ html {
 
 .dark {
   /* DARK MODE SEMANTICS */
-  --background: var(--grey-900);
+  --background: #18181b;
   --foreground: var(--grey-50);
 
   --card: var(--grey-800);
