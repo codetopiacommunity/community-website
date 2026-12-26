@@ -2,12 +2,18 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  FaFacebookF,
+  FaGithub,
   FaInstagram,
   FaLinkedinIn,
+  FaMastodon,
+  FaThreads,
+  FaTiktok,
   FaWhatsapp,
   FaXTwitter,
   FaYoutube,
 } from "react-icons/fa6";
+import { SiBluesky } from "react-icons/si";
 import logo from "@/assets/images/logos/codetopia-community.png";
 import { Newsletter } from "@/components/home/Newsletter";
 import { Container } from "@/components/layout/Container";
@@ -55,6 +61,36 @@ const socialIcons = [
     icon: FaWhatsapp,
     href: "https://whatsapp.com/channel/0029VaFHtkR8KMqpEVu24v2o",
     label: "WhatsApp",
+  },
+  {
+    icon: FaFacebookF,
+    href: "https://www.facebook.com/codetopiacommunity",
+    label: "Facebook",
+  },
+  {
+    icon: FaThreads,
+    href: "https://www.threads.com/@codetopiacommunity",
+    label: "Threads",
+  },
+  {
+    icon: FaTiktok,
+    href: "https://www.tiktok.com/@codetopiacommunity",
+    label: "TikTok",
+  },
+  {
+    icon: SiBluesky,
+    href: "https://bsky.app/profile/codetopiacommunity.bsky.social",
+    label: "Bluesky",
+  },
+  {
+    icon: FaMastodon,
+    href: "https://mastodon.social/@codetopiacommunity",
+    label: "Mastodon",
+  },
+  {
+    icon: FaGithub,
+    href: "https://github.com/codetopiacommunity",
+    label: "GitHub",
   },
 ];
 
