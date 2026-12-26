@@ -49,7 +49,7 @@ const SOCIAL_LINKS = [
     label: "GitHub",
     href: "https://github.com/codetopiacommunity",
   },
-  { name: "x", label: "X", href: "https://x.com/codetopiacom" },
+  { name: "x", label: "X", href: "https://x.com/codetopiacomm" },
   {
     name: "linkedin",
     label: "LinkedIn",
@@ -73,7 +73,7 @@ const SOCIAL_LINKS = [
   {
     name: "threads",
     label: "Threads",
-    href: "http://www.threads.com/codetopiacommunity/",
+    href: "https://www.threads.com/@codetopiacommunity",
   },
   {
     name: "bluesky",
@@ -88,7 +88,7 @@ const SOCIAL_LINKS = [
   {
     name: "tiktok",
     label: "TikTok",
-    href: "https://www.tiktok.com/@codetopiacom",
+    href: "https://www.tiktok.com/@codetopiacommunity",
   },
   {
     name: "whatsapp",
