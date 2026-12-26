@@ -58,7 +58,7 @@ function MemberCard({
         so every sibling card repaints too and the row flickers.
       */}
       <div
-        className={`relative ${CARD_ASPECT} w-full overflow-hidden [contain:paint] border border-zinc-700 bg-ink transition-colors duration-200 group-hover:border-zinc-500 group-focus-visible:border-white`}
+        className={`relative ${CARD_ASPECT} w-full overflow-hidden [contain:paint] border border-transparent bg-ink group-focus-visible:border-white`}
       >
         {imageSource ? (
           <Image
@@ -88,7 +88,7 @@ function MemberCard({
           flickering. The flat black is doing the legibility work anyway.
         */}
         {countryFlag && (
-          <span className="absolute right-1.5 top-1.5 z-10 inline-flex items-center border border-zinc-700 bg-black/70 px-1 py-0.5">
+          <span className="absolute right-1.5 top-1.5 z-10 inline-flex items-center bg-black/70 px-1 py-0.5">
             <span
               className={`fi fi-${countryFlag.code} text-xs leading-none`}
               role="img"

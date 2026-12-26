@@ -42,16 +42,20 @@ export function howtoHref(howto: Pick<HowtoSummary, "categorySlug" | "slug">) {
 const REVALIDATE_SECONDS = 300;
 
 async function listFiles(): Promise<string[]> {
-  const res = await fetch(TREE_URL, {
-    headers: {
-      Accept: "application/vnd.github+json",
-      // Optional: raises the limit from 60 calls an hour to 5,000.
-      ...(process.env.GITHUB_TOKEN && {
-        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
-      }),
-    },
-    next: { revalidate: REVALIDATE_SECONDS },
-  });
+  const request = (headers: Record<string, string> = {}) =>
+    fetch(TREE_URL, {
+      headers: { Accept: "application/vnd.github+json", ...headers },
+      next: { revalidate: REVALIDATE_SECONDS },
+    });
+
+  // Optional: a token raises the limit to 5,000 an hour. A rejected one would
+  // otherwise take every guide down, so fall back to asking without it.
+  const token = process.env.GITHUB_TOKEN;
+  let res = await request(token ? { Authorization: `Bearer ${token}` } : {});
+  if (res.status === 401 && token) {
+    console.error("GITHUB_TOKEN was rejected. Loading guides without it.");
+    res = await request();
+  }
   if (!res.ok) {
     console.error(`Howtos: GitHub answered ${res.status} for the file list`);
     // On the live site, fail the refresh so Next.js keeps serving the last

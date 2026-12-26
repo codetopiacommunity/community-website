@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import logo from "@/assets/images/logos/codetopia-community.png";
 import { Container } from "./Container";
 import { FeaturedCareerBanner } from "./FeaturedCareerBanner";
@@ -27,11 +27,24 @@ const isActive = (href: string, pathname: string) =>
 export function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // The line only earns its place once content is passing under the menu.
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       <FeaturedCareerBanner />
-      <header className="sticky top-0 z-50 w-full bg-ink/95 backdrop-blur-sm text-white border-b border-zinc-800">
+      <header
+        className={`sticky top-0 z-50 w-full bg-ink/95 backdrop-blur-sm text-white border-b transition-colors duration-200 ${
+          isScrolled ? "border-zinc-800" : "border-transparent"
+        }`}
+      >
         <Container className="flex h-20 items-center justify-between px-4 md:px-6">
           <Link
             href="/"

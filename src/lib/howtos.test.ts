@@ -31,6 +31,7 @@ beforeEach(() => vi.stubGlobal("fetch", fetchMock));
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
+  vi.restoreAllMocks();
   fetchMock.mockClear();
 });
 
@@ -69,5 +70,36 @@ describe("howtos", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     fetchMock.mockResolvedValueOnce(new Response("", { status: 403 }));
     await expect(getAllHowtos()).rejects.toThrow();
+  });
+
+  const tokensSent = () =>
+    vi
+      .mocked(fetch)
+      .mock.calls.filter(([url]) => String(url).includes("api.github.com"))
+      .map(([, init]) => new Headers(init?.headers).get("authorization"));
+
+  it("sends the token when one is set, and none otherwise", async () => {
+    vi.stubEnv("GITHUB_TOKEN", "secret");
+    await getCategoryInfo();
+    vi.stubEnv("GITHUB_TOKEN", "");
+    await getCategoryInfo();
+    expect(tokensSent()).toEqual(["Bearer secret", null]);
+  });
+
+  it("retries without the token when GitHub rejects it", async () => {
+    vi.stubEnv("GITHUB_TOKEN", "expired");
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock.mockResolvedValueOnce(new Response("", { status: 401 }));
+    await expect(getCategoryInfo()).resolves.toHaveLength(3);
+    expect(tokensSent()).toEqual(["Bearer expired", null]);
+    expect(logged.mock.calls.flat().join()).not.toContain("expired");
+  });
+
+  it("does not retry when the limit is used up", async () => {
+    vi.stubEnv("GITHUB_TOKEN", "secret");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    fetchMock.mockResolvedValueOnce(new Response("", { status: 403 }));
+    await expect(getCategoryInfo()).resolves.toEqual([]);
+    expect(tokensSent()).toHaveLength(1);
   });
 });

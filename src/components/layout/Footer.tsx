@@ -11,7 +11,6 @@ import {
 import logo from "@/assets/images/logos/codetopia-community.png";
 import { Newsletter } from "@/components/home/Newsletter";
 import { Container } from "@/components/layout/Container";
-import { FooterWordmark } from "@/components/layout/FooterWordmark";
 
 // What the menu above leaves out. Pages already in the menu are not repeated.
 const linkColumns = [
@@ -61,9 +60,7 @@ const socialIcons = [
 
 export function Footer() {
   return (
-    <footer className="w-full bg-ink text-white border-t border-zinc-800">
-      <FooterWordmark />
-
+    <footer className="w-full bg-ink text-white">
       <Container className="px-4 pt-16 pb-12">
         {/* Brand beside the links only once there is room for both; below
             that it sits on top, so it is never squeezed into a sliver. */}

@@ -46,7 +46,7 @@ function EventRow({ event }: { event: Event }) {
   const action = getAction(event);
 
   return (
-    <li className="grid grid-cols-1 lg:grid-cols-[14rem_1fr_auto] items-start gap-4 lg:gap-12 border-t border-foreground/20 py-10">
+    <li className="grid grid-cols-1 lg:grid-cols-[14rem_1fr_auto] items-start gap-4 lg:gap-12 border-t border-foreground/20 py-10 first:border-t-0 first:pt-0">
       <div className="font-mono text-sm text-muted-foreground lg:pt-1.5">
         {status === "LIVE" ? (
           <p className="font-bold text-foreground">Happening now</p>
