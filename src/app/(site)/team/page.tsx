@@ -67,7 +67,7 @@ export default function TeamPage() {
   }, [teamMembers, activeTier, search]);
 
   return (
-    <div className="flex-1 bg-ink text-white min-h-screen">
+    <div className="dark flex-1 bg-ink text-white min-h-screen">
       <PageHeader
         title="The team"
         action={

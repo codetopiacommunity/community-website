@@ -59,7 +59,7 @@ export default function WorkWithUsPage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative w-full pt-32 pb-20 md:pt-44 md:pb-28 bg-ink overflow-hidden">
+      <section className="dark relative w-full pt-16 pb-12 md:pt-20 md:pb-16 bg-background text-foreground overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0"
@@ -74,7 +74,7 @@ export default function WorkWithUsPage() {
         />
         <Container className="relative z-10 px-4">
           <div className="flex flex-col items-start gap-8 md:gap-10">
-            <h1 className="tracking-tighter uppercase text-4xl md:text-6xl font-bold text-white leading-tight font-sans">
+            <h1 className="tracking-tighter uppercase text-4xl md:text-6xl font-bold text-foreground leading-tight font-sans">
               Work with us
             </h1>
             <div className="flex flex-col gap-6">
@@ -96,10 +96,10 @@ export default function WorkWithUsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 max-w-4xl">
           {ways.map((way) => (
             <div key={way.title} className="flex flex-col gap-2.5">
-              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-white">
+              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-foreground">
                 {way.title}
               </h3>
-              <p className="font-mono text-sm leading-loose text-zinc-400 max-w-[42ch]">
+              <p className="font-mono text-sm leading-loose text-muted-foreground max-w-[42ch]">
                 {way.description}
               </p>
             </div>
@@ -152,12 +152,13 @@ export default function WorkWithUsPage() {
       </Section>
 
       {/* ── 04 · Who we work with ────────────────────────────── */}
-      <Section num="04">
+      {/* Dark because some logos are white. */}
+      <Section num="04" dark>
         <Heading>Who we work with.</Heading>
         <div className="flex flex-col gap-10">
           {organisationGroups.map((group) => (
             <div key={group.label} className="flex flex-col gap-5">
-              <h3 className="uppercase tracking-widest font-sans text-xs text-zinc-400">
+              <h3 className="uppercase tracking-widest font-sans text-xs text-muted-foreground">
                 {group.label}
               </h3>
               <div className="flex flex-wrap items-center gap-x-12 gap-y-6">

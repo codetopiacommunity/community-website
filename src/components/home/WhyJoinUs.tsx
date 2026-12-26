@@ -66,31 +66,31 @@ const everyday = [
 
 export function WhyJoinUs() {
   return (
-    <section className="relative w-full py-32 bg-ink text-white overflow-hidden">
+    <section className="relative w-full py-32 bg-background text-foreground overflow-hidden">
       <Container className="relative z-10 w-full px-4">
         <div className="mb-16 flex flex-col gap-6">
           <h2 className="uppercase tracking-tighter text-4xl md:text-6xl lg:text-8xl font-bold leading-none font-sans">
             Why join us
           </h2>
-          <p className="text-zinc-400 text-lg md:text-xl font-mono max-w-2xl">
+          <p className="text-muted-foreground text-lg md:text-xl font-mono max-w-2xl">
             There are a lot of communities out there. Here is what makes this
             one different.
           </p>
         </div>
       </Container>
 
-      {/* The claim: the one white block on a black page */}
-      <div className="mb-16 w-full bg-white text-black py-20 md:py-28">
+      {/* The claim */}
+      <div className="mb-20 w-full">
         <Container className="flex w-full flex-col gap-8 px-4">
           <p className="uppercase tracking-tighter text-2xl md:text-4xl lg:text-5xl font-bold leading-tight font-sans max-w-4xl">
             Most communities give you access.
             <br />
-            <span className="box-decoration-clone bg-brand px-2 -ml-2">
+            <span className="box-decoration-clone bg-foreground px-2 text-background -ml-2">
               Codetopia Community gives you a record.
             </span>
           </p>
 
-          <div className="flex flex-col gap-6 font-mono text-zinc-700 text-base md:text-lg max-w-3xl">
+          <div className="flex flex-col gap-6 font-mono text-muted-foreground text-base md:text-lg max-w-3xl">
             <p>
               Anyone can send you an invite link. What happens after is usually
               up to you, and six months later you have nothing to show for the
@@ -118,12 +118,12 @@ export function WhyJoinUs() {
         {reasons.map((reason) => (
           <div
             key={reason.title}
-            className="group relative transition-all duration-300 hover:bg-ink-raised/40 cursor-default"
+            className="group relative transition-all duration-300 hover:bg-foreground/5 cursor-default"
           >
             <Container className="relative z-10 w-full px-4 flex flex-col lg:flex-row items-start lg:items-center justify-between py-8 lg:py-10 gap-4 lg:gap-0">
               <div className="relative z-10 flex items-center gap-5 lg:gap-8 flex-1">
                 <reason.icon
-                  className="w-6 h-6 lg:w-8 lg:h-8 text-white shrink-0"
+                  className="w-6 h-6 lg:w-8 lg:h-8 text-foreground shrink-0"
                   strokeWidth={1.5}
                 />
                 <h3 className="uppercase tracking-tighter text-2xl lg:text-4xl xl:text-5xl font-bold font-sans transition-colors duration-300">
@@ -132,7 +132,7 @@ export function WhyJoinUs() {
               </div>
 
               <div className="relative z-10 flex items-center gap-8 lg:max-w-xl lg:justify-end">
-                <p className="text-zinc-400 font-mono text-sm lg:text-base lg:text-right transition-colors duration-300 group-hover:text-white">
+                <p className="text-muted-foreground font-mono text-sm lg:text-base lg:text-right transition-colors duration-300 group-hover:text-foreground">
                   {reason.description}
                 </p>
               </div>
@@ -147,13 +147,13 @@ export function WhyJoinUs() {
           {everyday.map((item) => (
             <div key={item.title} className="flex flex-col gap-4">
               <item.icon
-                className="w-6 h-6 text-white shrink-0"
+                className="w-6 h-6 text-foreground shrink-0"
                 strokeWidth={1.5}
               />
               <h3 className="uppercase tracking-tighter text-xl lg:text-2xl font-bold font-sans">
                 {item.title}
               </h3>
-              <p className="text-zinc-400 font-mono text-sm lg:text-base">
+              <p className="text-muted-foreground font-mono text-sm lg:text-base">
                 {item.description}
               </p>
             </div>

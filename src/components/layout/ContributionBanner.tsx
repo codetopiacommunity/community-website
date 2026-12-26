@@ -6,8 +6,8 @@ export function ContributionBanner() {
     <div className="w-full bg-ink-raised border-b border-zinc-700 text-zinc-300 py-3 px-4 text-sm md:text-base">
       <div className="mx-auto flex flex-col md:flex-row items-center justify-center gap-2 md:gap-4 text-center">
         <div className="flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 md:w-5 md:h-5 text-amber-500" />
-          <span className="font-medium text-amber-500">
+          <AlertCircle className="w-4 h-4 md:w-5 md:h-5 text-white" />
+          <span className="font-medium text-white">
             Site Under Construction
           </span>
         </div>
@@ -18,7 +18,7 @@ export function ContributionBanner() {
             href="https://github.com/codetopiacommunity/community-website"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white underline underline-offset-4 hover:text-amber-500 transition-colors font-medium border-b border-white hover:border-amber-500 pb-0.5"
+            className="text-white underline underline-offset-4 hover:text-zinc-300 transition-colors font-medium border-b border-white hover:border-zinc-400 pb-0.5"
           >
             We are looking for contributors!
           </Link>

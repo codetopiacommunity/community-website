@@ -77,13 +77,13 @@ export function VerifyCertificateForm({
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="e.g. CT-26-ABCD-EFGH-JKMN"
-          className="uppercase tracking-widest tracking-normal flex-1 border border-zinc-700 bg-ink px-4 py-3 text-center font-mono text-sm text-white placeholder:text-center placeholder: placeholder:text-zinc-400 placeholder:normal-case outline-none transition-colors focus:border-white sm:text-left sm:placeholder:text-left"
+          className="uppercase tracking-widest tracking-normal flex-1 border border-foreground/20 bg-background px-4 py-3 text-center font-mono text-sm text-foreground placeholder:text-center placeholder: placeholder:text-muted-foreground placeholder:normal-case outline-none transition-colors focus:border-foreground sm:text-left sm:placeholder:text-left"
           disabled={status === "loading"}
         />
         <button
           type="submit"
           disabled={status === "loading" || !code.trim()}
-          className="uppercase tracking-widest bg-brand px-8 py-3 font-sans text-xs font-bold text-black transition-colors hover:bg-brand-light disabled:opacity-40"
+          className="uppercase tracking-widest bg-foreground px-8 py-3 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80 disabled:opacity-40"
         >
           {status === "loading" ? "Checking…" : "Verify"}
         </button>
@@ -91,16 +91,16 @@ export function VerifyCertificateForm({
 
       <div className="mt-8">
         {status === "not_found" && (
-          <div className="border border-zinc-700 bg-ink-raised px-5 py-8 text-center">
-            <p className="uppercase tracking-widest font-sans text-xs text-zinc-400">
+          <div className="border border-foreground/20 bg-foreground/5 px-5 py-8 text-center">
+            <p className="uppercase tracking-widest font-sans text-xs text-muted-foreground">
               No certificate matches that code. Check it and try again.
             </p>
           </div>
         )}
 
         {status === "error" && (
-          <div className="border border-amber-900 bg-amber-950/20 px-5 py-8 text-center">
-            <p className="uppercase tracking-widest font-sans text-xs text-amber-400">
+          <div className="border border-foreground/20 bg-foreground/5 px-5 py-8 text-center">
+            <p className="uppercase tracking-widest font-sans text-xs text-foreground/80">
               Verification service is temporarily unavailable. Please try again
               in a moment.
             </p>
@@ -108,24 +108,24 @@ export function VerifyCertificateForm({
         )}
 
         {status === "found" && certificate && (
-          <div className="border border-zinc-700 bg-ink-raised px-6 py-10 md:px-10">
+          <div className="border border-foreground/20 bg-foreground/5 px-6 py-10 md:px-10">
             <div className="mb-6 flex flex-col items-center text-center">
               {certificate.status === "revoked" ? (
                 <XCircle
-                  className="mb-3 h-14 w-14 text-red-500"
+                  className="mb-3 h-14 w-14 text-red-600"
                   strokeWidth={1.5}
                 />
               ) : (
                 <CheckCircle2
-                  className="mb-3 h-14 w-14 text-emerald-500"
+                  className="mb-3 h-14 w-14 text-foreground"
                   strokeWidth={1.5}
                 />
               )}
               <span
                 className={`uppercase tracking-widest inline-flex items-center border px-3 py-1 font-sans text-xs font-bold ${
                   certificate.status === "revoked"
-                    ? "border-red-900 bg-red-950 text-red-400"
-                    : "border-emerald-900 bg-emerald-950 text-emerald-400"
+                    ? "border-red-600 bg-red-50 text-red-700"
+                    : "border-foreground bg-foreground text-background"
                 }`}
               >
                 {certificate.status === "revoked" ? "Revoked" : "Verified"}
@@ -133,28 +133,28 @@ export function VerifyCertificateForm({
             </div>
 
             <div className="text-center">
-              <p className="uppercase tracking-widest mb-1 font-sans text-xs text-zinc-400">
+              <p className="uppercase tracking-widest mb-1 font-sans text-xs text-muted-foreground">
                 {formatCertificateType(certificate.certificateType)}
               </p>
-              <h3 className="uppercase tracking-tight mb-1 font-sans text-2xl font-bold text-white md:text-3xl">
+              <h3 className="uppercase tracking-tight mb-1 font-sans text-2xl font-bold text-foreground md:text-3xl">
                 {certificate.recipientName}
               </h3>
-              <p className="mb-1 font-mono text-sm text-zinc-400">
+              <p className="mb-1 font-mono text-sm text-muted-foreground">
                 {certificate.title}
               </p>
-              <p className="uppercase tracking-widest font-sans text-xs text-zinc-400">
+              <p className="uppercase tracking-widest font-sans text-xs text-muted-foreground">
                 {certificate.issuedDate}
               </p>
             </div>
 
             {certificate.artworkUrl && (
-              <div className="mx-auto mt-6 max-w-sm border border-zinc-800">
+              <div className="mx-auto mt-6 max-w-sm border border-foreground/20">
                 {isPdfUrl(certificate.artworkUrl) ? (
                   <a
                     href={certificate.artworkUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="uppercase tracking-widest flex items-center justify-center gap-2 px-4 py-6 font-sans text-xs text-zinc-400 transition-colors hover:text-white"
+                    className="uppercase tracking-widest flex items-center justify-center gap-2 px-4 py-6 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground"
                   >
                     View Certificate (PDF) &rarr;
                   </a>
@@ -176,7 +176,7 @@ export function VerifyCertificateForm({
             )}
 
             {certificate.status === "revoked" && (
-              <p className="mt-6 border-t border-zinc-800 pt-6 text-center font-mono text-xs text-zinc-400">
+              <p className="mt-6 border-t border-foreground/20 pt-6 text-center font-mono text-xs text-muted-foreground">
                 This certificate has been revoked and is no longer valid.
               </p>
             )}

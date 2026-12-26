@@ -38,27 +38,27 @@ const CATEGORY_META: Record<
   MEMBER: {
     icon: Star,
     label: "Contributor",
-    accent: "text-amber-400  border-amber-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   VOLUNTEER: {
     icon: Shield,
     label: "Volunteer",
-    accent: "text-sky-400    border-sky-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   AMBASSADOR: {
     icon: Award,
     label: "Ambassador",
-    accent: "text-violet-400 border-violet-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   CORE_TEAM: {
     icon: Trophy,
     label: "Core team",
-    accent: "text-emerald-400 border-emerald-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   DOMAIN_SPECIFIC: {
     icon: Activity,
     label: "Domain",
-    accent: "text-rose-400   border-rose-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
 };
 

@@ -96,7 +96,7 @@ export function FeaturedCareerBanner() {
               className="flex items-center gap-3 min-w-0 w-full"
             >
               {/* Featured badge */}
-              <span className="uppercase tracking-widest hidden md:inline-flex items-center gap-1 font-sans text-[8px] bg-yellow-400 text-black px-1.5 py-0.5 shrink-0 font-bold">
+              <span className="uppercase tracking-widest hidden md:inline-flex items-center gap-1 font-sans text-[8px] bg-white text-black px-1.5 py-0.5 shrink-0 font-bold">
                 <Star className="h-2 w-2 fill-current" />
                 Featured
               </span>

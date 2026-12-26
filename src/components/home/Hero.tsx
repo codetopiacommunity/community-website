@@ -67,11 +67,7 @@ export function Hero() {
               each other. CSS animation with staggered delays cycles visibility.
               No JS needed — works identically on every device.
             */}
-            <span
-              aria-hidden="true"
-              className="text-brand"
-              style={{ display: "inline-grid" }}
-            >
+            <span aria-hidden="true" style={{ display: "inline-grid" }}>
               {WORDS.map((word, i) => (
                 <span
                   key={word}

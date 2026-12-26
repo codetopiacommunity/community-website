@@ -86,7 +86,7 @@ export default async function HowtosPage() {
             {howtos[0] && (
               <Link
                 href={howtoHref(howtos[0])}
-                className="uppercase tracking-widest group inline-flex items-center gap-3 bg-brand px-8 py-4 font-sans text-xs font-bold text-black transition-colors duration-300 hover:bg-brand-light"
+                className="uppercase tracking-widest group inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-background transition-colors duration-300 hover:bg-foreground/80"
               >
                 Start step 1
                 <ArrowRight

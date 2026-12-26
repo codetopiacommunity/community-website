@@ -89,19 +89,19 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
             <div className="flex flex-col md:flex-row gap-3">
               {/* Search */}
               <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search by title, company, or location..."
-                  className="w-full bg-ink-raised border border-zinc-700 text-white text-sm font-mono pl-11 pr-4 py-3 focus:outline-none focus:border-zinc-600 placeholder:text-zinc-400 transition-colors"
+                  className="w-full bg-foreground/5 border border-foreground/20 text-foreground text-sm font-mono pl-11 pr-4 py-3 focus:outline-none focus:border-foreground/20 placeholder:text-muted-foreground transition-colors"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -115,14 +115,14 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                 className={cn(
                   "uppercase tracking-widest flex items-center gap-2 px-5 py-3 border text-sm font-sans transition-colors",
                   showFilters || activeFilterCount > 0
-                    ? "bg-white text-black border-white"
-                    : "bg-transparent text-zinc-400 border-zinc-700 hover:border-zinc-600 hover:text-white",
+                    ? "bg-foreground text-background border-foreground"
+                    : "bg-transparent text-muted-foreground border-foreground/20 hover:border-foreground/20 hover:text-foreground",
                 )}
               >
                 <SlidersHorizontal className="w-4 h-4" />
                 Filters
                 {activeFilterCount > 0 && (
-                  <span className="bg-black text-white text-xs w-5 h-5 flex items-center justify-center font-bold">
+                  <span className="bg-background text-foreground text-xs w-5 h-5 flex items-center justify-center font-bold">
                     {activeFilterCount}
                   </span>
                 )}
@@ -131,9 +131,9 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
 
             {/* Filter Panel */}
             {showFilters && (
-              <div className="border border-zinc-700 bg-ink-raised p-6 space-y-6">
+              <div className="border border-foreground/20 bg-foreground/5 p-6 space-y-6">
                 <div className="space-y-3">
-                  <p className="uppercase tracking-widest text-xs font-sans text-zinc-400 font-bold">
+                  <p className="uppercase tracking-widest text-xs font-sans text-muted-foreground font-bold">
                     Type
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -145,8 +145,8 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                         className={cn(
                           "uppercase tracking-widest px-3 py-1.5 text-xs font-sans border transition-colors",
                           typeFilter === opt
-                            ? "bg-white text-black border-white"
-                            : "text-zinc-400 border-zinc-700 hover:border-zinc-600 hover:text-white",
+                            ? "bg-foreground text-background border-foreground"
+                            : "text-muted-foreground border-foreground/20 hover:border-foreground/20 hover:text-foreground",
                         )}
                       >
                         {opt === "ALL" ? "All types" : opt}
@@ -159,7 +159,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
 
             {/* Results count */}
             <div className="flex items-center justify-between">
-              <p className="uppercase tracking-widest text-xs font-sans text-zinc-400">
+              <p className="uppercase tracking-widest text-xs font-sans text-muted-foreground">
                 {filtered.length} {filtered.length === 1 ? "role" : "roles"}{" "}
                 found
               </p>
@@ -167,7 +167,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="text-xs font-mono text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5"
+                  className="text-xs font-mono text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"
                 >
                   <X className="w-3 h-3" />
                   Clear
@@ -188,7 +188,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="uppercase tracking-widest border border-white px-8 py-4 font-sans text-xs font-bold text-white transition-colors duration-200 hover:bg-white hover:text-black"
+                  className="uppercase tracking-widest border border-foreground px-8 py-4 font-sans text-xs font-bold text-foreground transition-colors duration-200 hover:bg-foreground hover:text-background"
                 >
                   Show all roles
                 </button>
@@ -198,17 +198,17 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
         </div>
       ) : (
         /* Career rows — architectural list style */
-        <div className="flex flex-col border-t border-zinc-800">
+        <div className="flex flex-col border-t border-foreground/20">
           {filtered.map((career, index) => (
             <Link
               key={career.id}
               href={`/careers/${career.slug}`}
-              className="group block border-b border-zinc-800 hover:bg-ink-raised/40 transition-colors duration-200"
+              className="group block border-b border-foreground/20 hover:bg-foreground/5 transition-colors duration-200"
             >
               <Container className="px-4">
                 <div className="relative px-2 py-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                   {/* Massive background index number */}
-                  <span className="absolute -left-4 top-1/2 -translate-y-1/2 text-[10rem] md:text-[14rem] font-bold text-white/[0.025] pointer-events-none select-none leading-none">
+                  <span className="absolute -left-4 top-1/2 -translate-y-1/2 text-[10rem] md:text-[14rem] font-bold text-foreground/[0.025] pointer-events-none select-none leading-none">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
@@ -217,7 +217,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                     {/* Badges */}
                     <div className="flex flex-wrap items-center gap-2">
                       {career.isFeatured && (
-                        <span className="uppercase tracking-widest inline-flex items-center gap-1 font-sans text-xs bg-white text-black px-2 py-0.5 font-bold">
+                        <span className="uppercase tracking-widest inline-flex items-center gap-1 font-sans text-xs bg-foreground text-background px-2 py-0.5 font-bold">
                           <Star className="h-2.5 w-2.5 fill-current" />
                           Featured
                         </span>
@@ -226,16 +226,16 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                         className={cn(
                           "uppercase tracking-widest font-sans text-xs px-2 py-0.5 border font-bold",
                           career.type === "Full-time"
-                            ? "border-green-500/40 text-green-400 bg-green-500/10"
+                            ? "border-foreground/20 text-foreground bg-foreground/10"
                             : career.type === "Internship"
-                              ? "border-blue-500/40 text-blue-400 bg-blue-500/10"
-                              : "border-zinc-700 text-zinc-400 bg-black/40",
+                              ? "border-foreground/20 text-foreground/80 bg-foreground/5"
+                              : "border-foreground/20 text-muted-foreground bg-foreground/5",
                         )}
                       >
                         {career.type}
                       </span>
                       {career.duration && (
-                        <span className="uppercase tracking-widest inline-flex items-center gap-1 font-sans text-xs border border-zinc-700 text-zinc-400 px-2 py-0.5">
+                        <span className="uppercase tracking-widest inline-flex items-center gap-1 font-sans text-xs border border-foreground/20 text-muted-foreground px-2 py-0.5">
                           <Timer className="h-2.5 w-2.5" />
                           {career.duration}
                         </span>
@@ -243,13 +243,15 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                     </div>
 
                     {/* Title */}
-                    <h2 className="uppercase tracking-tighter text-3xl md:text-4xl lg:text-5xl font-bold font-sans text-white leading-none group-hover:text-zinc-100 transition-colors">
+                    <h2 className="uppercase tracking-tighter text-3xl md:text-4xl lg:text-5xl font-bold font-sans text-foreground leading-none group-hover:text-foreground/80 transition-colors">
                       {career.title}
                     </h2>
 
                     {/* Meta row */}
-                    <div className="uppercase tracking-widest flex flex-wrap items-center gap-4 font-sans text-xs text-zinc-400">
-                      <span className="text-zinc-400">{career.company}</span>
+                    <div className="uppercase tracking-widest flex flex-wrap items-center gap-4 font-sans text-xs text-muted-foreground">
+                      <span className="text-muted-foreground">
+                        {career.company}
+                      </span>
                       <span className="flex items-center gap-1">
                         <MapPin className="h-3 w-3 shrink-0" />
                         {career.location}
@@ -262,7 +264,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                     </div>
 
                     {/* Description */}
-                    <p className="text-zinc-400 font-mono text-sm leading-relaxed max-w-2xl">
+                    <p className="text-muted-foreground font-mono text-sm leading-relaxed max-w-2xl">
                       {getDescriptionPreview(career, 130)}
                     </p>
 
@@ -272,13 +274,13 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                         {career.requirements.slice(0, 5).map((req) => (
                           <span
                             key={req}
-                            className="uppercase tracking-widest font-sans text-xs text-zinc-400 border border-zinc-700 px-2 py-0.5"
+                            className="uppercase tracking-widest font-sans text-xs text-muted-foreground border border-foreground/20 px-2 py-0.5"
                           >
                             {req}
                           </span>
                         ))}
                         {career.requirements.length > 5 && (
-                          <span className="uppercase tracking-widest font-sans text-xs text-zinc-400">
+                          <span className="uppercase tracking-widest font-sans text-xs text-muted-foreground">
                             +{career.requirements.length - 5} more
                           </span>
                         )}
@@ -287,7 +289,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
                   </div>
 
                   {/* Right: CTA */}
-                  <div className="relative z-10 flex-shrink-0 flex items-center gap-2 text-sm font-bold font-sans text-white opacity-40 group-hover:opacity-100 transition-opacity duration-200">
+                  <div className="relative z-10 flex-shrink-0 flex items-center gap-2 text-sm font-bold font-sans text-foreground opacity-40 group-hover:opacity-100 transition-opacity duration-200">
                     View role
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>

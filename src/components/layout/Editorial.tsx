@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { cn } from "@/lib/utils";
 
 /*
  * The numbered-section layout shared by the long editorial pages (About,
@@ -11,7 +12,7 @@ import { Container } from "@/components/layout/Container";
 function SectionNumber({ num }: { num: string }) {
   return (
     <div className="lg:sticky lg:top-28">
-      <span className="font-sans font-bold text-3xl lg:text-5xl tracking-tight leading-none text-brand tabular-nums">
+      <span className="font-sans font-bold text-3xl lg:text-5xl tracking-tight leading-none text-muted-foreground tabular-nums">
         {num}
       </span>
     </div>
@@ -20,13 +21,21 @@ function SectionNumber({ num }: { num: string }) {
 
 export function Section({
   num,
+  dark = false,
   children,
 }: {
   num: string;
+  /** White by default; dark breaks up a long page. */
+  dark?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <section className="w-full py-24 md:py-32 bg-ink text-white">
+    <section
+      className={cn(
+        "w-full py-24 md:py-32 bg-background text-foreground",
+        dark && "dark",
+      )}
+    >
       <Container className="px-4">
         <div className="grid grid-cols-1 lg:grid-cols-[12rem_1fr] gap-8 lg:gap-16 items-start">
           <SectionNumber num={num} />
@@ -49,15 +58,15 @@ export function Heading({ children }: { children: React.ReactNode }) {
 
 export function Prose({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-sm md:text-base leading-loose text-zinc-400 max-w-[68ch]">
+    <p className="font-mono text-sm md:text-base leading-loose text-muted-foreground max-w-[68ch]">
       {children}
     </p>
   );
 }
 
-/** Inline emphasis inside prose — lifts a phrase to full white. */
+/** Inline emphasis inside prose — lifts a phrase to full contrast. */
 export function Lit({ children }: { children: React.ReactNode }) {
-  return <span className="text-white">{children}</span>;
+  return <span className="text-foreground">{children}</span>;
 }
 
 export function InlineLink({
@@ -69,7 +78,7 @@ export function InlineLink({
 }) {
   const external = href.startsWith("http");
   const className =
-    "text-white underline underline-offset-4 decoration-brand hover:text-brand transition-colors";
+    "text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors";
 
   if (external) {
     return (
@@ -100,7 +109,7 @@ export function LeadLink({
   return (
     <Link
       href={href}
-      className="uppercase tracking-[0.22em] group inline-flex items-center gap-3 self-start font-sans font-bold text-xs text-white border-b border-zinc-700 pb-2 hover:text-zinc-400 hover:border-zinc-600 transition-colors"
+      className="uppercase tracking-[0.22em] group inline-flex items-center gap-3 self-start font-sans font-bold text-xs text-foreground border-b border-foreground/20 pb-2 hover:text-muted-foreground hover:border-foreground/20 transition-colors"
     >
       {children}
       <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

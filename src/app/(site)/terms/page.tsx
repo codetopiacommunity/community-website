@@ -3,15 +3,15 @@ import { sections } from "./data";
 
 export default function TermsPage() {
   return (
-    <div className="flex-1 bg-ink text-white min-h-screen">
+    <div className="flex-1 bg-background text-foreground min-h-screen">
       {/* Hero */}
-      <section className="w-full pt-32 pb-16 bg-ink">
+      <section className="w-full pt-32 pb-16 bg-background">
         <Container className="px-4">
           <div className="px-2">
             <h1 className="uppercase tracking-tighter text-4xl md:text-6xl font-bold mb-6 leading-tight font-sans">
               Terms of service
             </h1>
-            <p className="text-zinc-400 font-mono text-sm">
+            <p className="text-muted-foreground font-mono text-sm">
               Last updated: April 2026
             </p>
           </div>
@@ -21,29 +21,29 @@ export default function TermsPage() {
       {/* Sections */}
       <section className="pb-32">
         <Container className="px-4">
-          <div className="flex flex-col gap-px bg-ink-raised">
+          <div className="flex flex-col gap-px bg-foreground/15">
             {sections.map((s) => (
               <div
                 key={s.title}
-                className="bg-ink p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16"
+                className="bg-background p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16"
               >
-                <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
+                <p className="uppercase tracking-tight text-foreground font-bold text-lg font-sans">
                   {s.title}
                 </p>
-                <p className="text-zinc-400 font-sans text-sm leading-relaxed">
+                <p className="text-muted-foreground font-sans text-sm leading-relaxed">
                   {s.body}
                 </p>
               </div>
             ))}
-            <div className="bg-ink p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16">
-              <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
+            <div className="bg-background p-8 md:p-12 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16">
+              <p className="uppercase tracking-tight text-foreground font-bold text-lg font-sans">
                 Contact
               </p>
-              <p className="text-zinc-400 font-sans text-sm leading-relaxed">
+              <p className="text-muted-foreground font-sans text-sm leading-relaxed">
                 Questions about these Terms? Reach us at{" "}
                 <a
                   href="mailto:hello@codetopia.org"
-                  className="text-white underline underline-offset-4"
+                  className="text-foreground underline underline-offset-4"
                 >
                   hello@codetopia.org
                 </a>

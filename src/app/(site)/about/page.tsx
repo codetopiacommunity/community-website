@@ -102,7 +102,7 @@ export default async function AboutPage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative w-full pt-16 pb-12 md:pt-20 md:pb-14 bg-ink overflow-hidden">
+      <section className="dark relative w-full pt-16 pb-12 md:pt-20 md:pb-14 bg-ink overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0"
@@ -133,7 +133,7 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      <Container className="px-4">
+      <Container className="px-4 pb-20 md:pb-28">
         <figure className="flex flex-col gap-3">
           <Image
             src={groupPhoto}
@@ -175,10 +175,10 @@ export default async function AboutPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 max-w-4xl">
           {programmes.map((programme) => (
             <div key={programme.tag} className="flex flex-col gap-2.5">
-              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-white">
+              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-foreground">
                 {programme.tag}
               </h3>
-              <p className="font-mono text-sm leading-loose text-zinc-400 max-w-[42ch]">
+              <p className="font-mono text-sm leading-loose text-muted-foreground max-w-[42ch]">
                 {programme.description}
               </p>
             </div>
@@ -186,7 +186,7 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <Section num="03">
+      <Section num="03" dark>
         <Heading>We write down what people do.</Heading>
         <div className="flex flex-col gap-6">
           <Prose>
@@ -222,12 +222,12 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <section className="w-full pb-24 md:pb-32">
+      <section className="w-full bg-background pb-24 text-foreground md:pb-32">
         <Container className="flex flex-col items-start gap-8 px-4">
           <Heading>Anyone can join, and it&rsquo;s free.</Heading>
           <Link
             href={JOIN_GUIDE}
-            className="uppercase tracking-widest inline-flex items-center gap-3 bg-brand px-8 py-4 font-sans text-xs font-bold text-black transition-colors hover:bg-brand-light"
+            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
           >
             Join the community
             <ArrowUpRight className="w-4 h-4" />

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <div className="flex-1 bg-ink text-white min-h-screen">
+    <div className="dark flex-1 bg-ink text-white min-h-screen">
       <PageHeader title="Gallery">Photos from our events.</PageHeader>
 
       {/* Albums Grid */}

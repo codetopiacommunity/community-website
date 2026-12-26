@@ -46,12 +46,12 @@ function EventRow({ event }: { event: Event }) {
   const action = getAction(event);
 
   return (
-    <li className="grid grid-cols-1 lg:grid-cols-[14rem_1fr_auto] items-start gap-4 lg:gap-12 border-t border-zinc-700 py-10">
-      <div className="font-mono text-sm text-zinc-400 lg:pt-1.5">
+    <li className="grid grid-cols-1 lg:grid-cols-[14rem_1fr_auto] items-start gap-4 lg:gap-12 border-t border-foreground/20 py-10">
+      <div className="font-mono text-sm text-muted-foreground lg:pt-1.5">
         {status === "LIVE" ? (
-          <p className="font-bold text-brand">Happening now</p>
+          <p className="font-bold text-foreground">Happening now</p>
         ) : (
-          <p className="text-white">{when.day}</p>
+          <p className="text-foreground">{when.day}</p>
         )}
         {!past && <p className="mt-1">{when.time}</p>}
         <p className="mt-1">
@@ -60,10 +60,10 @@ function EventRow({ event }: { event: Event }) {
       </div>
 
       <div className="flex min-w-0 flex-col gap-3">
-        <h3 className="uppercase tracking-tight text-2xl md:text-3xl font-bold font-sans text-white break-words">
+        <h3 className="uppercase tracking-tight text-2xl md:text-3xl font-bold font-sans text-foreground break-words">
           {event.title}
         </h3>
-        <p className="text-zinc-400 font-mono text-sm max-w-2xl leading-relaxed">
+        <p className="text-muted-foreground font-mono text-sm max-w-2xl leading-relaxed">
           {event.description}
         </p>
       </div>
@@ -74,8 +74,8 @@ function EventRow({ event }: { event: Event }) {
           target="_blank"
           className={
             past
-              ? "inline-flex items-center gap-2 font-mono text-sm text-white underline underline-offset-4 decoration-zinc-600 hover:decoration-white transition-colors lg:pt-1.5"
-              : "uppercase tracking-widest inline-flex items-center gap-3 bg-brand px-6 py-4 font-sans text-xs font-bold text-black transition-colors hover:bg-brand-light"
+              ? "inline-flex items-center gap-2 font-mono text-sm text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors lg:pt-1.5"
+              : "uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-6 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
           }
         >
           {action.label}
@@ -87,7 +87,7 @@ function EventRow({ event }: { event: Event }) {
 }
 
 const headingClass =
-  "uppercase tracking-tighter text-2xl md:text-3xl font-bold font-sans text-white";
+  "uppercase tracking-tighter text-2xl md:text-3xl font-bold font-sans text-foreground";
 
 /** What is coming, then what has been. No filters: the order does the work. */
 export function EventsClient({ initialEvents }: { initialEvents: Event[] }) {
@@ -129,7 +129,7 @@ export function EventsClient({ initialEvents }: { initialEvents: Event[] }) {
             <h2 className={headingClass}>Past events</h2>
             <Link
               href="/gallery"
-              className="font-mono text-sm text-zinc-400 underline underline-offset-4 decoration-zinc-600 hover:text-white transition-colors"
+              className="font-mono text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/40 hover:text-foreground transition-colors"
             >
               See photos
             </Link>

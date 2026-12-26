@@ -20,7 +20,7 @@ export default async function SpotlightArchivePage() {
   const [current, ...rest] = spotlights;
 
   return (
-    <div className="flex-1 bg-ink text-white min-h-screen">
+    <div className="dark flex-1 bg-ink text-white min-h-screen">
       <PageHeader title="Spotlight">
         The people doing remarkable work that not enough people know about. One
         at a time, and everyone we feature stays here.

@@ -59,7 +59,9 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={`px-4 py-2 font-sans text-xs uppercase tracking-widest transition-colors duration-200 ${
-                    active ? "text-brand" : "text-zinc-400 hover:text-white"
+                    active
+                      ? "text-white underline underline-offset-8"
+                      : "text-zinc-400 hover:text-white"
                   }`}
                 >
                   {item.label}
@@ -108,7 +110,9 @@ export function Header() {
                     aria-current={active ? "page" : undefined}
                     onClick={() => setIsMobileMenuOpen(false)}
                     className={`w-full font-sans text-sm uppercase tracking-widest py-4 border-b border-zinc-800 transition-colors ${
-                      active ? "text-brand" : "text-zinc-400 hover:text-white"
+                      active
+                        ? "text-white underline underline-offset-8"
+                        : "text-zinc-400 hover:text-white"
                     }`}
                   >
                     {item.label}

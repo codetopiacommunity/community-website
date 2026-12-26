@@ -12,22 +12,6 @@ import {
 
 const cx = "mx-auto w-full max-w-screen-xl px-5 sm:px-6 lg:px-12";
 
-/** Accent per category. Colour is the only category signal on this page —
- *  no icon, no pill, no label; the award line already says what it is. */
-const CATEGORY_ACCENT: Record<string, string> = {
-  MEMBER: "text-amber-400",
-  VOLUNTEER: "text-sky-400",
-  AMBASSADOR: "text-violet-400",
-  CORE_TEAM: "text-emerald-400",
-  DOMAIN_SPECIFIC: "text-rose-400",
-};
-
-function accentFor(category: string) {
-  return (
-    CATEGORY_ACCENT[toRecognitionCategory(category)] ?? CATEGORY_ACCENT.MEMBER
-  );
-}
-
 async function loadRecognition(slug: string) {
   try {
     return await fetchPortalRecognition(slug, 60);
@@ -78,7 +62,7 @@ export default async function RecognitionDetailPage({
   // Profile pictures are portrait or square, so they're shown at portrait
   // ratio rather than cropped into a landscape band.
   const profileImage = item.profilePictureUrl;
-  const accent = accentFor(item.category);
+  const accent = "text-white";
   const categoryLabel =
     toRecognitionCategory(item.category) === "DOMAIN_SPECIFIC" && item.domain
       ? item.domain
@@ -216,11 +200,7 @@ export default async function RecognitionDetailPage({
                     href={`/wall-of-impact/${sibling.slug || sibling.id}`}
                     className="group flex flex-col gap-2"
                   >
-                    <p
-                      className={`uppercase tracking-widest font-sans text-xs ${accentFor(
-                        sibling.category,
-                      )}`}
-                    >
+                    <p className="uppercase tracking-widest font-sans text-xs text-zinc-300">
                       {sibling.awardName}
                     </p>
                     <p className="uppercase tracking-tight font-sans text-xl sm:text-2xl font-bold leading-none text-zinc-400 transition-colors group-hover:text-white [overflow-wrap:anywhere]">

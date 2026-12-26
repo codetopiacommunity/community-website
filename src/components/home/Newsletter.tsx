@@ -88,7 +88,7 @@ export function Newsletter() {
         {message && (
           <p
             className={`mt-3 text-sm font-sans ${
-              status === "success" ? "text-green-400" : "text-red-400"
+              status === "success" ? "text-white" : "text-red-400"
             }`}
           >
             {message}
