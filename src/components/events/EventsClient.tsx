@@ -1,300 +1,145 @@
 "use client";
 
-import { format } from "date-fns";
-import { ArrowUpRight, Clock, X } from "lucide-react";
+import { format, isSameDay } from "date-fns";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
 import { EmptyState } from "@/components/layout/EmptyState";
 import { type Event, getEventStatus } from "@/lib/events";
 
-interface EventsClientProps {
-  initialEvents: Event[];
-}
-
 const cx = "mx-auto w-full max-w-screen-2xl px-6 lg:px-12";
 
-const STATUS_LABELS: Record<string, string> = {
-  UPCOMING: "Upcoming",
-  LIVE: "Live now",
-  COMPLETED: "Finished",
-};
+function formatWhen(event: Event) {
+  const start = new Date(event.startDate);
+  const end = event.endDate ? new Date(event.endDate) : null;
+  return {
+    day:
+      end && !isSameDay(start, end)
+        ? `${format(start, "MMM d")} to ${format(end, "MMM d, yyyy")}`
+        : format(start, "MMM d, yyyy"),
+    time: format(start, "h:mm a"),
+  };
+}
 
-export function EventsClient({ initialEvents }: EventsClientProps) {
-  const [statusFilter, setStatusFilter] = useState<string>("ALL");
-  const [formatFilter, setFormatFilter] = useState<string>("ALL");
-
-  const filteredEvents = useMemo(() => {
-    return initialEvents.filter((item) => {
-      const status = getEventStatus(item);
-      const matchesStatus = statusFilter === "ALL" || status === statusFilter;
-      const matchesFormat =
-        formatFilter === "ALL" ||
-        (formatFilter === "ONLINE" && item.isOnline) ||
-        (formatFilter === "IN_PERSON" && !item.isOnline);
-      return matchesStatus && matchesFormat;
-    });
-  }, [initialEvents, statusFilter, formatFilter]);
-
-  const statusOptions = [
-    { id: "ALL", label: "All" },
-    { id: "UPCOMING", label: "Upcoming" },
-    { id: "LIVE", label: "Live now" },
-    { id: "COMPLETED", label: "Past" },
-  ];
-
-  const formatOptions = [
-    { id: "ALL", label: "All" },
-    { id: "ONLINE", label: "Online" },
-    { id: "IN_PERSON", label: "In person" },
-  ];
-
-  if (initialEvents.length === 0) {
-    return (
-      <div className="w-full">
-        <div className={cx}>
-          <EmptyState
-            title="No events planned right now"
-            links={[
-              {
-                label: "Add our events to your calendar",
-                href: "/howtos/getting-started/add-event-to-calendar",
-              },
-              { label: "See photos from past events", href: "/gallery" },
-            ]}
-          >
-            New events are posted here and in #announcements on Discord. Add our
-            calendar and they show up on your phone as soon as we add them.
-          </EmptyState>
-        </div>
-      </div>
-    );
+/** The one useful thing to do with an event right now, if there is one. */
+function getAction(event: Event) {
+  const status = getEventStatus(event);
+  if (status === "COMPLETED") {
+    return event.recordedVideoLink
+      ? { label: "Watch the recording", href: event.recordedVideoLink }
+      : null;
   }
+  if (status === "LIVE") {
+    const href = event.joinMeetingLink || event.locationUrl;
+    return href
+      ? { label: event.isOnline ? "Join now" : "Get directions", href }
+      : null;
+  }
+  return event.reserveSpotLink
+    ? { label: "Reserve a spot", href: event.reserveSpotLink }
+    : null;
+}
+
+function EventRow({ event }: { event: Event }) {
+  const status = getEventStatus(event);
+  const past = status === "COMPLETED";
+  const when = formatWhen(event);
+  const action = getAction(event);
 
   return (
-    <div className="w-full flex flex-col">
-      {/* Filters */}
-      <div className="w-full">
-        <div className={`${cx} pt-12 pb-8 flex flex-col gap-8`}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
-            <div className="flex flex-col gap-4">
-              <span className="uppercase tracking-widest font-sans text-xs text-zinc-400 flex items-center gap-2">
-                When
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {statusOptions.map((opt) => (
-                  <button
-                    type="button"
-                    key={opt.id}
-                    onClick={() => setStatusFilter(opt.id)}
-                    className={`uppercase tracking-widest px-4 py-2 font-sans text-xs border transition-all duration-300 ${
-                      statusFilter === opt.id
-                        ? "bg-white text-black border-white"
-                        : "bg-transparent text-zinc-400 border-zinc-800 hover:border-zinc-600 hover:text-zinc-300"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <span className="uppercase tracking-widest font-sans text-xs text-zinc-400 flex items-center gap-2">
-                Where
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {formatOptions.map((opt) => (
-                  <button
-                    type="button"
-                    key={opt.id}
-                    onClick={() => setFormatFilter(opt.id)}
-                    className={`uppercase tracking-widest px-4 py-2 font-sans text-xs border transition-all duration-300 ${
-                      formatFilter === opt.id
-                        ? "bg-white text-black border-white"
-                        : "bg-transparent text-zinc-400 border-zinc-800 hover:border-zinc-600 hover:text-zinc-300"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {(statusFilter !== "ALL" || formatFilter !== "ALL") && (
-            <div className="flex items-center gap-6 animate-in fade-in slide-in-from-left-4 duration-500">
-              <span className="uppercase tracking-widest font-sans text-xs text-zinc-400">
-                Showing:
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setStatusFilter("ALL");
-                  setFormatFilter("ALL");
-                }}
-                className="uppercase tracking-widest group flex items-center gap-2 font-sans text-xs text-white border-b border-white pb-1 hover:text-zinc-400 hover:border-zinc-400 transition-all"
-              >
-                Clear filters
-                <X className="w-3 h-3 group-hover:rotate-90 transition-transform" />
-              </button>
-            </div>
-          )}
-        </div>
+    <li className="grid grid-cols-1 lg:grid-cols-[14rem_1fr_auto] items-start gap-4 lg:gap-12 border-t border-foreground/20 py-10 first:border-t-0 first:pt-0">
+      <div className="font-mono text-sm text-muted-foreground lg:pt-1.5">
+        {status === "LIVE" ? (
+          <p className="font-bold text-foreground">Happening now</p>
+        ) : (
+          <p className="text-foreground">{when.day}</p>
+        )}
+        {!past && <p className="mt-1">{when.time}</p>}
+        <p className="mt-1">
+          {event.classification}, {event.isOnline ? "online" : "in person"}
+        </p>
       </div>
 
-      {/* Table header */}
-      <div className="hidden lg:block w-full">
-        <div
-          className={`uppercase tracking-widest ${cx} grid grid-cols-[1.5fr_2fr_4fr_1fr] gap-6 py-6 text-zinc-500 font-sans text-xs`}
+      <div className="flex min-w-0 flex-col gap-3">
+        <h3 className="uppercase tracking-tight text-2xl md:text-3xl font-bold font-sans text-foreground break-words">
+          {event.title}
+        </h3>
+        <p className="text-muted-foreground font-mono text-sm max-w-2xl leading-relaxed">
+          {event.description}
+        </p>
+      </div>
+
+      {action && (
+        <Link
+          href={action.href}
+          target="_blank"
+          className={
+            past
+              ? "inline-flex items-center gap-2 font-mono text-sm text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors lg:pt-1.5"
+              : "uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-6 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
+          }
         >
-          <div>Date</div>
-          <div>Type</div>
-          <div>About</div>
-          <div></div>
-        </div>
-      </div>
+          {action.label}
+          <ArrowUpRight className="w-4 h-4" />
+        </Link>
+      )}
+    </li>
+  );
+}
 
-      {/* Rows */}
-      {filteredEvents.length === 0 ? (
-        <div className="w-full">
-          <div className={cx}>
-            <EmptyState
-              title="No events match these filters"
-              action={
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStatusFilter("ALL");
-                    setFormatFilter("ALL");
-                  }}
-                  className="uppercase tracking-widest border border-white px-8 py-4 font-sans text-xs font-bold text-white transition-colors duration-200 hover:bg-white hover:text-black"
-                >
-                  Show all events
-                </button>
-              }
-            />
-          </div>
-        </div>
+const headingClass =
+  "uppercase tracking-tighter text-2xl md:text-3xl font-bold font-sans text-foreground";
+
+/** What is coming, then what has been. No filters: the order does the work. */
+export function EventsClient({ initialEvents }: { initialEvents: Event[] }) {
+  // Events arrive oldest first: right for what is coming, reversed for the past.
+  const next = initialEvents.filter((e) => getEventStatus(e) !== "COMPLETED");
+  const past = initialEvents
+    .filter((e) => getEventStatus(e) === "COMPLETED")
+    .reverse();
+
+  return (
+    <div className={`${cx} flex flex-col gap-20`}>
+      {next.length > 0 ? (
+        <section className="flex flex-col gap-8">
+          <h2 className={headingClass}>Coming up</h2>
+          <ul>
+            {next.map((event) => (
+              <EventRow key={event.id} event={event} />
+            ))}
+          </ul>
+        </section>
       ) : (
-        filteredEvents.map((item, index) => (
-          <div
-            key={item.id}
-            className="group relative w-full border-b border-zinc-800 last:border-b-0 transition-colors hover:bg-zinc-900/30 overflow-hidden"
-          >
-            <div
-              className={`${cx} flex flex-col lg:grid lg:grid-cols-[1.5fr_2fr_4fr_1fr] items-start lg:items-center gap-6 py-12`}
+        <EmptyState
+          title="No events planned right now"
+          links={[
+            {
+              label: "Add our events to your calendar",
+              href: "/howtos/getting-started/add-event-to-calendar",
+            },
+          ]}
+        >
+          New events are posted here and in #announcements on Discord. Add our
+          calendar and they show up on your phone as soon as we add them.
+        </EmptyState>
+      )}
+
+      {past.length > 0 && (
+        <section className="flex flex-col gap-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 className={headingClass}>Past events</h2>
+            <Link
+              href="/gallery"
+              className="font-mono text-sm text-muted-foreground underline underline-offset-4 decoration-foreground/40 hover:text-foreground transition-colors"
             >
-              <span className="absolute -left-4 md:-left-12 top-1/2 -translate-y-1/2 text-[8rem] md:text-[12rem] font-bold text-white/[0.02] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none select-none z-0">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
-              {/* Datetime & Status */}
-              <div className="uppercase tracking-widest relative z-10 flex flex-col items-start gap-4 font-sans">
-                <div className="space-y-1">
-                  <div className="text-zinc-400 text-sm">
-                    {format(new Date(item.startDate), "MMM d, yyyy")}
-                  </div>
-                  <div className="text-zinc-400 text-xs font-bold">
-                    {format(new Date(item.startDate), "h:mm a")}
-                    {item.endDate &&
-                      format(new Date(item.startDate), "MMM d") !==
-                        format(new Date(item.endDate), "MMM d") && (
-                        <span>
-                          {" "}
-                          to {format(new Date(item.endDate), "MMM d, yyyy")}
-                        </span>
-                      )}
-                  </div>
-                </div>
-                <span
-                  className={`uppercase tracking-widest inline-flex items-center font-sans text-xs font-bold ${
-                    getEventStatus(item) === "LIVE"
-                      ? "text-[#00D154]"
-                      : "text-zinc-400"
-                  }`}
-                >
-                  {STATUS_LABELS[getEventStatus(item)] ?? getEventStatus(item)}
-                </span>
-              </div>
-
-              {/* Classification */}
-              <div className="uppercase tracking-widest relative z-10 font-sans text-sm font-bold text-white">
-                {item.classification}
-              </div>
-
-              {/* The Brief */}
-              <div className="relative z-10 flex flex-col gap-3">
-                <h4 className="uppercase tracking-tight text-3xl font-bold font-sans text-white">
-                  {item.title}
-                </h4>
-                <p className="text-zinc-400 font-mono text-sm max-w-lg leading-relaxed font-medium">
-                  {item.description}
-                </p>
-              </div>
-
-              {/* Actions */}
-              <div className="relative z-10 w-full lg:w-48 flex flex-col gap-2 ml-auto">
-                {(() => {
-                  const status = getEventStatus(item);
-                  if (status === "COMPLETED") {
-                    if (item.recordedVideoLink) {
-                      return (
-                        <Link
-                          href={item.recordedVideoLink}
-                          target="_blank"
-                          className="uppercase tracking-widest group/btn flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold transition-all bg-[#0066FF] text-white hover:bg-[#0052CC] border border-transparent shadow-[4px_4px_0px_0px_rgba(255,255,255,0.1)] hover:shadow-none translate-x-[-2px] translate-y-[-2px] hover:translate-x-0 hover:translate-y-0"
-                        >
-                          View recording
-                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                        </Link>
-                      );
-                    }
-                    return (
-                      <div className="uppercase tracking-widest flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold bg-zinc-900 text-white/10 cursor-not-allowed">
-                        Finished
-                        <ArrowUpRight className="w-4 h-4 opacity-5" />
-                      </div>
-                    );
-                  }
-                  return (
-                    <>
-                      {status === "UPCOMING" && item.reserveSpotLink && (
-                        <Link
-                          href={item.reserveSpotLink}
-                          target="_blank"
-                          className="uppercase tracking-widest group/reserve flex items-center justify-between w-full px-6 py-4 bg-white text-black font-sans text-xs font-bold transition-all hover:bg-zinc-200"
-                        >
-                          Reserve spot
-                          <ArrowUpRight className="w-4 h-4 transition-transform group-hover/reserve:translate-x-0.5 group-hover/reserve:-translate-y-0.5" />
-                        </Link>
-                      )}
-                      {status === "LIVE" &&
-                        (item.joinMeetingLink || item.locationUrl) && (
-                          <Link
-                            href={
-                              (item.joinMeetingLink ||
-                                item.locationUrl) as string
-                            }
-                            target="_blank"
-                            className="uppercase tracking-widest group/btn flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold transition-all bg-[#00D154] text-black hover:bg-[#00b247]"
-                          >
-                            {item.isOnline ? "Join session" : "View location"}
-                            <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                          </Link>
-                        )}
-                      {status === "UPCOMING" && !item.reserveSpotLink && (
-                        <div className="uppercase tracking-widest flex items-center justify-between w-full px-6 py-4 font-sans text-xs font-bold bg-zinc-900 text-zinc-400">
-                          Coming soon
-                          <Clock className="w-4 h-4 opacity-20" />
-                        </div>
-                      )}
-                    </>
-                  );
-                })()}
-              </div>
-            </div>
+              See photos
+            </Link>
           </div>
-        ))
+          <ul>
+            {past.map((event) => (
+              <EventRow key={event.id} event={event} />
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

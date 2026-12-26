@@ -60,14 +60,14 @@ export default function AlbumPage({
 
   if (loading)
     return (
-      <div className="flex-1 bg-black text-white min-h-screen flex items-center justify-center">
+      <div className="flex-1 bg-ink text-white min-h-screen flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-zinc-400" />
       </div>
     );
 
   if (!album)
     return (
-      <div className="flex-1 bg-black text-white min-h-screen flex items-center justify-center">
+      <div className="flex-1 bg-ink text-white min-h-screen flex items-center justify-center">
         <p className="text-zinc-400 font-mono">Album not found.</p>
       </div>
     );
@@ -77,9 +77,9 @@ export default function AlbumPage({
   );
 
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="flex-1 bg-ink text-white min-h-screen">
       {/* Hero */}
-      <section className="w-full pt-32 pb-16 bg-black">
+      <section className="w-full pt-32 pb-16 bg-ink">
         <Container className="px-4">
           <div className="px-2">
             <Link
@@ -111,7 +111,7 @@ export default function AlbumPage({
           {album.photos.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-32 gap-6 select-none">
               <div className="relative">
-                <div className="w-24 h-24 rounded-2xl border border-zinc-800 flex items-center justify-center">
+                <div className="w-24 h-24 rounded-2xl border border-zinc-700 flex items-center justify-center">
                   <ImageOff className="w-10 h-10 text-zinc-400" />
                 </div>
               </div>
@@ -144,7 +144,7 @@ export default function AlbumPage({
                         key={photo.id}
                         type="button"
                         onClick={() => setLightboxIndex(globalIdx)}
-                        className="relative overflow-hidden group bg-zinc-900 cursor-zoom-in w-full text-left"
+                        className="relative overflow-hidden group bg-ink-raised cursor-zoom-in w-full text-left"
                       >
                         <Image
                           src={photo.src}
@@ -173,7 +173,7 @@ export default function AlbumPage({
         // biome-ignore lint/a11y/noStaticElementInteractions: lightbox backdrop close
         // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard handled via useEffect
         <div
-          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-ink/95 flex items-center justify-center"
           onClick={close}
         >
           <button

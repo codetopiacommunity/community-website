@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { LatestArticles } from "@/components/home/LatestArticles";
 import { MemberShowcase } from "@/components/home/MemberShowcase";
@@ -11,6 +12,12 @@ import { getFeaturedSpotlight } from "@/lib/spotlight";
 // visit hit both Postgres and the portal API for content that changes a few
 // times a month.
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Codetopia Community · An open tech community, based in Ghana",
+  description:
+    "An open community where people in tech do real work together, reviewed by people who know the craft. Free to join, based in Ghana, open to the world.",
+};
 
 export default async function Home() {
   // Via the shared helper, not a query of its own: the teaser and the entry

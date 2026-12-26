@@ -56,19 +56,19 @@ export function ImpactStoryModal({ story, onClose }: ImpactStoryModalProps) {
     // biome-ignore lint/a11y/useKeyWithClickEvents: Backdrop does not need keyboard interaction
     // biome-ignore lint/a11y/noStaticElementInteractions: Backdrop is a presentational element
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black cursor-[url('/close-cursor.svg'),_pointer]"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink cursor-[url('/close-cursor.svg'),_pointer]"
       style={{ height: "100dvh" }}
       onClick={onClose}
     >
       <div
-        className="relative w-full h-full bg-black cursor-default overflow-hidden animate-in fade-in duration-300"
+        className="relative w-full h-full bg-ink cursor-default overflow-hidden animate-in fade-in duration-300"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
       >
         {isPlayingVideo && story.link ? (
-          <div className="absolute inset-0 z-30 bg-black flex flex-col">
+          <div className="absolute inset-0 z-30 bg-ink flex flex-col">
             <button
               type="button"
               onClick={() => setIsPlayingVideo(false)}
@@ -97,7 +97,7 @@ export function ImpactStoryModal({ story, onClose }: ImpactStoryModalProps) {
               className="object-cover"
             />
             {/* Scrim */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-black/20 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/20 z-10" />
 
             {/* Top bar */}
             <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-6 py-5">
@@ -150,7 +150,7 @@ export function ImpactStoryModal({ story, onClose }: ImpactStoryModalProps) {
                   <button
                     type="button"
                     onClick={() => setIsPlayingVideo(true)}
-                    className="uppercase tracking-widest flex items-center gap-3 bg-white text-black font-bold text-xs font-sans px-6 py-4 hover:bg-zinc-200 transition-colors cursor-pointer"
+                    className="uppercase tracking-widest flex items-center gap-3 bg-brand text-black font-bold text-xs font-sans px-6 py-4 hover:bg-brand-light transition-colors cursor-pointer"
                   >
                     <PlayCircle className="w-4 h-4" /> Watch Video
                   </button>

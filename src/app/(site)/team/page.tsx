@@ -67,12 +67,12 @@ export default function TeamPage() {
   }, [teamMembers, activeTier, search]);
 
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="dark flex-1 bg-ink text-white min-h-screen">
       <PageHeader
         title="The team"
         action={
           tiers.length > 0 && (
-            <div className="flex flex-wrap gap-2 md:gap-3 p-1 bg-zinc-950 border border-zinc-900">
+            <div className="flex flex-wrap gap-2 md:gap-3 p-1 bg-ink-raised border border-zinc-800">
               {tiers.map((tier) => (
                 <button
                   key={tier.value}
@@ -95,7 +95,7 @@ export default function TeamPage() {
         The people who run Codetopia Community.
       </PageHeader>
 
-      <section className="w-full pb-32 bg-black text-white">
+      <section className="w-full pb-32 bg-ink text-white">
         <Container className="w-full px-4">
           {/* Search */}
           {!loading && teamMembers.length > 0 && (
@@ -106,7 +106,7 @@ export default function TeamPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name or role…"
-                className="uppercase tracking-widest w-full bg-transparent border border-zinc-800 text-white text-xs font-sans pl-10 pr-9 py-3 focus:outline-none focus:border-zinc-600 placeholder:text-zinc-500 transition-colors"
+                className="uppercase tracking-widest w-full bg-transparent border border-zinc-700 text-white text-xs font-sans pl-10 pr-9 py-3 focus:outline-none focus:border-zinc-600 placeholder:text-zinc-400 transition-colors"
               />
               {search && (
                 <button

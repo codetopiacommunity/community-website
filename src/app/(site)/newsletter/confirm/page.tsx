@@ -14,7 +14,7 @@ export default async function ConfirmPage({
 
   if (!token) {
     return (
-      <section className="flex-1 flex items-center justify-center py-32 px-4 bg-black font-mono">
+      <section className="flex-1 flex items-center justify-center py-32 px-4 bg-ink font-mono">
         <div className="max-w-lg w-full text-center space-y-8">
           <h1 className="uppercase tracking-tighter text-4xl md:text-5xl font-bold text-white font-sans">
             Invalid link
@@ -29,9 +29,9 @@ export default async function ConfirmPage({
   }
 
   return (
-    <section className="flex-1 flex items-center justify-center py-32 px-4 bg-black font-mono">
+    <section className="flex-1 flex items-center justify-center py-32 px-4 bg-ink font-mono">
       <div className="max-w-lg w-full text-center space-y-8">
-        <div className="mx-auto w-20 h-20 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center">
+        <div className="mx-auto w-20 h-20 rounded-full bg-ink-raised border border-zinc-700 flex items-center justify-center">
           <svg
             className="w-10 h-10 text-white"
             fill="none"
@@ -68,7 +68,7 @@ export default async function ConfirmPage({
           <input type="hidden" name="token" value={token} />
           <button
             type="submit"
-            className="uppercase tracking-widest font-sans inline-block bg-white text-black font-bold text-xs px-8 py-4 hover:bg-zinc-200 transition-colors cursor-pointer"
+            className="uppercase tracking-widest font-sans inline-block bg-brand text-black font-bold text-xs px-8 py-4 hover:bg-brand-light transition-colors cursor-pointer"
           >
             Confirm subscription
           </button>

@@ -7,6 +7,7 @@ import logo from "@/assets/images/logos/codetopia-community.png";
 import { Container } from "@/components/layout/Container";
 import { SpotlightLinks } from "@/components/spotlight/SpotlightLinks";
 import { SpotlightShare } from "@/components/spotlight/SpotlightShare";
+import { getSiteUrl } from "@/lib/site-url";
 import { getSpotlightByHandle, spotlightHandle } from "@/lib/spotlight";
 
 export const revalidate = 60;
@@ -22,8 +23,7 @@ function nameFontSize(name: string) {
 }
 
 // Used to build absolute URLs for the share card.
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://community.codetopia.org";
+const SITE_URL = getSiteUrl().origin;
 
 export async function generateMetadata({
   params,
@@ -86,7 +86,7 @@ export default async function SpotlightDetailPage({
     // overflow-x-clip rather than overflow-hidden: it trims the oversized
     // name without becoming a scroll container, which would stop the photo
     // from sticking beside the story.
-    <div className="relative flex-1 bg-black text-white min-h-screen overflow-x-clip">
+    <div className="relative flex-1 bg-ink text-white min-h-screen overflow-x-clip">
       {/* Their name, huge and faint, across the top of the page, the same
           touch as the portal profile. Its lower half fades out under the
           start of the page, so it never sits under the story, and it is

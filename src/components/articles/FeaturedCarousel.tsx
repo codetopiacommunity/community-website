@@ -43,7 +43,7 @@ export function FeaturedCarousel({ articles }: FeaturedCarouselProps) {
   return (
     <section
       aria-label="Featured articles carousel"
-      className="relative w-full h-[500px] overflow-hidden border border-zinc-800 bg-black"
+      className="relative w-full h-[500px] overflow-hidden border border-zinc-700 bg-ink"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -79,10 +79,10 @@ export function FeaturedCarousel({ articles }: FeaturedCarouselProps) {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="absolute inset-0 bg-zinc-900" />
+                    <div className="absolute inset-0 bg-ink-raised" />
                   )}
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
 
                   <div className="absolute bottom-0 left-0 right-0 p-8 pb-16">
                     <h2 className="uppercase tracking-tighter font-bold text-white text-3xl md:text-4xl leading-tight font-sans mb-3 max-w-3xl">

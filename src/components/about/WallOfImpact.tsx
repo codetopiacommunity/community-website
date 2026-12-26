@@ -38,27 +38,27 @@ const CATEGORY_META: Record<
   MEMBER: {
     icon: Star,
     label: "Contributor",
-    accent: "text-amber-400  border-amber-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   VOLUNTEER: {
     icon: Shield,
     label: "Volunteer",
-    accent: "text-sky-400    border-sky-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   AMBASSADOR: {
     icon: Award,
     label: "Ambassador",
-    accent: "text-violet-400 border-violet-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   CORE_TEAM: {
     icon: Trophy,
     label: "Core team",
-    accent: "text-emerald-400 border-emerald-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
   DOMAIN_SPECIFIC: {
     icon: Activity,
     label: "Domain",
-    accent: "text-rose-400   border-rose-400/40",
+    accent: "text-zinc-300 border-zinc-600",
   },
 };
 
@@ -104,29 +104,29 @@ function HonorCard({
     <button
       type="button"
       onClick={() => onSelect(entry)}
-      className="group relative w-full text-left overflow-hidden bg-zinc-950 border border-zinc-800 hover:border-zinc-600 transition-all duration-500 flex flex-col cursor-pointer"
+      className="group relative w-full text-left overflow-hidden bg-ink-raised border border-zinc-700 hover:border-zinc-600 transition-all duration-500 flex flex-col cursor-pointer"
     >
-      {/* Photo - grayscale ? colour on hover, slow zoom */}
+      {/* Photo, slow zoom on hover */}
       <div className="relative w-full aspect-[3/4] overflow-hidden">
         {entry.image ? (
           // biome-ignore lint/performance/noImgElement: remote cloudinary/portal avatar
           <img
             src={entry.image}
             alt={entry.name}
-            className="absolute inset-0 h-full w-full object-cover object-top grayscale group-hover:grayscale-0 scale-100 group-hover:scale-105 transition-all duration-700"
+            className="absolute inset-0 h-full w-full object-cover object-top scale-100 group-hover:scale-105 transition-all duration-700"
           />
         ) : (
           /* Fallback - initials on dark bg */
-          <div className="absolute inset-0 flex items-center justify-center bg-zinc-900">
+          <div className="absolute inset-0 flex items-center justify-center bg-ink-raised">
             <span className="font-bold text-4xl text-zinc-400 font-mono select-none">
               {getInitials(entry.name)}
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
 
         {/* Category badge - top left */}
-        <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2 py-1 bg-black/70 backdrop-blur-sm border border-zinc-800 group-hover:border-zinc-600 transition-all duration-300 translate-y-0 group-hover:-translate-y-0.5">
+        <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2 py-1 bg-black/70 backdrop-blur-sm border border-zinc-700 group-hover:border-zinc-600 transition-all duration-300 translate-y-0 group-hover:-translate-y-0.5">
           <Icon className={cn("w-3 h-3", meta.accent.split(" ")[0])} />
           <span className="uppercase tracking-widest font-sans text-xs text-white font-bold">
             {categoryLabel}
@@ -134,7 +134,7 @@ function HonorCard({
         </div>
 
         {/* Period badge - top right */}
-        <div className="absolute top-3 right-3 flex items-center px-2 py-1 bg-black/70 backdrop-blur-sm border border-zinc-800 group-hover:border-zinc-600 transition-all duration-300 translate-y-0 group-hover:-translate-y-0.5">
+        <div className="absolute top-3 right-3 flex items-center px-2 py-1 bg-black/70 backdrop-blur-sm border border-zinc-700 group-hover:border-zinc-600 transition-all duration-300 translate-y-0 group-hover:-translate-y-0.5">
           <span className="uppercase tracking-widest font-sans text-xs text-zinc-400 font-bold">
             {entry.period}
           </span>
@@ -159,7 +159,7 @@ function HonorCard({
       </div>
 
       {/* Impact summary row */}
-      <div className="px-3 py-2.5 border-t border-zinc-800 flex items-start justify-between gap-3 flex-1">
+      <div className="px-3 py-2.5 border-t border-zinc-700 flex items-start justify-between gap-3 flex-1">
         <p className="text-zinc-400 font-mono text-xs leading-relaxed line-clamp-2 group-hover:text-white transition-colors flex-1">
           {entry.impactSummary}
         </p>
@@ -196,7 +196,7 @@ function RecognitionModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
       <button
         type="button"
-        className="absolute inset-0 bg-black/95 backdrop-blur-xl cursor-default w-full h-full"
+        className="absolute inset-0 bg-ink/95 backdrop-blur-xl cursor-default w-full h-full"
         onClick={onClose}
         aria-label="Close recognition details"
       />
@@ -205,12 +205,12 @@ function RecognitionModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="recognition-modal-title"
-        className="relative w-full max-w-6xl bg-black border border-white/20 shadow-2xl flex flex-col lg:flex-row max-h-[90vh] overflow-hidden"
+        className="relative w-full max-w-6xl bg-ink border border-white/20 shadow-2xl flex flex-col lg:flex-row max-h-[90vh] overflow-hidden"
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-6 right-6 z-50 text-white hover:rotate-90 transition-transform p-2 bg-black border border-zinc-800"
+          className="absolute top-6 right-6 z-50 text-white hover:rotate-90 transition-transform p-2 bg-ink border border-zinc-700"
           aria-label="Close recognition details"
         >
           <svg
@@ -231,7 +231,7 @@ function RecognitionModal({
         {/* Photo Column. Viewport-relative on mobile rather than a fixed
             300px band — portal pictures are portrait or square, so a short
             landscape strip crops the subject out. */}
-        <div className="w-full lg:w-1/2 h-[56vh] min-h-[380px] lg:h-auto lg:min-h-0 relative bg-zinc-900">
+        <div className="w-full lg:w-1/2 h-[56vh] min-h-[380px] lg:h-auto lg:min-h-0 relative bg-ink-raised">
           {heroImage ? (
             // biome-ignore lint/performance/noImgElement: remote cloudinary/portal image
             <img
@@ -240,7 +240,7 @@ function RecognitionModal({
               className="absolute inset-0 h-full w-full object-cover object-top"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center bg-zinc-950">
+            <div className="absolute inset-0 flex items-center justify-center bg-ink-raised">
               <span className="font-mono text-7xl font-bold text-zinc-400">
                 {getInitials(entry.name)}
               </span>
@@ -251,7 +251,7 @@ function RecognitionModal({
               mobile, where the band is short enough that the md+ spread
               would wash out most of the face; widens back out at md+ once
               there's enough height for it not to matter. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black from-0% via-black/60 via-20% to-transparent to-45% md:from-5% md:via-black/55 md:via-35% md:to-75%" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink from-0% via-ink/60 via-20% to-transparent to-45% md:from-5% md:via-ink/55 md:via-35% md:to-75%" />
 
           <div className="absolute bottom-5 left-5 right-5 md:bottom-12 md:left-12 md:right-12">
             <div className="uppercase tracking-widest inline-block px-3 py-1.5 md:px-4 md:py-2 bg-white text-black font-sans text-xs md:text-xs md: font-bold mb-3 md:mb-6">
@@ -272,7 +272,7 @@ function RecognitionModal({
         </div>
 
         {/* Data/Impact Column */}
-        <div className="w-full lg:w-1/2 p-8 md:p-16 lg:p-24 overflow-y-auto bg-black no-scrollbar text-left font-sans">
+        <div className="w-full lg:w-1/2 p-8 md:p-16 lg:p-24 overflow-y-auto bg-ink no-scrollbar text-left font-sans">
           <div className="space-y-14">
             <div className="flex flex-wrap items-center gap-3">
               <span
@@ -284,7 +284,7 @@ function RecognitionModal({
                 <Icon className="w-3 h-3" />
                 {categoryLabel}
               </span>
-              <span className="uppercase tracking-widest px-3 py-1.5 border border-zinc-800 font-sans text-xs text-zinc-400 font-bold">
+              <span className="uppercase tracking-widest px-3 py-1.5 border border-zinc-700 font-sans text-xs text-zinc-400 font-bold">
                 {entry.period}
               </span>
             </div>
@@ -406,7 +406,7 @@ export function WallOfImpact({ items }: { items: RecognitionItem[] }) {
 
   if (items.length === 0) {
     return (
-      <section className="w-full pb-16 bg-black font-sans">
+      <section className="w-full pb-16 bg-ink font-sans">
         <Container className="px-4">
           <EmptyState
             title="No one is on the wall yet"
@@ -426,7 +426,7 @@ export function WallOfImpact({ items }: { items: RecognitionItem[] }) {
   }
 
   return (
-    <section className="w-full pb-24 bg-black font-sans">
+    <section className="w-full pb-24 bg-ink font-sans">
       <Container className="px-4">
         {/* Filter row - matches mentorship toolbar style: sharp, mono, uppercase */}
         <div className="flex flex-wrap gap-2 mb-10">
@@ -440,7 +440,7 @@ export function WallOfImpact({ items }: { items: RecognitionItem[] }) {
                   "uppercase tracking-widest px-4 py-2 font-sans text-xs border transition-all duration-200",
                   activeFilter === f.key
                     ? "bg-white text-black border-white"
-                    : "bg-transparent text-zinc-400 border-zinc-800 hover:border-zinc-600 hover:text-zinc-300",
+                    : "bg-transparent text-zinc-400 border-zinc-700 hover:border-zinc-600 hover:text-zinc-300",
                 )}
               >
                 {f.label}
