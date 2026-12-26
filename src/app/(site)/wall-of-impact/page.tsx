@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { WallOfImpact } from "@/components/about/WallOfImpact";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { toRecognitionCategory } from "@/lib/data/recognition";
 import { fetchPortalRecognitions, getPortalProfileUrl } from "@/lib/portal";
+
+export const metadata: Metadata = {
+  title: "Wall of Impact · Codetopia Community",
+  description:
+    "Members who made a real difference in Codetopia Community, and what they did.",
+};
 
 export const revalidate = 60;
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { prisma } from "@/../prisma/prisma";
 import { FeaturedCarousel } from "@/components/articles/FeaturedCarousel";
 import { Container } from "@/components/layout/Container";
@@ -5,6 +6,12 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { fetchArticles, type HashnodeArticle } from "@/lib/hashnode";
 import { ArticlesGrid } from "./ArticlesGrid";
+
+export const metadata: Metadata = {
+  title: "Articles · Codetopia Community",
+  description:
+    "Articles about tech, written by members of Codetopia Community.",
+};
 
 export const dynamic = "force-dynamic";
 

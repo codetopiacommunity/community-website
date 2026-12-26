@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import heroBg from "@/assets/images/django-girls.jpg";
 import { Container } from "@/components/layout/Container";
@@ -16,10 +17,18 @@ const WORDS = ["grow.", "collaborate.", "lead.", "build.", "ship.", "connect."];
 export function Hero() {
   return (
     <section className="relative w-full min-h-[calc(100svh-80px)] flex flex-col bg-ink">
-      <div
-        className="absolute inset-0 z-0 bg-no-repeat bg-[length:auto_70%] bg-[position:18%_0%] md:bg-cover md:bg-bottom"
-        style={{ backgroundImage: `url('${heroBg.src}')` }}
-      />
+      {/* On phones the photo is wider than the screen and cropped, so `sizes`
+          asks for a little more than the screen's width. */}
+      <div className="absolute inset-x-0 top-0 z-0 h-[70%] md:h-full">
+        <Image
+          src={heroBg}
+          alt=""
+          fill
+          preload
+          sizes="(max-width: 767px) 120vw, 100vw"
+          className="object-cover object-[18%_0%] md:object-bottom"
+        />
+      </div>
       {/* Light over the faces, dark behind the text at the bottom. */}
       <div className="absolute inset-0 z-0 bg-gradient-to-t from-ink from-38% via-ink/50 via-60% to-ink/10 md:from-0% md:via-50% md:via-ink/60 md:to-ink/25" />
       <div
@@ -44,8 +53,13 @@ export function Hero() {
       <div className="relative z-10 flex-1 flex flex-col justify-end px-0 pt-16 pb-16">
         <Container className="flex flex-col gap-10 md:gap-12">
           {/* Headline */}
-          <div className="tracking-tighter uppercase text-[13vw] md:text-[10vw] lg:text-[8.5vw] xl:text-[7.5vw] font-bold text-white leading-[0.88] font-sans">
-            <span>Where builders</span>
+          <h1 className="tracking-tighter uppercase text-[13vw] md:text-[10vw] lg:text-[8.5vw] xl:text-[7.5vw] font-bold text-white leading-[0.88] font-sans">
+            {/* One plain sentence for screen readers and search engines, which
+                would otherwise get all six words run together. */}
+            <span className="sr-only">
+              Where builders grow, collaborate, lead, build, ship and connect.
+            </span>
+            <span aria-hidden="true">Where builders</span>
             <br />
             {/*
               CSS grid stacking: all words occupy the same grid cell (1/1),
@@ -53,7 +67,11 @@ export function Hero() {
               each other. CSS animation with staggered delays cycles visibility.
               No JS needed — works identically on every device.
             */}
-            <span className="text-brand" style={{ display: "inline-grid" }}>
+            <span
+              aria-hidden="true"
+              className="text-brand"
+              style={{ display: "inline-grid" }}
+            >
               {WORDS.map((word, i) => (
                 <span
                   key={word}
@@ -68,7 +86,7 @@ export function Hero() {
                 </span>
               ))}
             </span>
-          </div>
+          </h1>
 
           {/* Description + CTA */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">

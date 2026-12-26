@@ -7,6 +7,7 @@ import logo from "@/assets/images/logos/codetopia-community.png";
 import { Container } from "@/components/layout/Container";
 import { SpotlightLinks } from "@/components/spotlight/SpotlightLinks";
 import { SpotlightShare } from "@/components/spotlight/SpotlightShare";
+import { getSiteUrl } from "@/lib/site-url";
 import { getSpotlightByHandle, spotlightHandle } from "@/lib/spotlight";
 
 export const revalidate = 60;
@@ -22,8 +23,7 @@ function nameFontSize(name: string) {
 }
 
 // Used to build absolute URLs for the share card.
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://codetopia.community";
+const SITE_URL = getSiteUrl().origin;
 
 export async function generateMetadata({
   params,

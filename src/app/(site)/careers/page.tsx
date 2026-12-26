@@ -1,7 +1,14 @@
 import { ArrowUpRight } from "lucide-react";
+import type { Metadata } from "next";
 import { CareersListing } from "@/components/careers/CareersListing";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { POST_ROLE_URL } from "@/lib/data/links";
+
+export const metadata: Metadata = {
+  title: "Careers · Codetopia Community",
+  description:
+    "Jobs, internships and projects from organisations that want to work with our members.",
+};
 
 export const dynamic = "force-dynamic";
 

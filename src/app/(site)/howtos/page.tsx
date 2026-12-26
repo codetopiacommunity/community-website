@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { HowtoRow } from "@/components/howtos/HowtoRow";
@@ -15,12 +16,17 @@ import {
   getAllHowtos,
   getCategoryInfo,
   getHowtosIntro,
-  type HowtoCategory,
   type HowtoSummary,
   howtoHref,
   splitReadme,
 } from "@/lib/howtos";
 import { GuideSearch } from "./GuideSearch";
+
+export const metadata: Metadata = {
+  title: "How-Tos · Codetopia Community",
+  description:
+    "Step-by-step guides for joining Codetopia Community and finding your way around, written for beginners.",
+};
 
 export const revalidate = 60;
 
@@ -33,19 +39,12 @@ function minutesToJoin(readme: string): string | null {
 }
 
 export default async function HowtosPage() {
-  let howtos: HowtoSummary[] = [];
-  let readme = "";
-  let categories: HowtoCategory[] = [];
-
-  try {
-    [howtos, readme, categories] = await Promise.all([
-      getAllHowtos(),
-      getHowtosIntro(),
-      getCategoryInfo(),
-    ]);
-  } catch {
-    // silently fall through to empty state
-  }
+  // Not caught on purpose: if a refresh fails, the last good page stays up.
+  const [howtos, readme, categories] = await Promise.all([
+    getAllHowtos(),
+    getHowtosIntro(),
+    getCategoryInfo(),
+  ]);
 
   const { intro, creditedTo } = splitReadme(readme);
 

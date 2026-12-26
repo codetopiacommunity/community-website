@@ -1,7 +1,8 @@
 import matter from "gray-matter";
 
 const REPO = "codetopiacommunity/community-howtos";
-const API = `https://api.github.com/repos/${REPO}/contents`;
+const TREE_URL = `https://api.github.com/repos/${REPO}/git/trees/HEAD?recursive=1`;
+const RAW_URL = `https://raw.githubusercontent.com/${REPO}/HEAD`;
 
 export interface HowtoMeta {
   title: string;
@@ -33,13 +34,45 @@ export function howtoHref(howto: Pick<HowtoSummary, "categorySlug" | "slug">) {
   return `/howtos/${howto.categorySlug}/${howto.slug}`;
 }
 
-async function ghFetch(path: string) {
-  const res = await fetch(`${API}${path}`, {
-    headers: { Accept: "application/vnd.github+json" },
-    next: { revalidate: 60 },
+/**
+ * GitHub allows 60 API calls an hour without a token, shared by the whole
+ * site. So the API is asked one question, "what files are there?", and the
+ * files themselves come from GitHub's raw host, which that limit leaves alone.
+ */
+const REVALIDATE_SECONDS = 300;
+
+async function listFiles(): Promise<string[]> {
+  const res = await fetch(TREE_URL, {
+    headers: {
+      Accept: "application/vnd.github+json",
+      // Optional: raises the limit from 60 calls an hour to 5,000.
+      ...(process.env.GITHUB_TOKEN && {
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      }),
+    },
+    next: { revalidate: REVALIDATE_SECONDS },
   });
-  if (!res.ok) return null;
-  return res.json();
+  if (!res.ok) {
+    console.error(`Howtos: GitHub answered ${res.status} for the file list`);
+    // On the live site, fail the refresh so Next.js keeps serving the last
+    // good page. An empty list would replace every guide with nothing.
+    const isLive =
+      process.env.NODE_ENV === "production" &&
+      process.env.NEXT_PHASE !== "phase-production-build";
+    if (isLive) throw new Error("Could not list the guides on GitHub");
+    return [];
+  }
+  const data: { tree?: { path: string; type: string }[] } = await res.json();
+  return (data.tree ?? [])
+    .filter((item) => item.type === "blob")
+    .map((item) => item.path);
+}
+
+async function readFile(path: string): Promise<string | null> {
+  const res = await fetch(`${RAW_URL}/${path}`, {
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
+  return res.ok ? res.text() : null;
 }
 
 export interface HowtoCategory {
@@ -59,21 +92,20 @@ export interface HowtoCategory {
  * one use their name as the title and come after the rest, A to Z.
  */
 export async function getCategoryInfo(): Promise<HowtoCategory[]> {
-  const data = await ghFetch("/");
-  if (!Array.isArray(data)) return [];
-  const folders: string[] = data
-    .filter(
-      (item: { type: string; name: string }) =>
-        item.type === "dir" && !item.name.startsWith("."),
-    )
-    .map((item: { name: string }) => item.name);
+  const files = await listFiles();
+  const folders = [
+    ...new Set(
+      files
+        .filter((path) => path.includes("/") && !path.startsWith("."))
+        .map((path) => path.split("/")[0]),
+    ),
+  ];
 
   const categories = await Promise.all(
     folders.map(async (name) => {
-      const file = await ghFetch(`/${name}/_category.md`);
-      const meta = file?.content
-        ? matter(Buffer.from(file.content, "base64").toString("utf-8")).data
-        : {};
+      const path = `${name}/_category.md`;
+      const file = files.includes(path) ? await readFile(path) : null;
+      const meta = file ? matter(file).data : {};
       return {
         name,
         title:
@@ -100,17 +132,14 @@ export async function getCategories(): Promise<string[]> {
 export async function getHowtosByCategory(
   category: string,
 ): Promise<HowtoSummary[]> {
-  const data = await ghFetch(`/${category}`);
-  if (!Array.isArray(data)) return [];
-
-  const mdxFiles = data.filter(
-    (item: { type: string; name: string }) =>
-      item.type === "file" && item.name.endsWith(".mdx"),
-  );
+  const prefix = `${category}/`;
+  const names = (await listFiles())
+    .filter((path) => path.startsWith(prefix) && path.endsWith(".mdx"))
+    .map((path) => path.slice(prefix.length, -".mdx".length))
+    .filter((name) => !name.includes("/"));
 
   const results = await Promise.all(
-    mdxFiles.map(async (file: { name: string }) => {
-      const name = file.name.replace(/\.mdx$/, "");
+    names.map(async (name) => {
       const raw = await getHowtoRaw(category, name);
       if (!raw) return null;
       const { data: meta, content } = matter(raw);
@@ -170,18 +199,14 @@ export async function getAllHowtos(): Promise<HowtoSummary[]> {
 }
 
 export async function getHowtosIntro(): Promise<string> {
-  const data = await ghFetch("/README.md");
-  if (!data?.content) return "";
-  return Buffer.from(data.content, "base64").toString("utf-8");
+  return (await readFile("README.md")) ?? "";
 }
 
 export async function getHowtoRaw(
   category: string,
   slug: string,
 ): Promise<string | null> {
-  const data = await ghFetch(`/${category}/${slug}.mdx`);
-  if (!data?.content) return null;
-  return Buffer.from(data.content, "base64").toString("utf-8");
+  return readFile(`${category}/${slug}.mdx`);
 }
 
 /**
