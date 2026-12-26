@@ -17,8 +17,10 @@ const FILES: Record<string, string> = {
   "images/Contributing/fork.jpg": "",
 };
 
+const isApi = (url: string) => new URL(url).hostname === "api.github.com";
+
 const fetchMock = vi.fn(async (url: string) => {
-  if (url.startsWith("https://api.github.com/")) {
+  if (isApi(url)) {
     return Response.json({
       tree: Object.keys(FILES).map((path) => ({ path, type: "blob" })),
     });
@@ -57,11 +59,7 @@ describe("howtos", () => {
 
   it("only spends GitHub API calls on the file list", async () => {
     await getAllHowtos();
-    const api = new Set(
-      fetchMock.mock.calls
-        .map(([url]) => url)
-        .filter((u) => u.includes("api.")),
-    );
+    const api = new Set(fetchMock.mock.calls.map(([url]) => url).filter(isApi));
     expect(api.size).toBe(1);
   });
 
@@ -75,7 +73,7 @@ describe("howtos", () => {
   const tokensSent = () =>
     vi
       .mocked(fetch)
-      .mock.calls.filter(([url]) => String(url).includes("api.github.com"))
+      .mock.calls.filter(([url]) => isApi(String(url)))
       .map(([, init]) => new Headers(init?.headers).get("authorization"));
 
   it("sends the token when one is set, and none otherwise", async () => {
