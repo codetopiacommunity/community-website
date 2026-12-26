@@ -9,8 +9,8 @@ export default function NotFound() {
     <>
       <Header />
       <main className="flex-1 w-full flex flex-col">
-        <div className="flex-1 bg-black text-white flex flex-col">
-          <section className="relative flex-1 flex flex-col justify-center overflow-hidden border-b border-zinc-900">
+        <div className="flex-1 bg-ink text-white flex flex-col">
+          <section className="relative flex-1 flex flex-col justify-center overflow-hidden border-b border-zinc-800">
             {/* Dot grid */}
             <div
               aria-hidden="true"
@@ -27,7 +27,7 @@ export default function NotFound() {
                 4<span className="text-zinc-800">0</span>4
               </h1>
 
-              <div className="border-t border-zinc-900 pt-10 mt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+              <div className="border-t border-zinc-800 pt-10 mt-6 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
                 <div>
                   <p className="text-white font-black uppercase tracking-tighter text-2xl md:text-3xl font-sans mb-3">
                     Page Not Found
@@ -40,7 +40,7 @@ export default function NotFound() {
 
                 <Link
                   href="/"
-                  className="uppercase tracking-widest group inline-flex items-center gap-3 bg-white text-black font-bold text-xs px-8 py-4 hover:bg-zinc-200 transition-colors font-sans self-start shrink-0"
+                  className="uppercase tracking-widest group inline-flex items-center gap-3 bg-brand text-black font-bold text-xs px-8 py-4 hover:bg-brand-light transition-colors font-sans self-start shrink-0"
                 >
                   Return Home
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -71,7 +71,7 @@ function StoryPhoto({
   return (
     <span
       className={cn(
-        "relative block w-full overflow-hidden bg-zinc-950",
+        "relative block w-full overflow-hidden bg-ink-raised",
         className,
       )}
     >
@@ -80,17 +80,17 @@ function StoryPhoto({
         alt=""
         fill
         unoptimized
-        className="object-cover grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 transition-[filter] duration-500 ease-out motion-reduce:transition-none"
+        className="object-cover"
       />
       {/* Darkens only the corner the logo sits in. */}
-      <span className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-black/50 to-transparent" />
+      <span className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-ink/50 to-transparent" />
       <StoryLogo story={story} large={large} />
     </span>
   );
 }
 
 const cardClass =
-  "group relative flex w-full flex-col bg-black text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white";
+  "group relative flex w-full flex-col bg-ink text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white";
 
 /**
  * The latest story, given the room to say what happened: the photo beside

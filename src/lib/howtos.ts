@@ -1,7 +1,8 @@
 import matter from "gray-matter";
 
 const REPO = "codetopiacommunity/community-howtos";
-const API = `https://api.github.com/repos/${REPO}/contents`;
+const TREE_URL = `https://api.github.com/repos/${REPO}/git/trees/HEAD?recursive=1`;
+const RAW_URL = `https://raw.githubusercontent.com/${REPO}/HEAD`;
 
 export interface HowtoMeta {
   title: string;
@@ -19,6 +20,8 @@ export interface HowtoSummary {
   category: string;
   /** URL segment for the folder, e.g. "getting-started". */
   categorySlug: string;
+  /** Estimated reading time in minutes. */
+  minutes: number;
   meta: HowtoMeta;
 }
 
@@ -32,25 +35,48 @@ export function howtoHref(howto: Pick<HowtoSummary, "categorySlug" | "slug">) {
 }
 
 /**
- * GitHub allows 60 requests an hour without a token and 5,000 with one, and a
- * refresh of the guides takes about 25. A rejected token would otherwise take
- * every guide down, so fall back to asking without it.
+ * GitHub allows 60 API calls an hour without a token, shared by the whole
+ * site. So the API is asked one question, "what files are there?", and the
+ * files themselves come from GitHub's raw host, which that limit leaves alone.
  */
-async function ghFetch(path: string) {
+const REVALIDATE_SECONDS = 300;
+
+async function listFiles(): Promise<string[]> {
   const request = (headers: Record<string, string> = {}) =>
-    fetch(`${API}${path}`, {
+    fetch(TREE_URL, {
       headers: { Accept: "application/vnd.github+json", ...headers },
-      next: { revalidate: 60 },
+      next: { revalidate: REVALIDATE_SECONDS },
     });
 
+  // Optional: a token raises the limit to 5,000 an hour. A rejected one would
+  // otherwise take every guide down, so fall back to asking without it.
   const token = process.env.GITHUB_TOKEN;
   let res = await request(token ? { Authorization: `Bearer ${token}` } : {});
   if (res.status === 401 && token) {
     console.error("GITHUB_TOKEN was rejected. Loading guides without it.");
     res = await request();
   }
-  if (!res.ok) return null;
-  return res.json();
+  if (!res.ok) {
+    console.error(`Howtos: GitHub answered ${res.status} for the file list`);
+    // On the live site, fail the refresh so Next.js keeps serving the last
+    // good page. An empty list would replace every guide with nothing.
+    const isLive =
+      process.env.NODE_ENV === "production" &&
+      process.env.NEXT_PHASE !== "phase-production-build";
+    if (isLive) throw new Error("Could not list the guides on GitHub");
+    return [];
+  }
+  const data: { tree?: { path: string; type: string }[] } = await res.json();
+  return (data.tree ?? [])
+    .filter((item) => item.type === "blob")
+    .map((item) => item.path);
+}
+
+async function readFile(path: string): Promise<string | null> {
+  const res = await fetch(`${RAW_URL}/${path}`, {
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
+  return res.ok ? res.text() : null;
 }
 
 export interface HowtoCategory {
@@ -70,21 +96,20 @@ export interface HowtoCategory {
  * one use their name as the title and come after the rest, A to Z.
  */
 export async function getCategoryInfo(): Promise<HowtoCategory[]> {
-  const data = await ghFetch("/");
-  if (!Array.isArray(data)) return [];
-  const folders: string[] = data
-    .filter(
-      (item: { type: string; name: string }) =>
-        item.type === "dir" && !item.name.startsWith("."),
-    )
-    .map((item: { name: string }) => item.name);
+  const files = await listFiles();
+  const folders = [
+    ...new Set(
+      files
+        .filter((path) => path.includes("/") && !path.startsWith("."))
+        .map((path) => path.split("/")[0]),
+    ),
+  ];
 
   const categories = await Promise.all(
     folders.map(async (name) => {
-      const file = await ghFetch(`/${name}/_category.md`);
-      const meta = file?.content
-        ? matter(Buffer.from(file.content, "base64").toString("utf-8")).data
-        : {};
+      const path = `${name}/_category.md`;
+      const file = files.includes(path) ? await readFile(path) : null;
+      const meta = file ? matter(file).data : {};
       return {
         name,
         title:
@@ -111,21 +136,19 @@ export async function getCategories(): Promise<string[]> {
 export async function getHowtosByCategory(
   category: string,
 ): Promise<HowtoSummary[]> {
-  const data = await ghFetch(`/${category}`);
-  if (!Array.isArray(data)) return [];
-
-  const mdxFiles = data.filter(
-    (item: { type: string; name: string }) =>
-      item.type === "file" && item.name.endsWith(".mdx"),
-  );
+  const prefix = `${category}/`;
+  const names = (await listFiles())
+    .filter((path) => path.startsWith(prefix) && path.endsWith(".mdx"))
+    .map((path) => path.slice(prefix.length, -".mdx".length))
+    .filter((name) => !name.includes("/"));
 
   const results = await Promise.all(
-    mdxFiles.map(async (file: { name: string }) => {
-      const name = file.name.replace(/\.mdx$/, "");
+    names.map(async (name) => {
       const raw = await getHowtoRaw(category, name);
       if (!raw) return null;
-      const { data: meta } = matter(raw);
+      const { data: meta, content } = matter(raw);
       return {
+        minutes: estimateReadingTime(content),
         slug: cleanSlug(name),
         file: name,
         category,
@@ -180,18 +203,14 @@ export async function getAllHowtos(): Promise<HowtoSummary[]> {
 }
 
 export async function getHowtosIntro(): Promise<string> {
-  const data = await ghFetch("/README.md");
-  if (!data?.content) return "";
-  return Buffer.from(data.content, "base64").toString("utf-8");
+  return (await readFile("README.md")) ?? "";
 }
 
 export async function getHowtoRaw(
   category: string,
   slug: string,
 ): Promise<string | null> {
-  const data = await ghFetch(`/${category}/${slug}.mdx`);
-  if (!data?.content) return null;
-  return Buffer.from(data.content, "base64").toString("utf-8");
+  return readFile(`${category}/${slug}.mdx`);
 }
 
 /**
@@ -215,4 +234,22 @@ export function splitReadme(readme: string) {
  */
 export function stripLeadingH1(markdown: string): string {
   return markdown.replace(/^\s*#\s+.+\n+/, "");
+}
+
+const WORDS_PER_MINUTE = 200;
+
+/**
+ * Rough word-count estimate off the raw markdown body, stripping code
+ * fences/inline code/links so dense snippets don't inflate the count.
+ */
+export function estimateReadingTime(markdown: string): number {
+  const stripped = markdown
+    .replace(/```[\s\S]*?```/g, "")
+    .replace(/`[^`]*`/g, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#>*_~`-]/g, "");
+
+  const words = stripped.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }

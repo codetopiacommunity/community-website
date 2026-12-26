@@ -34,6 +34,17 @@ html {
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* The main action: white, with black text on it, on our dark pages. It
+     disappears on white, so anything that can sit on a light background
+     (articles and how-tos have a light mode) uses `foreground` instead. */
+  --color-brand: #ffffff;
+  --color-brand-light: #d4d4d8;
+
+  /* The page colour: a soft charcoal, easier on the eyes than pure black.
+     `ink-raised` is for panels and hovered rows sitting on it. */
+  --color-ink: #18181b;
+  --color-ink-raised: #232327;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-space-grotesk);
@@ -262,7 +273,7 @@ html {
 
 .dark {
   /* DARK MODE SEMANTICS */
-  --background: var(--grey-900);
+  --background: #18181b;
   --foreground: var(--grey-50);
 
   --card: var(--grey-800);
@@ -581,31 +592,31 @@ html {
 }
 
 .markdown-alert-note {
-  border-left-color: var(--info-500);
+  border-left-color: var(--foreground);
 }
 .markdown-alert-note .markdown-alert-title {
-  color: var(--info-500);
+  color: var(--foreground);
 }
 
 .markdown-alert-tip {
-  border-left-color: var(--success-500);
+  border-left-color: var(--foreground);
 }
 .markdown-alert-tip .markdown-alert-title {
-  color: var(--success-500);
+  color: var(--foreground);
 }
 
 .markdown-alert-important {
-  border-left-color: #8250df;
+  border-left-color: var(--foreground);
 }
 .markdown-alert-important .markdown-alert-title {
-  color: #8250df;
+  color: var(--foreground);
 }
 
 .markdown-alert-warning {
-  border-left-color: var(--warning-500);
+  border-left-color: var(--foreground);
 }
 .markdown-alert-warning .markdown-alert-title {
-  color: var(--warning-500);
+  color: var(--foreground);
 }
 
 .markdown-alert-caution {

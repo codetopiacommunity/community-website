@@ -78,7 +78,7 @@ The site has a deliberate editorial/brutalist aesthetic. Follow these when writi
 - **No rounded corners** — always `rounded-none`, never `rounded-md` etc.
 - **Headings** — `font-sans font-black uppercase tracking-tighter`
 - **Body / labels** — `font-mono`; small labels use `text-[10px] uppercase tracking-[0.3em] text-muted-foreground`
-- **Palette** — black/zinc/white on dark surfaces. Content pages (articles, howtos) use `foreground` / `background` / `border` CSS tokens and support light/dark mode via `ContentThemeProvider`.
+- **Palette** — charcoal/zinc/white. White for reading and doing (Events, Careers, How-Tos, Articles, forms, policies), dark for people and photos (Team, Spotlight, Gallery, Wall of Impact). Mix them in large blocks, not stripes. White pages and anything shared use `background`/`foreground`/`muted-foreground`; put `dark` on a wrapper to flip them. Dark-only parts use `bg-ink` (not `bg-black`) and `bg-ink-raised`. No accent colour: black, white and greys only. `brand` is white, for main buttons with black text; it disappears on light backgrounds, so content pages use `bg-foreground text-background`. Red is kept for errors and revoked certificates. Photos of people and events are shown in colour, not greyscale. Content pages (articles, howtos) use `foreground` / `background` / `border` CSS tokens and support light/dark mode via `ContentThemeProvider`.
 - **Layout** — border-based, not shadow-based. Use the `Container` component for max-width sections.
 - **Hover** — list rows use `hover:bg-foreground/[0.03]`; links use `hover:text-white`
 - **Active / selected state** — `bg-foreground text-background border-foreground`
@@ -106,3 +106,13 @@ pnpm doctor       # React Doctor checks
 - Gallery album photo counts use `_count.photos` (Prisma count), not `photos.length` (only 1 photo is fetched per album for the cover)
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `chore:`, `docs:`, `style:`
 - All work branches off `dev`. PRs go into `dev`, then `dev → main` to ship to production.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

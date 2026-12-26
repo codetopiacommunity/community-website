@@ -31,7 +31,7 @@ export function InitialsBackdrop({
   const textAccent = accent.trim().split(/\s+/)[0];
 
   return (
-    <div className="@container absolute inset-0 overflow-hidden bg-zinc-950">
+    <div className="@container absolute inset-0 overflow-hidden bg-ink-raised">
       {/* Category-tinted wash, so a wall of these still reads as varied */}
       <div
         aria-hidden="true"

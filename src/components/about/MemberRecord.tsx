@@ -20,8 +20,8 @@ function Initials({ name }: { name: string }) {
     .join("");
 
   return (
-    <div className="w-full h-full flex items-center justify-center bg-zinc-950">
-      <span className="font-sans font-bold text-6xl tracking-tight text-zinc-800 select-none">
+    <div className="w-full h-full flex items-center justify-center bg-ink-raised">
+      <span className="font-sans font-bold text-6xl tracking-tight text-zinc-400 select-none">
         {initials}
       </span>
     </div>
@@ -66,7 +66,7 @@ export function MemberRecord({ record }: { record: AboutMemberRecord }) {
             <img
               src={record.imageUrl}
               alt={record.name}
-              className="w-full h-full object-cover grayscale"
+              className="w-full h-full object-cover"
               loading="lazy"
             />
           ) : (
@@ -113,7 +113,7 @@ export function MemberRecord({ record }: { record: AboutMemberRecord }) {
                 href={record.profileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs text-zinc-400 border-b border-zinc-800 pb-1 hover:text-white hover:border-white transition-colors duration-200"
+                className="font-mono text-xs text-zinc-400 border-b border-zinc-700 pb-1 hover:text-white hover:border-white transition-colors duration-200"
               >
                 @{record.username} on the portal
               </a>

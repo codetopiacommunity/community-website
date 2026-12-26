@@ -1,11 +1,12 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { prisma } from "@/../prisma/prisma";
+import groupPhoto from "@/assets/images/impact-stories/djangogirlskoforiduagrouppic.jpg";
 import {
   type AboutMemberRecord,
   MemberRecord,
 } from "@/components/about/MemberRecord";
-import { type AboutStat, NumbersBand } from "@/components/about/NumbersBand";
 import { type AboutFace, TeamFaces } from "@/components/about/TeamFaces";
 import { Container } from "@/components/layout/Container";
 import {
@@ -18,7 +19,7 @@ import {
 } from "@/components/layout/Editorial";
 import { fetchPortalRecognitions, getPortalProfileUrl } from "@/lib/portal";
 import { getTeamData } from "@/lib/team";
-import { coreValues, programmes, reviewRules, whatYouGet } from "./data";
+import { programmes } from "./data";
 
 export const metadata: Metadata = {
   title: "About us · Codetopia Community",
@@ -29,17 +30,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 /** How many volunteer portraits to show before deferring to /team. */
-const FACE_LIMIT = 8;
-
-/**
- * The figures band and the volunteer portraits render live counts. Any figure
- * that comes back zero is dropped rather than published, so a section that has
- * nothing to say stays quiet instead of announcing an empty number.
- *
- * Set to false to hide both — worth doing if a local database is thin enough
- * that the small figures are distracting while working on the page.
- */
-const SHOW_LIVE_FIGURES = true;
+const FACE_LIMIT = 4;
 
 /**
  * Everything on this page that isn't prose is counted or fetched live. Each
@@ -50,14 +41,11 @@ const SHOW_LIVE_FIGURES = true;
 async function loadAboutData(): Promise<{
   record: AboutMemberRecord | null;
   faces: AboutFace[];
-  stats: AboutStat[];
 }> {
-  const [recognitionsResult, teamResult, eventCountResult] =
-    await Promise.allSettled([
-      fetchPortalRecognitions(undefined, 60),
-      getTeamData(),
-      prisma.event.count(),
-    ]);
+  const [recognitionsResult, teamResult] = await Promise.allSettled([
+    fetchPortalRecognitions(undefined, 60),
+    getTeamData(),
+  ]);
 
   const recognitions =
     recognitionsResult.status === "fulfilled" ? recognitionsResult.value : [];
@@ -92,51 +80,14 @@ async function loadAboutData(): Promise<{
       }
     : null;
 
-  const faces: AboutFace[] = SHOW_LIVE_FIGURES
-    ? members.slice(0, FACE_LIMIT).map((member) => ({
-        slug: member.slug,
-        name: member.name,
-        role: member.role,
-        imageUrl: member.imageUrl,
-      }))
-    : [];
+  const faces: AboutFace[] = members.slice(0, FACE_LIMIT).map((member) => ({
+    slug: member.slug,
+    name: member.name,
+    role: member.role,
+    imageUrl: member.imageUrl,
+  }));
 
-  // A stat is only shown when it was actually counted, and never when it is
-  // zero -- an empty figure reads as neglect rather than as information.
-  const candidates: Array<{
-    value: number | null;
-    label: string;
-    one: string;
-  }> = [
-    {
-      value: members.length || null,
-      label: "Volunteers running it",
-      one: "Volunteer running it",
-    },
-    {
-      value:
-        eventCountResult.status === "fulfilled" ? eventCountResult.value : null,
-      label: "Events run",
-      one: "Event run",
-    },
-    {
-      value: recognitions.length || null,
-      label: "People recognised",
-      one: "Person recognised",
-    },
-  ];
-
-  const stats: AboutStat[] = SHOW_LIVE_FIGURES
-    ? candidates
-        .filter((stat): stat is AboutStat => Boolean(stat.value))
-        .map((stat) => ({
-          value: stat.value,
-          label: stat.label,
-          one: stat.one,
-        }))
-    : [];
-
-  return { record, faces, stats };
+  return { record, faces };
 }
 
 // The mechanics of signing up — the portal, Discord, the order to do them in
@@ -146,12 +97,12 @@ const JOIN_GUIDE = "/howtos/getting-started/join-the-community";
 const CONTRIBUTE_GUIDE = "/howtos/contributing/ways-to-contribute";
 
 export default async function AboutPage() {
-  const { record, faces, stats } = await loadAboutData();
+  const { record, faces } = await loadAboutData();
 
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative w-full pt-32 pb-20 md:pt-44 md:pb-28 bg-black overflow-hidden">
+      <section className="dark relative w-full pt-16 pb-12 md:pt-20 md:pb-14 bg-ink overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0"
@@ -169,34 +120,34 @@ export default async function AboutPage() {
             <h1 className="tracking-tighter uppercase text-4xl md:text-6xl font-bold text-white leading-tight font-sans">
               We are Codetopia Community
             </h1>
-            <div className="flex flex-col gap-6">
-              <Prose>
-                Codetopia Community is an open community where people in tech do
-                real work together. Members grow through work reviewed by people
-                who know the craft, and it all goes on a record that is theirs.{" "}
-                <Lit>
-                  Everyone here started as a beginner, and nobody is expected to
-                  know everything.
-                </Lit>
-              </Prose>
-              <Prose>
-                Led by{" "}
-                <InlineLink href="https://codetopia.org">Codetopia</InlineLink>{" "}
-                and run by its members, the community is open to any
-                organisation that wants to work with the people here.
-              </Prose>
-              <Prose>
-                If you&rsquo;re reading this before signing up: good. This page
-                is who we are, what we do, and what we expect from each other.
-                If it&rsquo;s not the kind of place you want to be part of,
-                better to know now than later.
-              </Prose>
-            </div>
+            <Prose>
+              Codetopia Community is an open community where people in tech do
+              real work together. Members grow through work reviewed by people
+              who know the craft, and it all goes on a record that is theirs.{" "}
+              <Lit>
+                Everyone here started as a beginner, and nobody is expected to
+                know everything.
+              </Lit>
+            </Prose>
           </div>
         </Container>
       </section>
 
-      {/* ── 01 · Who we are ──────────────────────────────────────────── */}
+      <Container className="px-4 pb-20 md:pb-28">
+        <figure className="flex flex-col gap-3">
+          <Image
+            src={groupPhoto}
+            preload
+            alt="Around fifty people from a Django Girls Koforidua event, smiling together for a group photo"
+            sizes="(max-width: 1536px) 100vw, 1536px"
+            className="h-72 w-full object-cover md:h-auto"
+          />
+          <figcaption className="font-mono text-sm text-zinc-400">
+            Django Girls Koforidua. Photo by KhoPhi.
+          </figcaption>
+        </figure>
+      </Container>
+
       <Section num="01">
         <Heading>People who make things.</Heading>
         <div className="flex flex-col gap-6">
@@ -207,241 +158,90 @@ export default async function AboutPage() {
             <Lit>Both are normal here.</Lit>
           </Prose>
           <Prose>
-            We&rsquo;re based in Ghana and anyone anywhere can join. We&rsquo;re
-            not a course and we&rsquo;re not a networking group. People come
-            because they want to build something and would rather not do it on
-            their own.
+            We started in 2020 as a small group meeting online to show each
+            other what they were building. We&rsquo;re based in Ghana, anyone
+            anywhere can join, and we&rsquo;re led by{" "}
+            <InlineLink href="https://codetopia.org">Codetopia</InlineLink> and
+            run by members. Every role is voluntary and unpaid, team leads
+            included.
           </Prose>
         </div>
+        <TeamFaces faces={faces} />
+        <LeadLink href="/team">Meet the team</LeadLink>
       </Section>
 
-      {/* ── 02 · How we started ──────────────────────────────────────── */}
       <Section num="02">
-        <Heading>It started small.</Heading>
-        <div className="flex flex-col gap-6">
-          <Prose>
-            Codetopia started us in 2020 as its first initiative: a small group
-            meeting online to show each other what they were building. It grew
-            from there.
-          </Prose>
-          <Prose>
-            What we are now is bigger and better organised, but it&rsquo;s the
-            same thing at heart:{" "}
-            <Lit>
-              people who want to build something, doing it somewhere other
-              people can see it and help.
-            </Lit>
-          </Prose>
-        </div>
-      </Section>
-
-      {/* ── 03 · What happens here ─────────────────────────────────────────── */}
-      <Section num="03">
         <Heading>What happens here.</Heading>
-        <Prose>Members run all of it. Most of it is open to any member.</Prose>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 max-w-4xl">
           {programmes.map((programme) => (
             <div key={programme.tag} className="flex flex-col gap-2.5">
-              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-white">
+              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-foreground">
                 {programme.tag}
               </h3>
-              <p className="font-mono text-sm leading-loose text-zinc-400 max-w-[42ch]">
+              <p className="font-mono text-sm leading-loose text-muted-foreground max-w-[42ch]">
                 {programme.description}
               </p>
             </div>
           ))}
         </div>
-
-        <Prose>
-          One example is the website you&rsquo;re reading. Members built it,
-          members write the articles on it, and the how-to library was started
-          by our June to July 2026 intern cohort.{" "}
-          <Lit>
-            The guides that teach you to join were written by people who joined
-            before you. Eventually you write one for whoever comes next.
-          </Lit>{" "}
-          The code is public if you want to check:{" "}
-          <InlineLink href="https://github.com/codetopiacommunity/community-website">
-            github.com/codetopiacommunity
-          </InlineLink>
-          .
-        </Prose>
-
-        <LeadLink href="/events">See upcoming events</LeadLink>
       </Section>
 
-      {/* ── 04 · How it works ────────────────────────────────────────── */}
-      <Section num="04">
+      <Section num="03" dark>
         <Heading>We write down what people do.</Heading>
         <div className="flex flex-col gap-6">
           <Prose>
-            This is the part that&rsquo;s different from most communities. When
-            you make something, whether code, a guide, a design, an event you
-            ran or someone you helped, another member reviews it before it
+            When you make something, whether code, a guide, a design, an event
+            you ran or someone you helped, another member reviews it before it
             counts. If it isn&rsquo;t ready, you&rsquo;re told what&rsquo;s
-            missing and you can fix it.
+            missing and you can fix it. Nobody reviews their own work.
           </Prose>
           <Prose>
-            What gets approved goes on your record: what it was, when you did
-            it, and a link to the work itself. Over time that becomes a public
-            track record of what you&rsquo;ve actually done,{" "}
-            <Lit>including the work GitHub never sees</Lit>: helping people,
-            organising, running events, design.
+            What gets approved goes on your record. Over time that becomes a
+            public track record of what you&rsquo;ve actually done,{" "}
+            <Lit>including the work GitHub never sees</Lit>.
           </Prose>
         </div>
-
-        <div className="flex flex-col gap-4">
-          {reviewRules.map((item) => (
-            <p
-              key={item.rule}
-              className="font-mono text-sm leading-loose text-zinc-400 max-w-[60ch]"
-            >
-              <span className="text-white">{item.rule}</span>
-              {item.detail ? ` ${item.detail}` : null}
-            </p>
-          ))}
-          <p className="font-mono text-sm leading-loose text-zinc-400 max-w-[60ch]">
-            <span className="text-white">
-              Certificates we issue can be checked by anyone
-            </span>{" "}
-            at{" "}
-            <InlineLink href="/verify">
-              community.codetopia.org/verify
-            </InlineLink>
-            , without asking us.
-          </p>
-        </div>
-
         {record ? <MemberRecord record={record} /> : null}
-
         <LeadLink href="/wall-of-impact">See the Wall of Impact</LeadLink>
       </Section>
 
-      {/* A break in the page's rhythm, and the only figures on it. */}
-      <NumbersBand stats={stats} />
-
-      {/* ── 05 · What you get out of it ──────────────────────────────── */}
-      <Section num="05">
-        <Heading>Experience, people, and a record.</Heading>
-        <Prose>
-          Every role here is voluntary and unpaid, team leads included. Nobody
-          is paid to be part of this. What you get instead is real work to do,
-          people further along who&rsquo;ll help you do it, and a public track
-          record of everything you&rsquo;ve contributed.{" "}
-          <Lit>One you didn&rsquo;t have to write about yourself.</Lit>
-        </Prose>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 max-w-4xl">
-          {whatYouGet.map((item) => (
-            <div key={item.title} className="flex flex-col gap-2.5">
-              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-white">
-                {item.title}
-              </h3>
-              <p className="font-mono text-sm leading-loose text-zinc-400 max-w-[42ch]">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ── 06 · What we expect ──────────────────────────────────────── */}
-      <Section num="06">
+      <Section num="04">
         <Heading>What we expect from each other.</Heading>
         <div className="flex flex-col gap-6">
           <Prose>
             Every member agrees to our{" "}
-            <InlineLink href="/code-of-conduct">code of conduct</InlineLink>{" "}
-            when they sign up, and is held to it from day one. It&rsquo;s short.
-            Read it properly rather than ticking a box.
-          </Prose>
-          <Prose>
-            Sign up with your real name and real details. Accounts using
-            information that doesn&rsquo;t belong to the person will be removed.
+            <InlineLink href="/code-of-conduct">code of conduct</InlineLink> and
+            signs up with their real name and real details.
           </Prose>
           <Prose>
             Beyond that, we expect you to take part. Build something, help
-            somebody, share what you know, or show up and keep the lights on.{" "}
-            <Lit>Contribution starts with being present.</Lit> If you&rsquo;re
-            not sure where you fit yet, that&rsquo;s completely fine. Hang out,
-            join conversations, come to events. It&rsquo;ll still be here when
-            you&rsquo;re ready.
+            somebody, share what you know, or show up and keep the lights on. If
+            you&rsquo;re not sure where you fit yet, that&rsquo;s completely
+            fine. Hang out, join conversations, come to events.
           </Prose>
         </div>
       </Section>
 
-      {/* ── 07 · Values ──────────────────────────────────────────────── */}
-      <Section num="07">
-        <Heading>What we care about.</Heading>
-
-        <div className="flex flex-col gap-10 max-w-3xl">
-          {coreValues.map((value) => (
-            <div
-              key={value.title}
-              className="grid grid-cols-1 sm:grid-cols-[11rem_1fr] gap-2 sm:gap-8"
-            >
-              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-white">
-                {value.title}
-              </h3>
-              <p className="font-mono text-sm leading-loose text-zinc-400 max-w-[50ch]">
-                {value.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* ── 08 · Who runs it ─────────────────────────────────────────── */}
-      <Section num="08">
-        <Heading>People with day jobs.</Heading>
-        <Prose>
-          Engineers and organisers who do this on the side because they want it
-          to exist. Teams are run by member volunteers, and the leads
-          aren&rsquo;t paid either. The people reviewing your work are members
-          who&rsquo;ve been doing this a while.
-        </Prose>
-        <TeamFaces faces={faces} />
-        <LeadLink href="/team">Meet the team</LeadLink>
-      </Section>
-
-      {/* ── 09 · Joining ─────────────────────────────────────────────── */}
-      <Section num="09">
-        <Heading>How to join.</Heading>
-        <div className="flex flex-col gap-6">
-          <Prose>
-            Anyone can join and it&rsquo;s free. There&rsquo;s no application
-            and no fee, and it only takes a few minutes.{" "}
-            <InlineLink href={JOIN_GUIDE}>Our joining guide</InlineLink> walks
-            you through it step by step.
-          </Prose>
+      <section className="w-full bg-background pb-24 text-foreground md:pb-32">
+        <Container className="flex flex-col items-start gap-8 px-4">
+          <Heading>Anyone can join, and it&rsquo;s free.</Heading>
+          <Link
+            href={JOIN_GUIDE}
+            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
+          >
+            Join the community
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
           <Prose>
             You don&rsquo;t have to be a member to help, either. Our repos are
-            public, so if you spot a bug or a typo in our docs, you can fix it
-            today.
+            public, so{" "}
+            <InlineLink href={CONTRIBUTE_GUIDE}>
+              see how to contribute
+            </InlineLink>
+            .
           </Prose>
-        </div>
-
-        <div className="flex flex-wrap gap-x-10 gap-y-3">
-          {[
-            { label: "Join the community", href: JOIN_GUIDE },
-            {
-              label: "Ways to contribute and volunteer",
-              href: CONTRIBUTE_GUIDE,
-            },
-            { label: "What's coming up", href: "/events" },
-            { label: "Code of Conduct", href: "/code-of-conduct" },
-          ].map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="font-mono text-sm text-zinc-400 border-b border-zinc-800 pb-1 hover:text-white hover:border-white transition-colors duration-200"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      </Section>
+        </Container>
+      </section>
     </>
   );
 }

@@ -30,7 +30,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
             alt={article.title}
             fill
             unoptimized
-            className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-[1.03]"
+            className="object-cover transition-all duration-500 scale-100 group-hover:scale-[1.03]"
           />
         ) : (
           <div className="absolute inset-0 bg-muted flex items-center justify-center">

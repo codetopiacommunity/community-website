@@ -12,22 +12,6 @@ import {
 
 const cx = "mx-auto w-full max-w-screen-xl px-5 sm:px-6 lg:px-12";
 
-/** Accent per category. Colour is the only category signal on this page —
- *  no icon, no pill, no label; the award line already says what it is. */
-const CATEGORY_ACCENT: Record<string, string> = {
-  MEMBER: "text-amber-400",
-  VOLUNTEER: "text-sky-400",
-  AMBASSADOR: "text-violet-400",
-  CORE_TEAM: "text-emerald-400",
-  DOMAIN_SPECIFIC: "text-rose-400",
-};
-
-function accentFor(category: string) {
-  return (
-    CATEGORY_ACCENT[toRecognitionCategory(category)] ?? CATEGORY_ACCENT.MEMBER
-  );
-}
-
 async function loadRecognition(slug: string) {
   try {
     return await fetchPortalRecognition(slug, 60);
@@ -78,7 +62,7 @@ export default async function RecognitionDetailPage({
   // Profile pictures are portrait or square, so they're shown at portrait
   // ratio rather than cropped into a landscape band.
   const profileImage = item.profilePictureUrl;
-  const accent = accentFor(item.category);
+  const accent = "text-white";
   const categoryLabel =
     toRecognitionCategory(item.category) === "DOMAIN_SPECIFIC" && item.domain
       ? item.domain
@@ -87,7 +71,7 @@ export default async function RecognitionDetailPage({
   const portalProfileUrl = getPortalProfileUrl(item.username);
 
   return (
-    <div className="flex-1 bg-black text-white min-h-screen pb-24 md:pb-40">
+    <div className="flex-1 bg-ink text-white min-h-screen pb-24 md:pb-40">
       <div className={`${cx} pt-7 sm:pt-8`}>
         <Link
           href="/wall-of-impact"
@@ -101,7 +85,7 @@ export default async function RecognitionDetailPage({
       {/* ── Masthead: portrait and billing, nothing between them ── */}
       <div className={`${cx} pt-10 sm:pt-14 md:pt-20`}>
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,300px)_1fr] gap-8 sm:gap-10 md:gap-14 md:items-end">
-          <div className="relative w-[62%] min-w-[180px] max-w-[260px] md:w-full md:max-w-none aspect-[4/5] overflow-hidden bg-zinc-950">
+          <div className="relative w-[62%] min-w-[180px] max-w-[260px] md:w-full md:max-w-none aspect-[4/5] overflow-hidden bg-ink-raised">
             {profileImage ? (
               // biome-ignore lint/performance/noImgElement: remote cloudinary/portal image
               <img
@@ -216,17 +200,13 @@ export default async function RecognitionDetailPage({
                     href={`/wall-of-impact/${sibling.slug || sibling.id}`}
                     className="group flex flex-col gap-2"
                   >
-                    <p
-                      className={`uppercase tracking-widest font-sans text-xs ${accentFor(
-                        sibling.category,
-                      )}`}
-                    >
+                    <p className="uppercase tracking-widest font-sans text-xs text-zinc-300">
                       {sibling.awardName}
                     </p>
                     <p className="uppercase tracking-tight font-sans text-xl sm:text-2xl font-bold leading-none text-zinc-400 transition-colors group-hover:text-white [overflow-wrap:anywhere]">
                       {siblingName}
                     </p>
-                    <p className="uppercase tracking-widest font-sans text-xs text-zinc-700">
+                    <p className="uppercase tracking-widest font-sans text-xs text-zinc-400">
                       {sibling.period}
                     </p>
                   </Link>
