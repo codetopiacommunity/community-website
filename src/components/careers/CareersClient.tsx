@@ -208,7 +208,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
               className={cn(
                 "group block border-b border-foreground/20 transition-colors duration-200",
                 career === highlighted
-                  ? "area area-careers"
+                  ? "accent-block"
                   : "hover:bg-foreground/5",
               )}
             >

@@ -70,7 +70,6 @@ export default function TeamPage() {
     <div className="dark flex-1 bg-ink text-white min-h-screen">
       <PageHeader
         title="The team"
-        className="area area-community mb-12 pt-16 md:mb-16 md:pt-28 md:pb-20"
         action={
           tiers.length > 0 && (
             <div className="flex flex-wrap gap-2 md:gap-3 p-1 bg-ink-raised border border-zinc-800">

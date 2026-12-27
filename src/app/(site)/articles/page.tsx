@@ -78,8 +78,8 @@ export default async function ArticlesPage() {
 
       {/* Featured Carousel */}
       {featuredArticles.length > 0 && (
-        <section className="area area-articles">
-          <Container className="px-4 py-12 md:py-16">
+        <section>
+          <Container className="px-4 py-8">
             <p className="uppercase tracking-widest font-sans text-xs text-muted-foreground mb-4 px-2">
               Featured
             </p>

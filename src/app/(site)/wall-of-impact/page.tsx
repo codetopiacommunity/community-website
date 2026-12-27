@@ -64,7 +64,7 @@ export default async function ImpactPage() {
 
       {/* With no one on the wall yet, the empty state says this instead. */}
       {entries.length > 0 && (
-        <section className="area area-community w-full py-20 md:py-24">
+        <section className="accent-block w-full py-20 md:py-24">
           <Container className="flex flex-col items-start gap-8 px-4">
             <p className="font-sans text-2xl font-bold leading-snug tracking-tight md:text-4xl max-w-4xl text-balance">
               Team leads add people who made a real difference here: through
