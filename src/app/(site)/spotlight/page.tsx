@@ -43,9 +43,9 @@ export default async function SpotlightArchivePage() {
           </section>
 
           {rest.length > 0 && (
-            <section className="w-full pb-32">
+            <section className="area area-community w-full py-16 md:py-24">
               <Container className="px-4">
-                <p className="uppercase tracking-widest text-zinc-400 font-sans text-sm mb-10">
+                <p className="uppercase tracking-widest font-sans text-sm mb-10">
                   Previously featured
                 </p>
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px">

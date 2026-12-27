@@ -8,13 +8,13 @@ import {
   Prose,
   Section,
 } from "@/components/layout/Editorial";
-import { CONTACT_EMAIL, CONTACT_URL, POST_ROLE_URL } from "@/lib/data/links";
+import { CONTACT_EMAIL, CONTACT_URL } from "@/lib/data/links";
 import { organisations } from "@/lib/data/partners";
 
 export const metadata: Metadata = {
   title: "Work With Us · Codetopia Community",
   description:
-    "How organisations work with Codetopia Community: hire, share a challenge, speak, or host.",
+    "How organisations work with Codetopia Community: share a challenge, speak, or host.",
 };
 
 const CODETOPIA_PARTNERS_URL = "https://codetopia.org/partners";
@@ -33,11 +33,6 @@ const organisationGroups = [
   .filter((group) => group.items.length > 0);
 
 const ways = [
-  {
-    title: "Hire",
-    description:
-      "Send us your role, internship or graduate opportunity and we'll list it on our careers board, where members see it. We check every role before listing it.",
-  },
   {
     title: "Share a challenge",
     description:
@@ -81,8 +76,8 @@ export default function WorkWithUsPage() {
               <Prose>
                 Codetopia Community brings together people in tech doing real
                 work across every discipline and level. We welcome organisations
-                that want to work with our members: to hire, to collaborate, or
-                to share what they know.
+                that want to work with our members: to collaborate, or to share
+                what they know.
               </Prose>
             </div>
           </div>
@@ -114,8 +109,6 @@ export default function WorkWithUsPage() {
 
         <div className="flex flex-wrap gap-x-10 gap-y-4">
           <LeadLink href={CONTACT_URL}>Get in touch</LeadLink>
-          <LeadLink href={POST_ROLE_URL}>Post a role</LeadLink>
-          <LeadLink href="/careers">See the careers board</LeadLink>
         </div>
       </Section>
 
@@ -144,9 +137,9 @@ export default function WorkWithUsPage() {
             take on, and your privacy is secure.
           </Prose>
           <Prose>
-            Organisations will get to know you through the roles, challenges,
-            and events you choose to join. Ultimately, this means the people you
-            encounter are here because they truly want to be.
+            Organisations will get to know you through the challenges and events
+            you choose to join. Ultimately, this means the people you encounter
+            are here because they truly want to be.
           </Prose>
         </div>
       </Section>

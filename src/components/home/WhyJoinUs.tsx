@@ -80,7 +80,7 @@ export function WhyJoinUs() {
       </Container>
 
       {/* The claim */}
-      <div className="mb-20 w-full">
+      <div className="area area-community mb-20 w-full py-16 md:py-24">
         <Container className="flex w-full flex-col gap-8 px-4">
           <p className="uppercase tracking-tighter text-2xl md:text-4xl lg:text-5xl font-bold leading-tight font-sans max-w-4xl">
             Most communities give you access.

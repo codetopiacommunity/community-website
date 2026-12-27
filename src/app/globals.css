@@ -673,3 +673,32 @@ html {
 .animate-slide-up-smooth {
   animation: slideUpSmooth 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Area colours: each part of the site has one, used once per page as a
+   block with black text, on the part that matters most. The rest stays black
+   and white.
+   Setting the theme tokens here keeps everything inside a block readable,
+   on dark pages too. */
+.area {
+  --foreground: #18181b;
+  --muted: rgb(24 24 27 / 0.12);
+  --muted-foreground: #27272a;
+  --border: rgb(24 24 27 / 0.3);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.area-events {
+  --background: #ff8f5e;
+}
+.area-careers {
+  --background: #8db8ff;
+}
+.area-howtos {
+  --background: #86d6a8;
+}
+.area-articles {
+  --background: #c3adfa;
+}
+.area-community {
+  --background: #ffa3c2;
+}

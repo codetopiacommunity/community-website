@@ -116,10 +116,13 @@ export default async function HowtosPage() {
 
       {/* README intro: the joining steps and what to do next */}
       {intro && (
-        <section id="start-here" className="scroll-mt-20">
-          <Container className="px-4 pt-8 pb-16 md:pb-24">
+        <section
+          id="start-here"
+          className="area area-howtos my-12 scroll-mt-20"
+        >
+          <Container className="px-4 py-14 md:py-20">
             <article
-              className="prose dark:prose-invert max-w-3xl
+              className="prose max-w-3xl
               prose-headings:font-sans prose-headings:font-bold prose-headings:tracking-tight
               prose-h3:text-2xl md:prose-h3:text-3xl prose-h3:mt-20 prose-h3:mb-3
               prose-p:font-mono prose-p:text-[17px] prose-p:leading-relaxed prose-p:text-foreground/80

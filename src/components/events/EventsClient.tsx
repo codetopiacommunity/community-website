@@ -46,7 +46,7 @@ function EventRow({ event }: { event: Event }) {
   const action = getAction(event);
 
   return (
-    <li className="grid grid-cols-1 lg:grid-cols-[14rem_1fr_auto] items-start gap-4 lg:gap-12 border-t border-foreground/20 py-10 first:border-t-0 first:pt-0">
+    <li className="grid grid-cols-1 lg:grid-cols-[14rem_1fr_auto] items-start gap-4 lg:gap-12 border-t border-foreground/20 py-10 first:border-t-0 first:pt-0 last:pb-0">
       <div className="font-mono text-sm text-muted-foreground lg:pt-1.5">
         {status === "LIVE" ? (
           <p className="font-bold text-foreground">Happening now</p>
@@ -75,7 +75,7 @@ function EventRow({ event }: { event: Event }) {
           className={
             past
               ? "inline-flex items-center gap-2 font-mono text-sm text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors lg:pt-1.5"
-              : "uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-6 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
+              : "uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-6 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
           }
         >
           {action.label}
@@ -98,33 +98,47 @@ export function EventsClient({ initialEvents }: { initialEvents: Event[] }) {
     .reverse();
 
   return (
-    <div className={`${cx} flex flex-col gap-20`}>
+    <div className="flex flex-col gap-20">
       {next.length > 0 ? (
-        <section className="flex flex-col gap-8">
-          <h2 className={headingClass}>Coming up</h2>
-          <ul>
-            {next.map((event) => (
-              <EventRow key={event.id} event={event} />
-            ))}
-          </ul>
-        </section>
+        <>
+          <section className="area area-events py-14 md:py-20">
+            <div className={`${cx} flex flex-col gap-8`}>
+              <h2 className={headingClass}>Next up</h2>
+              <ul>
+                <EventRow event={next[0]} />
+              </ul>
+            </div>
+          </section>
+          {next.length > 1 && (
+            <section className={`${cx} flex flex-col gap-8`}>
+              <h2 className={headingClass}>After that</h2>
+              <ul>
+                {next.slice(1).map((event) => (
+                  <EventRow key={event.id} event={event} />
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
       ) : (
-        <EmptyState
-          title="No events planned right now"
-          links={[
-            {
-              label: "Add our events to your calendar",
-              href: "/howtos/getting-started/add-event-to-calendar",
-            },
-          ]}
-        >
-          New events are posted here and in #announcements on Discord. Add our
-          calendar and they show up on your phone as soon as we add them.
-        </EmptyState>
+        <div className={cx}>
+          <EmptyState
+            title="No events planned right now"
+            links={[
+              {
+                label: "Add our events to your calendar",
+                href: "/howtos/getting-started/add-event-to-calendar",
+              },
+            ]}
+          >
+            New events are posted here and in #announcements on Discord. Add our
+            calendar and they show up on your phone as soon as we add them.
+          </EmptyState>
+        </div>
       )}
 
       {past.length > 0 && (
-        <section className="flex flex-col gap-8">
+        <section className={`${cx} flex flex-col gap-8`}>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className={headingClass}>Past events</h2>
             <Link
