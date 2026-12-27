@@ -19,7 +19,6 @@ import { Newsletter } from "@/components/home/Newsletter";
 import { Container } from "@/components/layout/Container";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
 
-// What the menu above leaves out. Pages already in the menu are not repeated.
 const linkColumns = [
   {
     title: "Community",
