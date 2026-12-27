@@ -79,7 +79,7 @@ export function GalleryGridIsland() {
               ))}
               <Link
                 href="/events"
-                className="area area-community group flex min-h-64 flex-col justify-between p-6"
+                className="accent-block group flex min-h-64 flex-col justify-between p-6"
               >
                 <span className="uppercase tracking-tighter text-3xl md:text-4xl font-bold leading-[0.95] font-sans">
                   Be in the next one

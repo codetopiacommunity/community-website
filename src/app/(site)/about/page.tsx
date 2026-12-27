@@ -210,7 +210,7 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <section className="area area-community w-full py-20 md:py-28">
+      <section className="accent-block w-full py-20 md:py-28">
         <Container className="flex flex-col items-start gap-8 px-4">
           <Heading>Anyone can join, and it&rsquo;s free.</Heading>
           <Link

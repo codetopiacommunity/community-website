@@ -94,7 +94,7 @@ const NAV_ITEMS: NavItem[] = [
       {
         label: "Work with us",
         href: "/work-with-us",
-        description: "For organisations: hire, partner or host",
+        description: "For organisations: partner, speak or host",
       },
       {
         label: "Verify a certificate",

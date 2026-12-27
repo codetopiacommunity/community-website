@@ -67,7 +67,7 @@ export function IndexStep({
           </span>
         )}
         {children && (
-          <span className="font-mono text-[15px] leading-relaxed text-foreground/70">
+          <span className="font-mono text-[15px] leading-relaxed text-muted-foreground">
             {children}
           </span>
         )}

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
@@ -101,14 +102,20 @@ export default function WorkWithUsPage() {
           ))}
         </div>
 
-        <Prose>
-          Write to us at{" "}
-          <InlineLink href={CONTACT_URL}>{CONTACT_EMAIL}</InlineLink> and tell
-          us what you have in mind.
-        </Prose>
-
-        <div className="flex flex-wrap gap-x-10 gap-y-4">
-          <LeadLink href={CONTACT_URL}>Get in touch</LeadLink>
+        <div className="accent-block flex max-w-4xl flex-col items-start gap-6 p-8 md:p-12">
+          <p className="font-sans text-2xl font-bold leading-snug tracking-tight md:text-3xl">
+            Tell us what you have in mind.
+          </p>
+          <a
+            href={CONTACT_URL}
+            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
+          >
+            Get in touch
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <p className="font-mono text-sm text-muted-foreground">
+            Or write to {CONTACT_EMAIL}
+          </p>
         </div>
       </Section>
 

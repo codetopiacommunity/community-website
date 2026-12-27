@@ -101,7 +101,7 @@ export function EventsClient({ initialEvents }: { initialEvents: Event[] }) {
     <div className="flex flex-col gap-20">
       {next.length > 0 ? (
         <>
-          <section className="area area-events py-14 md:py-20">
+          <section className="accent-block py-14 md:py-20">
             <div className={`${cx} flex flex-col gap-8`}>
               <h2 className={headingClass}>Next up</h2>
               <ul>
@@ -121,20 +121,23 @@ export function EventsClient({ initialEvents }: { initialEvents: Event[] }) {
           )}
         </>
       ) : (
-        <div className={cx}>
-          <EmptyState
-            title="No events planned right now"
-            links={[
-              {
-                label: "Add our events to your calendar",
-                href: "/howtos/getting-started/add-event-to-calendar",
-              },
-            ]}
-          >
-            New events are posted here and in #announcements on Discord. Add our
-            calendar and they show up on your phone as soon as we add them.
-          </EmptyState>
-        </div>
+        <section className="accent-block">
+          <div className={cx}>
+            <EmptyState
+              title="No events planned right now"
+              links={[
+                {
+                  label: "Add our events to your calendar",
+                  href: "/howtos/getting-started/add-event-to-calendar",
+                },
+              ]}
+            >
+              New events are posted here and in #announcements on Discord. Add
+              our calendar and they show up on your phone as soon as we add
+              them.
+            </EmptyState>
+          </div>
+        </section>
       )}
 
       {past.length > 0 && (
