@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
+import { cn } from "@/lib/utils";
 
 /**
  * The top of every listing page: the title, one short line on what the page
@@ -10,13 +11,15 @@ export function PageHeader({
   title,
   children,
   action,
+  className,
 }: {
   title: string;
   children?: ReactNode;
   action?: ReactNode;
+  className?: string;
 }) {
   return (
-    <section className="w-full pt-32 pb-16 md:pt-40">
+    <section className={cn("w-full pt-32 pb-16 md:pt-40", className)}>
       <Container className="px-4">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 px-2">
           <div className="flex flex-col gap-6">

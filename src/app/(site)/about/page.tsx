@@ -102,20 +102,8 @@ export default async function AboutPage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="dark relative w-full pt-16 pb-12 md:pt-20 md:pb-14 bg-ink overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-0"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-            maskImage: "linear-gradient(to bottom, #000 20%, transparent 95%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, #000 20%, transparent 95%)",
-          }}
-        />
-        <Container className="relative z-10 px-4">
+      <section className="dark w-full pt-16 pb-12 md:pt-20 md:pb-14 bg-ink">
+        <Container className="px-4">
           <div className="flex flex-col items-start gap-8 md:gap-10">
             <h1 className="tracking-tighter uppercase text-4xl md:text-6xl font-bold text-white leading-tight font-sans">
               We are Codetopia Community
@@ -222,12 +210,12 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <section className="w-full bg-background pb-24 text-foreground md:pb-32">
+      <section className="area area-community w-full py-20 md:py-28">
         <Container className="flex flex-col items-start gap-8 px-4">
           <Heading>Anyone can join, and it&rsquo;s free.</Heading>
           <Link
             href={JOIN_GUIDE}
-            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
+            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
           >
             Join the community
             <ArrowUpRight className="w-4 h-4" />

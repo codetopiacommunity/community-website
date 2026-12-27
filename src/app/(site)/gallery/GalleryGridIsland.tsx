@@ -77,6 +77,18 @@ export function GalleryGridIsland() {
                   </div>
                 </Link>
               ))}
+              <Link
+                href="/events"
+                className="area area-community group flex min-h-64 flex-col justify-between p-6"
+              >
+                <span className="uppercase tracking-tighter text-3xl md:text-4xl font-bold leading-[0.95] font-sans">
+                  Be in the next one
+                </span>
+                <span className="flex items-center justify-between gap-4 font-sans text-xs font-bold uppercase tracking-widest">
+                  See what is coming up
+                  <FaArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
             </div>
           </>
         )}
