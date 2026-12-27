@@ -1,6 +1,8 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WallOfImpact } from "@/components/about/WallOfImpact";
+import { Container } from "@/components/layout/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { toRecognitionCategory } from "@/lib/data/recognition";
 import { fetchPortalRecognitions, getPortalProfileUrl } from "@/lib/portal";
@@ -54,18 +56,30 @@ export default async function ImpactPage() {
   return (
     <div className="dark flex-1 bg-ink text-white min-h-screen">
       <PageHeader title="Wall of Impact">
-        Members who made a real difference here. Team leads add them.{" "}
-        <Link
-          href="/howtos/contributing/help-out"
-          className="underline underline-offset-4 hover:text-white transition-colors duration-200"
-        >
-          See how to help
-        </Link>
-        .
+        Members who made a real difference here.
       </PageHeader>
 
       {/* Main recognition grid */}
       <WallOfImpact items={entries} />
+
+      {/* With no one on the wall yet, the empty state says this instead. */}
+      {entries.length > 0 && (
+        <section className="accent-block w-full py-20 md:py-24">
+          <Container className="flex flex-col items-start gap-8 px-4">
+            <p className="font-sans text-2xl font-bold leading-snug tracking-tight md:text-4xl max-w-4xl text-balance">
+              Team leads add people who made a real difference here: through
+              code, design, events, writing or helping someone who was stuck.
+            </p>
+            <Link
+              href="/howtos/contributing/help-out"
+              className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
+            >
+              See how to help
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </Container>
+        </section>
+      )}
     </div>
   );
 }

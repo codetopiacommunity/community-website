@@ -58,6 +58,9 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
     [initialCareers, typeFilter, search],
   );
 
+  // The one role shown on this area's colour.
+  const highlighted = filtered.find((c) => c.isFeatured);
+
   const activeFilterCount = [typeFilter !== "ALL", search !== ""].filter(
     Boolean,
   ).length;
@@ -72,8 +75,7 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
       <div>
         <Container className="px-4">
           <EmptyState title="No open roles right now">
-            Organisations post roles, internships and projects here when they
-            have them. New ones are also shared in #announcements on Discord.
+            New roles are listed here, and shared in #announcements on Discord.
           </EmptyState>
         </Container>
       </div>
@@ -203,7 +205,12 @@ export function CareersClient({ initialCareers }: CareersClientProps) {
             <Link
               key={career.id}
               href={`/careers/${career.slug}`}
-              className="group block border-b border-foreground/20 hover:bg-foreground/5 transition-colors duration-200"
+              className={cn(
+                "group block border-b border-foreground/20 transition-colors duration-200",
+                career === highlighted
+                  ? "accent-block"
+                  : "hover:bg-foreground/5",
+              )}
             >
               <Container className="px-4">
                 <div className="relative px-2 py-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">

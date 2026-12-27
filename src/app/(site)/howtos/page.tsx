@@ -131,7 +131,12 @@ export default async function HowtosPage() {
                 source={intro}
                 components={{
                   ...HOWTO_MDX_COMPONENTS,
-                  Steps: IndexSteps,
+                  // Joining is what this page is for, so it gets the accent.
+                  Steps: (props) => (
+                    <div className="accent-block my-8 px-6 py-4 md:px-10 md:py-6">
+                      <IndexSteps {...props} />
+                    </div>
+                  ),
                   Step: IndexStep,
                   Cards: IndexCards,
                   Card: IndexCard,

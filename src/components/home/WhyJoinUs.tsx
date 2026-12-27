@@ -1,4 +1,5 @@
 import {
+  ArrowUpRight,
   BadgeCheck,
   Compass,
   GitPullRequest,
@@ -8,7 +9,9 @@ import {
   Ticket,
   Users,
 } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { JOIN_URL } from "@/lib/data/links";
 
 const reasons = [
   {
@@ -80,7 +83,7 @@ export function WhyJoinUs() {
       </Container>
 
       {/* The claim */}
-      <div className="mb-20 w-full">
+      <div className="accent-block mb-20 w-full py-16 md:py-24">
         <Container className="flex w-full flex-col gap-8 px-4">
           <p className="uppercase tracking-tighter text-2xl md:text-4xl lg:text-5xl font-bold leading-tight font-sans max-w-4xl">
             Most communities give you access.
@@ -110,6 +113,14 @@ export function WhyJoinUs() {
               shipped.
             </p>
           </div>
+
+          <Link
+            href={JOIN_URL}
+            className="uppercase tracking-widest inline-flex items-center gap-3 self-start bg-foreground px-8 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
+          >
+            Join the community
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </Container>
       </div>
 

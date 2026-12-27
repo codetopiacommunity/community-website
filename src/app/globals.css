@@ -39,6 +39,10 @@ html {
      (articles and how-tos have a light mode) uses `foreground` instead. */
   --color-brand: #ffffff;
   --color-brand-light: #d4d4d8;
+  /* The one accent colour. Black text on it, never white, and never use it
+     as a text colour on light backgrounds. */
+  --color-signal: #ff7a2f;
+  --color-signal-light: #ff945a;
 
   /* The page colour: a soft charcoal, easier on the eyes than pure black.
      `ink-raised` is for panels and hovered rows sitting on it. */
@@ -672,4 +676,24 @@ html {
 
 .animate-slide-up-smooth {
   animation: slideUpSmooth 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* The accent colour as a block with black text. Used once per page, on
+   the thing we want people to do (join, come to an event, apply). The rest
+   stays black and white.
+   Setting the theme tokens here keeps everything inside a block readable,
+   on dark pages too. */
+.accent-block {
+  --background: var(--color-signal);
+  --foreground: #18181b;
+  --muted: rgb(24 24 27 / 0.12);
+  --muted-foreground: #27272a;
+  --border: rgb(24 24 27 / 0.3);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background-color: var(--color-signal);
+  color: #18181b;
 }
