@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type FormEvent, useState } from "react";
 
 type SubscribeStatus = "idle" | "loading" | "success" | "error";
@@ -84,6 +85,15 @@ export function Newsletter() {
             {status === "loading" ? "Subscribing…" : "Subscribe"}
           </button>
         </div>
+
+        <p className="mt-3 font-mono text-xs leading-relaxed text-zinc-400">
+          We use your email only for The Dispatch, and you can unsubscribe at
+          any time. See our{" "}
+          <Link href="/privacy" className="underline underline-offset-4">
+            privacy policy
+          </Link>
+          .
+        </p>
 
         {message && (
           <p

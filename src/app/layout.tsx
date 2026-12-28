@@ -1,7 +1,8 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Toaster } from "sonner";
+import { ConsentAnalytics } from "@/components/privacy/ConsentAnalytics";
+import { CookieBanner } from "@/components/privacy/CookieBanner";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -36,7 +37,8 @@ export default function RootLayout({
       >
         <Toaster position="top-center" richColors theme="dark" />
         {children}
-        <Analytics />
+        <CookieBanner />
+        <ConsentAnalytics />
       </body>
     </html>
   );
