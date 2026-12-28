@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
@@ -8,13 +9,13 @@ import {
   Prose,
   Section,
 } from "@/components/layout/Editorial";
-import { CONTACT_EMAIL, CONTACT_URL, POST_ROLE_URL } from "@/lib/data/links";
+import { CONTACT_EMAIL, CONTACT_URL } from "@/lib/data/links";
 import { organisations } from "@/lib/data/partners";
 
 export const metadata: Metadata = {
   title: "Work With Us · Codetopia Community",
   description:
-    "How organisations work with Codetopia Community: hire, share a challenge, speak, or host.",
+    "How organisations work with Codetopia Community: share a challenge, speak, or host.",
 };
 
 const CODETOPIA_PARTNERS_URL = "https://codetopia.org/partners";
@@ -33,11 +34,6 @@ const organisationGroups = [
   .filter((group) => group.items.length > 0);
 
 const ways = [
-  {
-    title: "Hire",
-    description:
-      "Send us your role, internship or graduate opportunity and we'll list it on our careers board, where members see it. We check every role before listing it.",
-  },
   {
     title: "Share a challenge",
     description:
@@ -59,7 +55,7 @@ export default function WorkWithUsPage() {
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────── */}
-      <section className="relative w-full pt-32 pb-20 md:pt-44 md:pb-28 bg-black overflow-hidden">
+      <section className="dark relative w-full pt-16 pb-12 md:pt-20 md:pb-16 bg-background text-foreground overflow-hidden">
         <div
           aria-hidden="true"
           className="absolute inset-0 z-0"
@@ -74,15 +70,15 @@ export default function WorkWithUsPage() {
         />
         <Container className="relative z-10 px-4">
           <div className="flex flex-col items-start gap-8 md:gap-10">
-            <h1 className="tracking-tighter uppercase text-4xl md:text-6xl font-bold text-white leading-tight font-sans">
+            <h1 className="tracking-tighter uppercase text-4xl md:text-6xl font-bold text-foreground leading-tight font-sans">
               Work with us
             </h1>
             <div className="flex flex-col gap-6">
               <Prose>
                 Codetopia Community brings together people in tech doing real
                 work across every discipline and level. We welcome organisations
-                that want to work with our members: to hire, to collaborate, or
-                to share what they know.
+                that want to work with our members: to collaborate, or to share
+                what they know.
               </Prose>
             </div>
           </div>
@@ -96,26 +92,30 @@ export default function WorkWithUsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 max-w-4xl">
           {ways.map((way) => (
             <div key={way.title} className="flex flex-col gap-2.5">
-              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-white">
+              <h3 className="uppercase tracking-tighter text-lg font-bold font-sans text-foreground">
                 {way.title}
               </h3>
-              <p className="font-mono text-sm leading-loose text-zinc-400 max-w-[42ch]">
+              <p className="font-mono text-sm leading-loose text-muted-foreground max-w-[42ch]">
                 {way.description}
               </p>
             </div>
           ))}
         </div>
 
-        <Prose>
-          Write to us at{" "}
-          <InlineLink href={CONTACT_URL}>{CONTACT_EMAIL}</InlineLink> and tell
-          us what you have in mind.
-        </Prose>
-
-        <div className="flex flex-wrap gap-x-10 gap-y-4">
-          <LeadLink href={CONTACT_URL}>Get in touch</LeadLink>
-          <LeadLink href={POST_ROLE_URL}>Post a role</LeadLink>
-          <LeadLink href="/careers">See the careers board</LeadLink>
+        <div className="accent-block flex max-w-4xl flex-col items-start gap-6 p-8 md:p-12">
+          <p className="font-sans text-2xl font-bold leading-snug tracking-tight md:text-3xl">
+            Tell us what you have in mind.
+          </p>
+          <a
+            href={CONTACT_URL}
+            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
+          >
+            Get in touch
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <p className="font-mono text-sm text-muted-foreground">
+            Or write to {CONTACT_EMAIL}
+          </p>
         </div>
       </Section>
 
@@ -144,20 +144,21 @@ export default function WorkWithUsPage() {
             take on, and your privacy is secure.
           </Prose>
           <Prose>
-            Organisations will get to know you through the roles, challenges,
-            and events you choose to join. Ultimately, this means the people you
-            encounter are here because they truly want to be.
+            Organisations will get to know you through the challenges and events
+            you choose to join. Ultimately, this means the people you encounter
+            are here because they truly want to be.
           </Prose>
         </div>
       </Section>
 
       {/* ── 04 · Who we work with ────────────────────────────── */}
-      <Section num="04">
+      {/* Dark because some logos are white. */}
+      <Section num="04" dark>
         <Heading>Who we work with.</Heading>
         <div className="flex flex-col gap-10">
           {organisationGroups.map((group) => (
             <div key={group.label} className="flex flex-col gap-5">
-              <h3 className="uppercase tracking-widest font-sans text-xs text-zinc-400">
+              <h3 className="uppercase tracking-widest font-sans text-xs text-muted-foreground">
                 {group.label}
               </h3>
               <div className="flex flex-wrap items-center gap-x-12 gap-y-6">

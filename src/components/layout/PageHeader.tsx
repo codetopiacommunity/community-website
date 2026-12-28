@@ -1,23 +1,19 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
-import { cn } from "@/lib/utils";
 
 /**
  * The top of every listing page: the title, one short line on what the page
  * is, and an optional link or control on the right. Shared so titles sit in
- * the same place on every page.
+ * the same place on every page. Follows the page: white unless it is `dark`.
  */
 export function PageHeader({
   title,
   children,
   action,
-  themed = false,
 }: {
   title: string;
   children?: ReactNode;
   action?: ReactNode;
-  /** True on pages with a light/dark toggle, so the line follows the theme. */
-  themed?: boolean;
 }) {
   return (
     <section className="w-full pt-32 pb-16 md:pt-40">
@@ -28,12 +24,7 @@ export function PageHeader({
               {title}
             </h1>
             {children && (
-              <p
-                className={cn(
-                  "text-lg md:text-xl font-mono leading-relaxed max-w-2xl",
-                  themed ? "text-muted-foreground" : "text-zinc-400",
-                )}
-              >
+              <p className="text-lg md:text-xl font-mono leading-relaxed max-w-2xl text-muted-foreground">
                 {children}
               </p>
             )}

@@ -13,28 +13,4 @@ export const JOIN_URL = "/howtos/getting-started/join-the-community";
  */
 export const CONTACT_EMAIL = "hello@codetopia.org";
 
-function mailto(subject: string, body?: string): string {
-  const params = [`subject=${encodeURIComponent(subject)}`];
-  if (body) params.push(`body=${encodeURIComponent(body)}`);
-  return `mailto:${CONTACT_EMAIL}?${params.join("&")}`;
-}
-
-export const CONTACT_URL = mailto("Working with Codetopia Community");
-
-/**
- * Roles are listed by an admin from /admin/careers, so the email asks for
- * every field that form needs and nobody has to write back for details.
- */
-export const POST_ROLE_URL = mailto(
-  "Post a role on the Codetopia Community careers board",
-  [
-    "Role title:",
-    "Organisation:",
-    "Type (job, internship, freelance):",
-    "Location (or remote):",
-    "About the role:",
-    "How to apply (link or email):",
-    "Closing date:",
-    "",
-  ].join("\n"),
-);
+export const CONTACT_URL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Working with Codetopia Community")}`;

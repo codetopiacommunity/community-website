@@ -27,7 +27,7 @@ export function OurImpact() {
 
   return (
     <>
-      <section className="w-full py-32 bg-black">
+      <section className="w-full py-32 bg-ink">
         <Container className="w-full px-4 font-sans relative z-10">
           <div className="w-full mb-16 md:mb-20 text-left flex flex-col gap-6">
             <h2 className="uppercase tracking-tighter text-5xl md:text-8xl font-bold text-white leading-none font-sans">

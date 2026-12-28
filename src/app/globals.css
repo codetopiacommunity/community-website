@@ -34,6 +34,16 @@ html {
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* The main action: white, with black text on it, on our dark pages. It
+     disappears on white, so anything that can sit on a light background
+     (articles and how-tos have a light mode) uses `foreground` instead. */
+  --color-brand: #ffffff;
+  --color-brand-light: #d4d4d8;
+  /* The page colour: a soft charcoal, easier on the eyes than pure black.
+     `ink-raised` is for panels and hovered rows sitting on it. */
+  --color-ink: #18181b;
+  --color-ink-raised: #232327;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-space-grotesk);
@@ -146,15 +156,15 @@ html {
 
 :root {
   /* Primitive Grays */
-  --grey-50: #f9fafb;
-  --grey-100: #f3f4f6;
-  --grey-200: #e5e7eb;
-  --grey-300: #d1d5db;
-  --grey-400: #9ca3af;
-  --grey-500: #6b7280;
-  --grey-600: #4b5563;
-  --grey-700: #374151;
-  --grey-800: #1f2937;
+  --grey-50: #fafafa;
+  --grey-100: #f4f4f5;
+  --grey-200: #e4e4e7;
+  --grey-300: #d4d4d8;
+  --grey-400: #a1a1aa;
+  --grey-500: #71717a;
+  --grey-600: #52525b;
+  --grey-700: #3f3f46;
+  --grey-800: #27272a;
   --grey-900: #111111;
 
   /* State Primitives */
@@ -262,7 +272,7 @@ html {
 
 .dark {
   /* DARK MODE SEMANTICS */
-  --background: var(--grey-900);
+  --background: #18181b;
   --foreground: var(--grey-50);
 
   --card: var(--grey-800);
@@ -581,31 +591,31 @@ html {
 }
 
 .markdown-alert-note {
-  border-left-color: var(--info-500);
+  border-left-color: var(--foreground);
 }
 .markdown-alert-note .markdown-alert-title {
-  color: var(--info-500);
+  color: var(--foreground);
 }
 
 .markdown-alert-tip {
-  border-left-color: var(--success-500);
+  border-left-color: var(--foreground);
 }
 .markdown-alert-tip .markdown-alert-title {
-  color: var(--success-500);
+  color: var(--foreground);
 }
 
 .markdown-alert-important {
-  border-left-color: #8250df;
+  border-left-color: var(--foreground);
 }
 .markdown-alert-important .markdown-alert-title {
-  color: #8250df;
+  color: var(--foreground);
 }
 
 .markdown-alert-warning {
-  border-left-color: var(--warning-500);
+  border-left-color: var(--foreground);
 }
 .markdown-alert-warning .markdown-alert-title {
-  color: var(--warning-500);
+  color: var(--foreground);
 }
 
 .markdown-alert-caution {
@@ -661,4 +671,32 @@ html {
 
 .animate-slide-up-smooth {
   animation: slideUpSmooth 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* The thing we want people to do on a page (join, come to an event, apply),
+   as a block in the opposite of its page: charcoal on white pages, white on
+   dark ones. Once per page.
+   Setting the theme tokens here keeps everything inside a block readable, so
+   use `foreground` and `background` in it, not `white` and `black`. */
+.accent-block {
+  --background: var(--color-ink);
+  --foreground: var(--grey-50);
+  --muted: rgb(255 255 255 / 0.12);
+  --muted-foreground: #d4d4d8;
+  --border: rgb(255 255 255 / 0.3);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.dark .accent-block {
+  --background: #ffffff;
+  --foreground: var(--color-ink);
+  --muted: rgb(24 24 27 / 0.12);
+  --muted-foreground: #3f3f46;
+  --border: rgb(24 24 27 / 0.3);
+}
+
+::selection {
+  background-color: #a1a1aa;
+  color: #18181b;
 }

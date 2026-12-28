@@ -13,7 +13,7 @@ type Theme = "dark" | "light";
 const ThemeContext = createContext<{
   theme: Theme;
   toggle: () => void;
-}>({ theme: "dark", toggle: () => {} });
+}>({ theme: "light", toggle: () => {} });
 
 export function useContentTheme() {
   return useContext(ThemeContext);
@@ -23,7 +23,7 @@ const STORAGE_KEY = "codetopia-content-theme";
 
 // Wraps only the sections that support theming (articles, spotlight)
 export function ContentThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;

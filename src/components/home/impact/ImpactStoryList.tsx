@@ -16,16 +16,16 @@ export function ImpactStoryList({ stories, onSelect }: ImpactStoryListProps) {
 
   if (stories.length === 0) {
     return (
-      <div className="border-2 border-zinc-800 bg-black flex flex-col items-center justify-center py-32 px-8 text-center gap-8">
+      <div className="border-2 border-zinc-700 bg-ink flex flex-col items-center justify-center py-32 px-8 text-center gap-8">
         <div className="flex flex-col items-center gap-6">
-          <div className="border border-zinc-800 p-6">
+          <div className="border border-zinc-700 p-6">
             <div className="grid grid-cols-3 gap-1.5">
               {(
                 ["g0", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8"] as const
               ).map((key, i) => (
                 <div
                   key={key}
-                  className={`h-3 w-3 ${i % 3 === 1 || i === 4 ? "bg-zinc-700" : "bg-zinc-900"}`}
+                  className={`h-3 w-3 ${i % 3 === 1 || i === 4 ? "bg-zinc-700" : "bg-ink-raised"}`}
                 />
               ))}
             </div>
@@ -59,7 +59,7 @@ export function ImpactStoryList({ stories, onSelect }: ImpactStoryListProps) {
   // page traps the scroll wheel and a thumb on a phone, and hid stories
   // below its fold. Past the first few, the rest wait behind a button.
   return (
-    <div className="flex flex-col gap-px bg-zinc-900 border border-zinc-900">
+    <div className="flex flex-col gap-px bg-ink-raised border border-zinc-800">
       <ImpactStoryFeature story={latest} onSelect={onSelect} />
       {visible.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px">
@@ -69,7 +69,7 @@ export function ImpactStoryList({ stories, onSelect }: ImpactStoryListProps) {
         </div>
       )}
       {hidden > 0 && (
-        <div className="bg-black p-6 sm:p-8 flex justify-center">
+        <div className="bg-ink p-6 sm:p-8 flex justify-center">
           <button
             type="button"
             onClick={() => setShowAll(true)}
