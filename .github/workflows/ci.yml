@@ -56,11 +56,15 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL || 'postgresql://localhost/ci' }}
 
-  deploy-staging:
-    name: Deploy to Staging
+  deploy-dev:
+    name: Deploy to Dev
     runs-on: ubuntu-latest
     needs: ci
     if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    # The name GitHub shows in the repository's Deployments list.
+    environment:
+      name: Dev
+      url: ${{ steps.deploy.outputs.url }}
 
     steps:
       - name: Checkout
@@ -103,8 +107,13 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
-      - name: Deploy to Staging
-        run: pnpm --config.minimumReleaseAge=0 dlx vercel deploy --prebuilt --archive=tgz --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy to Dev
+        id: deploy
+        # Vercel prints the new site's address, which GitHub then links to.
+        run: |
+          url=$(pnpm --config.minimumReleaseAge=0 dlx vercel deploy --prebuilt --archive=tgz --token=${{ secrets.VERCEL_TOKEN }})
+          echo "$url"
+          echo "url=$(echo "$url" | grep -oE 'https://[^ ]+\.vercel\.app' | tail -1)" >> "$GITHUB_OUTPUT"
         env:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
@@ -114,6 +123,10 @@ jobs:
     runs-on: ubuntu-latest
     needs: ci
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # The name GitHub shows in the repository's Deployments list.
+    environment:
+      name: Production
+      url: https://community.codetopia.org
 
     steps:
       - name: Checkout
