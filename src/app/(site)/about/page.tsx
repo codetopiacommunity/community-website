@@ -210,12 +210,13 @@ export default async function AboutPage() {
         </div>
       </Section>
 
-      <section className="accent-block w-full py-20 md:py-28">
+      {/* The line keeps it apart from the footer, which is the same colour. */}
+      <section className="accent-block w-full border-b border-border py-20 md:py-28">
         <Container className="flex flex-col items-start gap-8 px-4">
           <Heading>Anyone can join, and it&rsquo;s free.</Heading>
           <Link
             href={JOIN_GUIDE}
-            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
+            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
           >
             Join the community
             <ArrowUpRight className="w-4 h-4" />

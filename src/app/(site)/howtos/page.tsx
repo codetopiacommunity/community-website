@@ -119,7 +119,7 @@ export default async function HowtosPage() {
         <section id="start-here" className="scroll-mt-20">
           <Container className="px-4 pt-8 pb-16 md:pb-24">
             <article
-              className="prose dark:prose-invert max-w-3xl
+              className="prose prose-zinc dark:prose-invert max-w-3xl
               prose-headings:font-sans prose-headings:font-bold prose-headings:tracking-tight
               prose-h3:text-2xl md:prose-h3:text-3xl prose-h3:mt-20 prose-h3:mb-3
               prose-p:font-mono prose-p:text-[17px] prose-p:leading-relaxed prose-p:text-foreground/80
@@ -131,7 +131,7 @@ export default async function HowtosPage() {
                 source={intro}
                 components={{
                   ...HOWTO_MDX_COMPONENTS,
-                  // Joining is what this page is for, so it gets the accent.
+                  // Joining is what this page is for, so it gets the block.
                   Steps: (props) => (
                     <div className="accent-block my-8 px-6 py-4 md:px-10 md:py-6">
                       <IndexSteps {...props} />
