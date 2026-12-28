@@ -30,20 +30,18 @@ export async function LatestArticles() {
   if (latest.length === 0) return null;
 
   return (
-    <section className="w-full py-20 md:py-24 bg-black flex flex-col">
+    <section className="w-full py-20 md:py-24 bg-background flex flex-col">
       <Container className="w-full px-4 font-sans">
         <div className="w-full mb-16 text-left flex flex-col gap-6">
-          <h2 className="uppercase tracking-tighter text-5xl md:text-8xl font-bold text-white leading-none font-sans">
+          <h2 className="uppercase tracking-tighter text-5xl md:text-8xl font-bold text-foreground leading-none font-sans">
             Latest articles
           </h2>
-          <p className="text-zinc-400 text-lg md:text-xl font-mono max-w-2xl">
+          <p className="text-muted-foreground text-lg md:text-xl font-mono max-w-2xl">
             Insights, tutorials, and stories from the Codetopia community.
           </p>
         </div>
 
-        {/* The home page is always dark, so the cards take the dark theme
-            they have on /articles rather than the site's light default. */}
-        <div className="dark grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
           {latest.map((article) => (
             <ArticleCard key={article.slug} article={article} />
           ))}
@@ -52,7 +50,7 @@ export async function LatestArticles() {
         <div className="flex justify-start">
           <Link
             href="/articles"
-            className="inline-flex items-center gap-3 font-sans font-bold text-xs uppercase tracking-widest text-white border border-zinc-600 hover:border-white hover:bg-white hover:text-black px-8 py-4 transition-colors duration-200 group"
+            className="inline-flex items-center gap-3 font-sans font-bold text-xs uppercase tracking-widest text-foreground border border-foreground/20 hover:border-foreground hover:bg-foreground hover:text-background px-8 py-4 transition-colors duration-200 group"
           >
             View all articles{" "}
             <FaArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />

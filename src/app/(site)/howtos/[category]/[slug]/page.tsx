@@ -1,4 +1,5 @@
 import matter from "gray-matter";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -56,7 +57,8 @@ const MDX_OPTIONS = {
  * address to the clean one and 404ing when there is no such guide.
  */
 async function loadHowto(category: string, slug: string) {
-  const howto = await resolveHowto(category, slug).catch(() => null);
+  // Not caught: "GitHub is down" must not tell search engines the guide is gone.
+  const howto = await resolveHowto(category, slug);
   if (!howto) notFound();
   if (category !== howto.categorySlug || slug !== howto.slug) {
     permanentRedirect(howtoHref(howto));
@@ -64,6 +66,21 @@ async function loadHowto(category: string, slug: string) {
   const raw = await getHowtoRaw(howto.category, howto.file).catch(() => null);
   if (!raw) notFound();
   return { howto, raw };
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string; slug: string }>;
+}): Promise<Metadata> {
+  const { category, slug } = await params;
+  const howto = await resolveHowto(category, slug).catch(() => null);
+  if (!howto) return {};
+  return {
+    title: `${howto.meta.title} · Codetopia Community`,
+    description: howto.meta.description,
+    alternates: { canonical: howtoHref(howto) },
+  };
 }
 
 export default async function HowtoPage({
@@ -106,7 +123,7 @@ export default async function HowtoPage({
 
   const article = (
     <article
-      className="prose dark:prose-invert max-w-none
+      className="prose prose-zinc dark:prose-invert max-w-none
       prose-headings:font-bold prose-headings:tracking-tight prose-headings:font-sans prose-headings:scroll-mt-24
       prose-h1:text-4xl prose-h1:md:text-5xl
       prose-h2:text-2xl prose-h2:md:text-3xl prose-h2:mt-16 prose-h2:mb-4

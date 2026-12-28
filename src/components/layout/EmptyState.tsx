@@ -19,9 +19,11 @@ export function EmptyState({
 }) {
   return (
     <div className="max-w-xl py-16 md:py-24">
-      <p className="font-sans text-xl font-bold text-white mb-3">{title}</p>
+      <p className="font-sans text-xl font-bold text-foreground mb-3">
+        {title}
+      </p>
       {children && (
-        <p className="font-mono text-base leading-relaxed text-zinc-400">
+        <p className="font-mono text-base leading-relaxed text-muted-foreground">
           {children}
         </p>
       )}
@@ -31,7 +33,7 @@ export function EmptyState({
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="font-sans text-base font-bold text-white underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] duration-200 hover:decoration-2"
+                className="font-sans text-base font-bold text-foreground underline decoration-1 underline-offset-4 transition-[text-decoration-thickness] duration-200 hover:decoration-2"
               >
                 {link.label}
               </Link>

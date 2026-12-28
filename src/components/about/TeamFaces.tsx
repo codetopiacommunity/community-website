@@ -23,28 +23,28 @@ export function TeamFaces({ faces }: { faces: AboutFace[] }) {
           href="/team"
           className="group flex flex-col gap-3"
         >
-          <div className="aspect-[4/5] overflow-hidden bg-zinc-950">
+          <div className="aspect-[4/5] overflow-hidden bg-foreground/5">
             {face.imageUrl ? (
               // biome-ignore lint/performance/noImgElement: remote cloudinary/portal avatar
               <img
                 src={face.imageUrl}
                 alt={face.name}
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-300"
+                className="w-full h-full object-cover"
                 loading="lazy"
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <span className="font-sans font-bold text-4xl tracking-tight text-zinc-800 select-none">
+                <span className="font-sans font-bold text-4xl tracking-tight text-muted-foreground select-none">
                   {face.name.charAt(0).toUpperCase()}
                 </span>
               </div>
             )}
           </div>
           <div className="flex flex-col gap-1">
-            <span className="uppercase tracking-tight font-sans font-bold text-xs text-white leading-tight">
+            <span className="uppercase tracking-tight font-sans font-bold text-xs text-foreground leading-tight">
               {face.name}
             </span>
-            <span className="uppercase tracking-widest font-sans text-xs text-zinc-400 group-hover:text-white transition-colors">
+            <span className="uppercase tracking-widest font-sans text-xs text-muted-foreground group-hover:text-foreground transition-colors">
               {face.role}
             </span>
           </div>

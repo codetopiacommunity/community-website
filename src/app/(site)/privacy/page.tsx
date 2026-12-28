@@ -3,15 +3,15 @@ import { sections } from "./data";
 
 export default function PrivacyPage() {
   return (
-    <div className="flex-1 bg-black text-white min-h-screen">
+    <div className="flex-1 bg-background text-foreground min-h-screen">
       {/* Hero */}
-      <section className="w-full pt-32 pb-16 bg-black">
+      <section className="w-full pt-32 pb-16 bg-background">
         <Container className="px-4">
           <div className="px-2">
             <h1 className="uppercase tracking-tighter text-4xl md:text-6xl font-bold mb-6 leading-tight font-sans">
               Privacy policy
             </h1>
-            <p className="text-zinc-400 font-mono text-sm">
+            <p className="text-muted-foreground font-mono text-sm">
               Last updated: April 2026
             </p>
           </div>
@@ -27,24 +27,24 @@ export default function PrivacyPage() {
                 key={s.title}
                 className="px-2 py-6 md:py-8 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16"
               >
-                <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
+                <p className="uppercase tracking-tight text-foreground font-bold text-lg font-sans">
                   {s.title}
                 </p>
-                <p className="text-zinc-400 font-sans text-sm leading-relaxed">
+                <p className="text-muted-foreground font-sans text-sm leading-relaxed">
                   {s.body}
                 </p>
               </div>
             ))}
             {/* Contact */}
             <div className="px-2 py-6 md:py-8 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-6 md:gap-16">
-              <p className="uppercase tracking-tight text-white font-bold text-lg font-sans">
+              <p className="uppercase tracking-tight text-foreground font-bold text-lg font-sans">
                 Contact
               </p>
-              <p className="text-zinc-400 font-sans text-sm leading-relaxed">
+              <p className="text-muted-foreground font-sans text-sm leading-relaxed">
                 For any privacy-related questions or requests, email us at{" "}
                 <a
                   href="mailto:hello@codetopia.org"
-                  className="text-white underline underline-offset-4"
+                  className="text-foreground underline underline-offset-4"
                 >
                   hello@codetopia.org
                 </a>

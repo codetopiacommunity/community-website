@@ -72,13 +72,13 @@ export function Newsletter() {
                 setMessage("");
               }
             }}
-            className="min-w-0 flex-1 rounded-none border border-zinc-800 bg-black px-4 py-2.5 font-mono text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-white"
+            className="min-w-0 flex-1 rounded-none border border-zinc-700 bg-ink px-4 py-2.5 font-mono text-sm text-white outline-none transition-colors placeholder:text-zinc-400 focus:border-white"
             required
             disabled={status === "loading"}
           />
           <button
             type="submit"
-            className="shrink-0 bg-white px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-widest text-black transition-colors duration-200 hover:bg-zinc-200 disabled:opacity-50"
+            className="shrink-0 bg-brand px-5 py-2.5 font-sans text-xs font-bold uppercase tracking-widest text-black transition-colors duration-200 hover:bg-brand-light disabled:opacity-50"
             disabled={status === "loading"}
           >
             {status === "loading" ? "Subscribing…" : "Subscribe"}
@@ -88,7 +88,7 @@ export function Newsletter() {
         {message && (
           <p
             className={`mt-3 text-sm font-sans ${
-              status === "success" ? "text-green-400" : "text-red-400"
+              status === "success" ? "text-white" : "text-red-400"
             }`}
           >
             {message}

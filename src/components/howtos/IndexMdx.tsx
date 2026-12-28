@@ -50,7 +50,7 @@ export function IndexStep({
           className="absolute left-4 top-9 bottom-1 w-px bg-foreground/25"
         />
       )}
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground bg-background font-sans text-sm font-bold">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-background font-sans text-sm font-bold">
         {number}
       </span>
       <span className="flex min-w-0 flex-col gap-1.5 pt-0.5">
@@ -67,7 +67,7 @@ export function IndexStep({
           </span>
         )}
         {children && (
-          <span className="font-mono text-[15px] leading-relaxed text-foreground/70">
+          <span className="font-mono text-[15px] leading-relaxed text-muted-foreground">
             {children}
           </span>
         )}

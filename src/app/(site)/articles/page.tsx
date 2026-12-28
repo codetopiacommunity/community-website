@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { prisma } from "@/../prisma/prisma";
 import { FeaturedCarousel } from "@/components/articles/FeaturedCarousel";
 import { Container } from "@/components/layout/Container";
@@ -5,6 +6,12 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { fetchArticles, type HashnodeArticle } from "@/lib/hashnode";
 import { ArticlesGrid } from "./ArticlesGrid";
+
+export const metadata: Metadata = {
+  title: "Articles · Codetopia Community",
+  description:
+    "Articles about tech, written by members of Codetopia Community.",
+};
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +28,7 @@ export default async function ArticlesPage() {
   if (!hasHost) {
     return (
       <div className="flex-1 bg-background text-foreground min-h-screen">
-        <PageHeader title="Articles" themed action={<ThemeToggle />} />
+        <PageHeader title="Articles" action={<ThemeToggle />} />
         <section className="py-16 pb-32">
           <Container className="px-4">
             <div className="flex flex-col items-center justify-center py-32 gap-6 select-none">
@@ -65,7 +72,7 @@ export default async function ArticlesPage() {
 
   return (
     <div className="flex-1 bg-background text-foreground min-h-screen">
-      <PageHeader title="Articles" themed action={<ThemeToggle />}>
+      <PageHeader title="Articles" action={<ThemeToggle />}>
         Writing by members of the community.
       </PageHeader>
 

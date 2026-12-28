@@ -16,7 +16,7 @@ export default async function TeamDirectoryPage({ params }: Props) {
 
   if (!filteredMembers.length) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center bg-black py-48">
+      <div className="flex-1 flex flex-col items-center justify-center bg-ink py-48">
         <h1 className="uppercase tracking-widest text-white font-sans text-xl animate-pulse">
           Team not found
         </h1>
@@ -31,7 +31,7 @@ export default async function TeamDirectoryPage({ params }: Props) {
   }
 
   return (
-    <div className="flex-1 bg-black py-24 md:py-32">
+    <div className="flex-1 bg-ink py-24 md:py-32">
       <Container>
         <div className="mb-24">
           <Link
