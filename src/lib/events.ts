@@ -31,3 +31,22 @@ export interface Event {
   recordedVideoLink?: string | null;
   locationUrl?: string | null;
 }
+
+/**
+ * An event as other sites get it. The link to join is only given while it is
+ * on, the same as on the events page.
+ */
+export function toPublicEvent(event: Event, now: Date) {
+  const isOn = new Date(event.startDate) <= now;
+  return {
+    id: event.id,
+    title: event.title,
+    kind: event.classification,
+    description: event.description,
+    startsAt: event.startDate,
+    endsAt: event.endDate,
+    isOnline: event.isOnline,
+    reserveUrl: event.reserveSpotLink || null,
+    joinUrl: (isOn && (event.joinMeetingLink || event.locationUrl)) || null,
+  };
+}

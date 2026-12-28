@@ -12,11 +12,11 @@ function getYouTubeEmbedUrl(url: string) {
   if (!url) return "";
   const match = url.match(/[?&]v=([^&]+)/);
   if (match) {
-    return `https://www.youtube.com/embed/${match[1]}?autoplay=1`;
+    return `https://www.youtube-nocookie.com/embed/${match[1]}?autoplay=1`;
   }
   const shortMatch = url.match(/youtu\.be\/([^?]+)/);
   if (shortMatch) {
-    return `https://www.youtube.com/embed/${shortMatch[1]}?autoplay=1`;
+    return `https://www.youtube-nocookie.com/embed/${shortMatch[1]}?autoplay=1`;
   }
   return url;
 }
