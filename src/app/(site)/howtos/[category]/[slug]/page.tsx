@@ -123,7 +123,7 @@ export default async function HowtoPage({
 
   const article = (
     <article
-      className="prose dark:prose-invert max-w-none
+      className="prose prose-zinc dark:prose-invert max-w-none
       prose-headings:font-bold prose-headings:tracking-tight prose-headings:font-sans prose-headings:scroll-mt-24
       prose-h1:text-4xl prose-h1:md:text-5xl
       prose-h2:text-2xl prose-h2:md:text-3xl prose-h2:mt-16 prose-h2:mb-4
