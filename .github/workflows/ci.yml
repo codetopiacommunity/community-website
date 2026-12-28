@@ -64,7 +64,7 @@ jobs:
     # The name GitHub shows in the repository's Deployments list.
     environment:
       name: Dev
-      url: ${{ steps.deploy.outputs.url }}
+      url: https://dev.community.codetopia.org
 
     steps:
       - name: Checkout
@@ -109,12 +109,19 @@ jobs:
 
       - name: Deploy to Dev
         id: deploy
-        # Vercel prints the new site's address, which GitHub then links to.
+        # Vercel prints the new site's address, which the next step uses.
         run: |
           url=$(pnpm --config.minimumReleaseAge=0 dlx vercel deploy --prebuilt --archive=tgz --token=${{ secrets.VERCEL_TOKEN }})
           echo "$url"
           echo "url=$(echo "$url" | grep -oE 'https://[^ ]+\.vercel\.app' | tail -1)" >> "$GITHUB_OUTPUT"
         env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
+      - name: Point the Dev address at this deploy
+        run: pnpm --config.minimumReleaseAge=0 dlx vercel alias set "$DEPLOY_URL" dev.community.codetopia.org --scope="$VERCEL_ORG_ID" --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.url }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
 
