@@ -75,7 +75,7 @@ function EventRow({ event }: { event: Event }) {
           className={
             past
               ? "inline-flex items-center gap-2 font-mono text-sm text-foreground underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors lg:pt-1.5"
-              : "uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-6 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
+              : "uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-6 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
           }
         >
           {action.label}

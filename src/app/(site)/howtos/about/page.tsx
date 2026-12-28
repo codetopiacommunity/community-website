@@ -37,7 +37,7 @@ export default async function AboutHowtosPage() {
           </h1>
 
           <article
-            className="prose dark:prose-invert max-w-none
+            className="prose prose-zinc dark:prose-invert max-w-none
             prose-headings:font-sans prose-headings:font-bold prose-headings:tracking-tight
             prose-h2:text-2xl prose-h2:md:text-3xl prose-h2:mt-14 prose-h2:mb-4 [&>h2:first-child]:mt-0
             prose-p:font-mono prose-p:text-[17px] prose-p:leading-relaxed

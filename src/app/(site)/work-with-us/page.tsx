@@ -108,7 +108,7 @@ export default function WorkWithUsPage() {
           </p>
           <a
             href={CONTACT_URL}
-            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-white transition-colors hover:bg-foreground/80"
+            className="uppercase tracking-widest inline-flex items-center gap-3 bg-foreground px-8 py-4 font-sans text-xs font-bold text-background transition-colors hover:bg-foreground/80"
           >
             Get in touch
             <ArrowUpRight className="w-4 h-4" />

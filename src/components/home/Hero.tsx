@@ -94,7 +94,7 @@ export function Hero() {
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
               <Link
                 href={JOIN_URL}
-                className="uppercase tracking-widest group inline-flex items-center gap-3 bg-signal text-black px-8 py-4 font-bold text-xs font-sans transition-all duration-300 hover:bg-signal-light"
+                className="uppercase tracking-widest group inline-flex items-center gap-3 bg-brand text-black px-8 py-4 font-bold text-xs font-sans transition-all duration-300 hover:bg-brand-light"
               >
                 Join the community
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
